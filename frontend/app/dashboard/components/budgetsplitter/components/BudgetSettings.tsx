@@ -216,7 +216,7 @@ export function BudgetSettings({
               <div className="space-y-2">
                 <Label htmlFor="weekStart" className="text-sm font-medium">Week Starts On</Label>
                 <Select value={weekStartDay} onValueChange={setWeekStartDay}>
-                  <SelectTrigger id="weekStart" className="focus-visible:ring-primary-light">
+                  <SelectTrigger id="weekStart" className="focus-visible:ring-focus">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -229,7 +229,7 @@ export function BudgetSettings({
               <div className="space-y-2">
                 <Label htmlFor="incomeType" className="text-sm font-medium">Income Type</Label>
                 <Select value={incomeType} onValueChange={setIncomeType}>
-                  <SelectTrigger id="incomeType" className="focus-visible:ring-primary-light">
+                  <SelectTrigger id="incomeType" className="focus-visible:ring-focus">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -304,7 +304,7 @@ export function BudgetSettings({
             <Button 
               type="submit"
               disabled={!isValid}
-              className="bg-primary-dark hover:bg-primary-light disabled:opacity-50"
+              className="bg-action text-on-action hover:bg-action-hover disabled:opacity-50"
             >
               Save Changes
             </Button>

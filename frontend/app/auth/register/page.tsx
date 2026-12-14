@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
 import { Eye, EyeOff, ArrowRight, ArrowLeft, Loader2 } from "lucide-react";
 import { PasswordStrength, passwordValid } from "@/components/PasswordStrength";
-import RolloverLogo from "@/components/RolloverLogo";
+import { Wordmark } from "@/components/ui/wordmark";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE;
 
@@ -85,7 +85,7 @@ export default function RegisterPage() {
     <div className="min-h-screen flex bg-white">
 
       {/* ─── Left panel — brand ─────────────────────────────── */}
-      <div className="hidden lg:flex lg:w-1/2 flex-col justify-between bg-zinc-950 p-12 relative overflow-hidden">
+      <div className="ground-night hidden lg:flex lg:w-1/2 flex-col justify-between bg-zinc-950 p-12 relative overflow-hidden">
 
         {/* Background glow */}
         <div aria-hidden className="pointer-events-none absolute inset-0">
@@ -95,12 +95,12 @@ export default function RegisterPage() {
 
         {/* Logo */}
         <Link href="/" className="relative z-10 inline-flex items-center group w-fit">
-          <RolloverLogo variant="reverse" height={22} />
+          <Wordmark tone="night" className="text-[26px]" />
         </Link>
 
         {/* Centre copy */}
         <div className="relative z-10 space-y-6">
-          <h1 className="font-[family-name:var(--font-inter)] text-4xl font-bold leading-tight text-white">
+          <h1 className="text-4xl font-bold leading-tight text-white">
             Start building<br />
             <span className="text-emerald-400">conscious wealth.</span>
           </h1>
@@ -149,7 +149,7 @@ export default function RegisterPage() {
 
         <div className="mx-auto w-full max-w-sm">
           <div className="mb-8">
-            <h2 className="font-[family-name:var(--font-inter)] text-2xl font-bold text-zinc-900">
+            <h2 className="text-2xl font-bold text-zinc-900">
               Create your account
             </h2>
             <p className="mt-1.5 text-sm text-zinc-500">

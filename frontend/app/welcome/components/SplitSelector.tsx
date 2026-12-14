@@ -81,7 +81,7 @@ function SplitSelector({
                 className={`border rounded p-4 shadow transition 
               ${
                 selected === option.id
-                  ? "ring-2 ring-primary-light"
+                  ? "ring-2 ring-action"
                   : "hover:ring-1 ring-gray-300"
               }`}
               >
@@ -105,10 +105,10 @@ function SplitSelector({
                     <PiggyBankIcon className="w-4 h-4" /> Savings:{" "}
                     <span className="font-bold">{option.value.savings}%</span>
                   </p>
-                  <div className="w-full h-4 mt-4 bg-gray-200 rounded-full overflow-hidden shadow-inner">
+                  <div className="w-full h-4 mt-4 bg-surface-sunken rounded-full overflow-hidden shadow-inner">
                     <div className="flex h-full w-full">
                       <div
-                        className="h-full bg-danger"
+                        className="h-full bg-night"
                         data-tooltip-id="split-tooltip"
                         data-tooltip-content={`Needs: ${option.value.needs}%`}
                         style={{
@@ -118,7 +118,7 @@ function SplitSelector({
                         }}
                       ></div>
                       <div
-                        className="h-full bg-yellow-400"
+                        className="h-full bg-lavender"
                         data-tooltip-id="split-tooltip"
                         data-tooltip-content={`Wants: ${option.value.wants}%`}
                         style={{
@@ -126,7 +126,7 @@ function SplitSelector({
                         }}
                       ></div>
                       <div
-                        className="h-full bg-primary-light"
+                        className="h-full bg-lime"
                         data-tooltip-id="split-tooltip"
                         data-tooltip-content={`Savings: ${option.value.savings}%`}
                         style={{
@@ -146,7 +146,7 @@ function SplitSelector({
           <div
             className={`mt-4 transition rounded-xl shadow hover:shadow-lg ${
               selected === CUSTOM_SPLIT_ID
-                ? "ring-2 ring-primary-light"
+                ? "ring-2 ring-action"
                 : "hover:ring-1 ring-gray-300"
             }`}
             onClick={() => {
@@ -168,7 +168,7 @@ function SplitSelector({
             type="submit"
             ref={submitButtonRef}
             disabled={submitDisabled}
-            className={`bg-primary-dark mt-4 text-white font-semibold py-2 px-6 rounded hover:bg-primary-light transition block mx-auto ${
+            className={`bg-action mt-4 text-on-action font-display font-medium h-12 px-6 rounded-full hover:bg-action-hover transition block mx-auto ${
               submitDisabled ? "disabled cursor-not-allowed opacity-60" : ""
             }`}
           >

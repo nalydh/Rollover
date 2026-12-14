@@ -4,7 +4,7 @@ import { FileText, ArrowRight } from "lucide-react";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Terms of Service — Rollover",
+  title: "Terms of Service",
   description:
     "Read Rollover's Terms of Service to understand the rules and guidelines governing your use of the platform.",
 };
@@ -20,7 +20,7 @@ interface SectionProps {
 function Section({ id, title, children }: SectionProps) {
   return (
     <section id={id} className="scroll-mt-8">
-      <h2 className="font-[family-name:var(--font-inter)] text-lg font-bold text-zinc-900 mb-3 pb-2 border-b border-slate-200">
+      <h2 className="text-lg font-bold text-zinc-900 mb-3 pb-2 border-b border-slate-200">
         {title}
       </h2>
       <div className="text-zinc-600 text-sm leading-relaxed space-y-3">
@@ -59,7 +59,7 @@ export default function TermsPage() {
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-500">
               Legal
             </p>
-            <h1 className="font-[family-name:var(--font-inter)] text-4xl sm:text-5xl font-bold tracking-tight text-white mb-5">
+            <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-white mb-5">
               Terms of Service
             </h1>
             <p className="mx-auto max-w-xl text-base text-zinc-400 leading-relaxed">
@@ -298,7 +298,7 @@ export default function TermsPage() {
 
               {/* CTA */}
               <div className="rounded-2xl bg-zinc-900 p-8 text-center">
-                <h3 className="font-[family-name:var(--font-inter)] text-lg font-bold text-white mb-2">
+                <h3 className="text-lg font-bold text-white mb-2">
                   Also see our Privacy Policy
                 </h3>
                 <p className="text-zinc-400 text-sm mb-6">

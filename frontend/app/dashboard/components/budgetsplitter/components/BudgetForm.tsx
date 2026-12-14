@@ -346,7 +346,7 @@ function BudgetForm({ onReady }: { onReady?: () => void }) {
               placeholder="0.00"
               pattern="[0-9]*\.?[0-9]*"
               maxLength={10}
-              className="focus-visible:ring-primary-light"
+              className="focus-visible:ring-focus"
               disabled={isLockedOut}
             />
           </div>
@@ -354,7 +354,7 @@ function BudgetForm({ onReady }: { onReady?: () => void }) {
           <div>
             <div className="grid grid-cols-2 gap-4 text-sm mb-2">
               <p className="font-bold">Wallets</p>
-              <p className="text-right whitespace-nowrap text-muted-foreground font-code">
+              <p className="text-right whitespace-nowrap text-muted-foreground font-mono">
                 {splitData?.needs || 0}% / {splitData?.wants || 0}% /{" "}
                 {splitData?.savings || 0}%
               </p>
@@ -386,7 +386,7 @@ function BudgetForm({ onReady }: { onReady?: () => void }) {
                             </span>
                           </div>
                         </AccordionTrigger>
-                        <div className="font-code text-right min-w-[80px]">
+                        <div className="font-mono text-right min-w-[80px]">
                           ${wallet.value.toFixed(2)}
                         </div>
                       </div>
@@ -410,7 +410,7 @@ function BudgetForm({ onReady }: { onReady?: () => void }) {
                                       </p>
                                     </div>
                                     <div className="text-right shrink-0">
-                                      <p className="font-code text-foreground">
+                                      <p className="font-mono text-foreground">
                                         ${toWeeklyAmount(item.amount, item.frequency).toFixed(2)}
                                       </p>
                                       <p className="text-[11px] text-muted-foreground">per week</p>
@@ -420,7 +420,7 @@ function BudgetForm({ onReady }: { onReady?: () => void }) {
                                 <div className="flex justify-between pt-2 border-t font-semibold">
                                   <span>{unallocated < 0 ? "Over Budget" : "Remaining"}</span>
                                   <span
-                                    className={`font-code ${
+                                    className={`font-mono ${
                                       unallocated < 0
                                         ? "text-red-600"
                                         : "text-green-600"
@@ -478,7 +478,7 @@ function BudgetForm({ onReady }: { onReady?: () => void }) {
             <Button
               id="tour-submit-button"
               type="submit"
-              className="w-full bg-primary-dark hover:bg-primary-light"
+              className="w-full bg-action text-on-action hover:bg-action-hover"
               disabled={isLockedOut || isSubmitting}
             >
               {isLockedOut ? (
@@ -523,7 +523,7 @@ function BudgetForm({ onReady }: { onReady?: () => void }) {
           </Button>
           <Button
             type="button"
-            className="bg-primary-dark hover:bg-primary-light"
+            className="bg-action text-on-action hover:bg-action-hover"
             disabled={isSubmitting}
             onClick={submitWeeklyBudget}
           >

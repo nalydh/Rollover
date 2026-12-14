@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Loader2, CheckCircle2, Mail } from "lucide-react";
-import RolloverLogo from "@/components/RolloverLogo";
+import { Wordmark } from "@/components/ui/wordmark";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE;
 
@@ -78,15 +78,15 @@ export default function ForgotPasswordPage() {
     <div className="min-h-screen flex bg-white">
 
       {/* ── Left brand panel ── */}
-      <div className="hidden lg:flex lg:w-1/2 flex-col justify-between bg-zinc-950 p-12 relative overflow-hidden">
+      <div className="ground-night hidden lg:flex lg:w-1/2 flex-col justify-between bg-zinc-950 p-12 relative overflow-hidden">
         <div aria-hidden className="pointer-events-none absolute inset-0">
           <div className="absolute top-[25%] left-[20%] h-[500px] w-[500px] rounded-full bg-emerald-900/20 blur-[100px]" />
         </div>
         <Link href="/" className="relative z-10 inline-flex items-center w-fit">
-          <RolloverLogo variant="reverse" height={22} />
+          <Wordmark tone="night" className="text-[26px]" />
         </Link>
         <div className="relative z-10 space-y-4">
-          <h1 className="font-[family-name:var(--font-inter)] text-4xl font-bold leading-tight text-white">
+          <h1 className="text-4xl font-bold leading-tight text-white">
             No worries —<br />
             <span className="text-emerald-400">it happens.</span>
           </h1>
@@ -118,7 +118,7 @@ export default function ForgotPasswordPage() {
                   <Mail className="h-8 w-8 text-emerald-600" />
                 </div>
               </div>
-              <h2 className="font-[family-name:var(--font-inter)] text-2xl font-bold text-zinc-900">
+              <h2 className="text-2xl font-bold text-zinc-900">
                 Check your inbox
               </h2>
               <p className="text-sm text-zinc-500 leading-relaxed">
@@ -146,7 +146,7 @@ export default function ForgotPasswordPage() {
             /* ── Form state ── */
             <>
               <div className="mb-8">
-                <h2 className="font-[family-name:var(--font-inter)] text-2xl font-bold text-zinc-900">
+                <h2 className="text-2xl font-bold text-zinc-900">
                   Forgot your password?
                 </h2>
                 <p className="mt-1.5 text-sm text-zinc-500">

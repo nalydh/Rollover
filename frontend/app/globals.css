@@ -2,125 +2,133 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  @apply bg-background text-foreground font-sans;
-}
-
-
-
+/*
+  Rollover design system tokens (generated from the design system's tokens.json).
+  Colours are space-separated RGB channels so Tailwind opacity modifiers work:
+  bg-surface, text-ink-muted, bg-lime/40 and so on. Light is the default theme;
+  .dark switches every token at once.
+*/
 @layer base {
   :root {
+    --canvas: 235 235 231;
+    --surface: 255 255 255;
+    --surface-sunken: 243 243 240;
+    --card-edge: 22 22 22;
+    --card-edge-alpha: 0;
+    --line: 226 226 221;
+    --control-edge: 125 125 120;
+    --ink: 22 22 22;
+    --ink-muted: 92 92 88;
+    --night: 28 28 28;
+    --night-raised: 44 44 44;
+    --on-night: 245 245 242;
+    --on-night-muted: 163 163 158;
+    --lime: 212 243 107;
+    --on-lime: 22 22 22;
+    --lavender: 184 176 244;
+    --lavender-soft: 220 216 251;
+    --lavender-strong: 122 112 214;
+    --on-lavender: 22 22 22;
+    --coral: 255 100 103;
+    --action: 28 28 28;
+    --action-hover: 51 51 51;
+    --on-action: 245 245 242;
+    --focus: 22 22 22;
+    --gain: 4 120 87;
+    --gain-soft: 209 250 229;
+    --loss: 185 28 28;
+    --loss-soft: 254 226 226;
+    --on-loss: 255 255 255;
+    --warn: 161 74 11;
+    --streak: 194 65 12;
 
-    --background: 0 0% 100%;
+    /* shadcn/ui names, pointed at the Rollover tokens so existing components follow them */
+    --background: var(--canvas);
+    --foreground: var(--ink);
+    --card: var(--surface);
+    --card-foreground: var(--ink);
+    --popover: var(--surface);
+    --popover-foreground: var(--ink);
+    --primary: var(--action);
+    --primary-foreground: var(--on-action);
+    --secondary: var(--surface-sunken);
+    --secondary-foreground: var(--ink);
+    --muted: var(--surface-sunken);
+    --muted-foreground: var(--ink-muted);
+    --accent: var(--surface-sunken);
+    --accent-foreground: var(--ink);
+    --destructive: var(--loss);
+    --destructive-foreground: var(--on-loss);
+    --border: var(--line);
+    --input: var(--control-edge);
+    --ring: var(--focus);
+    --chart-1: var(--lime);
+    --chart-2: var(--lavender);
+    --chart-3: var(--night);
+    --chart-4: var(--coral);
+    --chart-5: var(--lavender-strong);
 
-    --foreground: 0 0% 3.9%;
-
-    --card: 0 0% 100%;
-
-    --card-foreground: 0 0% 3.9%;
-
-    --popover: 0 0% 100%;
-
-    --popover-foreground: 0 0% 3.9%;
-
-    --primary: 0 0% 9%;
-
-    --primary-foreground: 0 0% 98%;
-
-    --secondary: 0 0% 96.1%;
-
-    --secondary-foreground: 0 0% 9%;
-
-    --muted: 0 0% 96.1%;
-
-    --muted-foreground: 0 0% 45.1%;
-
-    --accent: 0 0% 96.1%;
-
-    --accent-foreground: 0 0% 9%;
-
-    --destructive: 0 84.2% 60.2%;
-
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 0 0% 89.8%;
-
-    --input: 0 0% 89.8%;
-
-    --ring: 0 0% 3.9%;
-
-    --chart-1: 12 76% 61%;
-
-    --chart-2: 173 58% 39%;
-
-    --chart-3: 197 37% 24%;
-
-    --chart-4: 43 74% 66%;
-
-    --chart-5: 27 87% 67%;
-
-    --radius: 0.5rem
+    --radius: 1rem;
   }
+
   .dark {
-
-    --background: 0 0% 3.9%;
-
-    --foreground: 0 0% 98%;
-
-    --card: 0 0% 3.9%;
-
-    --card-foreground: 0 0% 98%;
-
-    --popover: 0 0% 3.9%;
-
-    --popover-foreground: 0 0% 98%;
-
-    --primary: 0 0% 98%;
-
-    --primary-foreground: 0 0% 9%;
-
-    --secondary: 0 0% 14.9%;
-
-    --secondary-foreground: 0 0% 98%;
-
-    --muted: 0 0% 14.9%;
-
-    --muted-foreground: 0 0% 63.9%;
-
-    --accent: 0 0% 14.9%;
-
-    --accent-foreground: 0 0% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 0 0% 14.9%;
-
-    --input: 0 0% 14.9%;
-
-    --ring: 0 0% 83.1%;
-
-    --chart-1: 220 70% 50%;
-
-    --chart-2: 160 60% 45%;
-
-    --chart-3: 30 80% 55%;
-
-    --chart-4: 280 65% 60%;
-
-    --chart-5: 340 75% 55%
+    --canvas: 15 15 15;
+    --surface: 26 26 26;
+    --surface-sunken: 36 36 36;
+    --card-edge: 46 46 46;
+    --card-edge-alpha: 1;
+    --line: 46 46 46;
+    --control-edge: 115 115 112;
+    --ink: 243 243 239;
+    --ink-muted: 166 166 160;
+    --night: 35 35 35;
+    --night-raised: 48 48 48;
+    --on-night: 245 245 242;
+    --on-night-muted: 163 163 158;
+    --lime: 212 243 107;
+    --on-lime: 22 22 22;
+    --lavender: 195 188 247;
+    --lavender-soft: 74 69 112;
+    --lavender-strong: 195 188 247;
+    --on-lavender: 22 22 22;
+    --coral: 255 122 124;
+    --action: 212 243 107;
+    --action-hover: 226 247 143;
+    --on-action: 22 22 22;
+    --focus: 212 243 107;
+    --gain: 52 211 153;
+    --gain-soft: 15 58 44;
+    --loss: 248 113 113;
+    --loss-soft: 61 22 22;
+    --on-loss: 22 22 22;
+    --warn: 251 191 36;
+    --streak: 251 146 60;
   }
 }
-
-
 
 @layer base {
   * {
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans;
+  }
+  /* Titles are set in Space Grotesk; body copy stays in Inter. */
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+  /* One focus style for everything: 2px solid outline, 2px offset (ink in light, lime in dark). */
+  :focus-visible {
+    outline: 2px solid rgb(var(--focus));
+    outline-offset: 2px;
+  }
+  /* Dark grounds (night navbar, footer, auth panels): the focus ring turns lime so it stays visible. */
+  .ground-night {
+    --focus: 212 243 107;
+  }
+  /* Money and other figures line up in columns. */
+  .tabular {
+    font-variant-numeric: tabular-nums;
   }
 }
 
@@ -175,3 +183,24 @@ body {
   animation: fade-in 0.8s ease forwards;
 }
 
+
+/* Reduced motion: no reveal, no glow; content is visible at once. */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-fade {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal.revealed,
+  .reveal-fade.revealed,
+  .animate-glow-pulse {
+    animation: none;
+  }
+}
+
+/* Smooth in-page scrolling (landing page anchors), only when motion is welcome. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

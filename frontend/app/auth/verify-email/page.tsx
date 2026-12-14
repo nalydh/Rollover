@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Loader2, CheckCircle2, XCircle } from "lucide-react";
-import RolloverLogo from "@/components/RolloverLogo";
+import { Wordmark } from "@/components/ui/wordmark";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE;
 
@@ -53,7 +53,7 @@ function VerifyEmailContent() {
 
         {/* Logo */}
         <Link href="/" className="inline-flex items-center justify-center mb-2">
-          <RolloverLogo variant="default" height={22} />
+          <Wordmark tone="light" className="text-[26px]" />
         </Link>
 
         {status === "loading" && (

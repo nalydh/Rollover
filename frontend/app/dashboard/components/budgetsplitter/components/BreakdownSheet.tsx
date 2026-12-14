@@ -190,7 +190,7 @@ export function BreakdownSheet({
                           type="text"
                           value={editItemName}
                           onChange={(e) => setEditItemName(e.target.value)}
-                          className="focus-visible:ring-primary-light"
+                          className="focus-visible:ring-focus"
                           maxLength={50}
                         />
                       </div>
@@ -208,7 +208,7 @@ export function BreakdownSheet({
                           value={editItemAmount}
                           onChange={(e) => setEditItemAmount(e.target.value)}
                           pattern="[0-9]*\.?[0-9]*"
-                          className="focus-visible:ring-primary-light"
+                          className="focus-visible:ring-focus"
                           maxLength={15}
                         />
                       </div>
@@ -225,7 +225,7 @@ export function BreakdownSheet({
                         >
                           <SelectTrigger
                             id={`edit-frequency-${item.id}`}
-                            className="focus-visible:ring-primary-light"
+                            className="focus-visible:ring-focus"
                           >
                             <SelectValue />
                           </SelectTrigger>
@@ -240,7 +240,7 @@ export function BreakdownSheet({
                       <div className="flex gap-2 pt-2">
                         <Button
                           onClick={() => handleSaveEdit(item.id)}
-                          className="flex-1 bg-primary-dark hover:bg-primary-light"
+                          className="flex-1 bg-action text-on-action hover:bg-action-hover"
                           disabled={!editItemName || !editItemAmount}
                         >
                           Save Changes
@@ -328,7 +328,7 @@ export function BreakdownSheet({
                       }
                       value={newItemName}
                       onChange={(e) => setNewItemName(e.target.value)}
-                      className="focus-visible:ring-primary-light"
+                      className="focus-visible:ring-focus"
                       maxLength={50}
                     />
                   </div>
@@ -346,7 +346,7 @@ export function BreakdownSheet({
                       value={newItemAmount}
                       onChange={(e) => setNewItemAmount(e.target.value)}
                       pattern="[0-9]*\.?[0-9]*"
-                      className="focus-visible:ring-primary-light"
+                      className="focus-visible:ring-focus"
                       maxLength={15}
                     />
                   </div>
@@ -361,7 +361,7 @@ export function BreakdownSheet({
                         setNewItemFrequency(value as "weekly" | "monthly" | "annually")
                       }
                     >
-                      <SelectTrigger id="item-frequency" className="focus-visible:ring-primary-light">
+                      <SelectTrigger id="item-frequency" className="focus-visible:ring-focus">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -375,7 +375,7 @@ export function BreakdownSheet({
                   <div className="flex gap-2 pt-2">
                     <Button
                       onClick={handleAddItem}
-                      className="flex-1 bg-primary-dark hover:bg-primary-light"
+                      className="flex-1 bg-action text-on-action hover:bg-action-hover"
                       disabled={!newItemName || !newItemAmount}
                     >
                       Add Item

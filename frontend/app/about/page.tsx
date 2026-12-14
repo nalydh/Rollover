@@ -4,7 +4,7 @@ import { Mail, ArrowRight, Heart, Shield, BookOpen } from "lucide-react";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About — Rollover",
+  title: "About",
   description: "Learn about Rollover, the philosophy behind it, and how to get in touch with the developer for support or questions.",
 };
 
@@ -22,7 +22,7 @@ export default function AboutPage() {
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-500">
             About
           </p>
-          <h1 className="font-[family-name:var(--font-inter)] text-4xl sm:text-5xl font-bold tracking-tight text-white mb-5">
+          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-white mb-5">
             Built to facilitate the transition to adulthood.<br />
             <span className="text-emerald-400">Designed for discipline.</span>
           </h1>
@@ -44,7 +44,7 @@ export default function AboutPage() {
               <Heart className="h-6 w-6 text-emerald-700" />
             </div>
             <div>
-              <h2 className="font-[family-name:var(--font-inter)] text-xl font-bold text-zinc-900 mb-3">
+              <h2 className="text-xl font-bold text-zinc-900 mb-3">
                 Who am I?
               </h2>
               <p className="text-zinc-600 leading-relaxed text-sm sm:text-base">
@@ -66,7 +66,7 @@ export default function AboutPage() {
               <BookOpen className="h-6 w-6 text-slate-700" />
             </div>
             <div>
-              <h2 className="font-[family-name:var(--font-inter)] text-xl font-bold text-zinc-900 mb-3">
+              <h2 className="text-xl font-bold text-zinc-900 mb-3">
                 The philosophy
               </h2>
               <p className="text-zinc-600 leading-relaxed text-sm sm:text-base">
@@ -76,7 +76,7 @@ export default function AboutPage() {
                 fool yourself when you&apos;re the one typing the balance.
               </p>
               <p className="text-zinc-600 leading-relaxed text-sm sm:text-base mt-3">
-                The custom budget splitting based on your preference, the monthly check-in ritual, the net worth snapshot —
+                The custom budget splitting based on your preference, the weekly check-in, the net worth snapshot —
                 these aren&apos;t just features. They&apos;re a framework for building genuine
                 financial literacy, one month at a time.
                 I am a big believer of tracking your financial position to facilitate small or big financial decisions that will
@@ -91,7 +91,7 @@ export default function AboutPage() {
               <Shield className="h-6 w-6 text-blue-700" />
             </div>
             <div>
-              <h2 className="font-[family-name:var(--font-inter)] text-xl font-bold text-zinc-900 mb-3">
+              <h2 className="text-xl font-bold text-zinc-900 mb-3">
                 Your data is yours
               </h2>
               <p className="text-zinc-600 leading-relaxed text-sm sm:text-base">
@@ -107,7 +107,7 @@ export default function AboutPage() {
 
           {/* Contact */}
           <div>
-            <h2 className="font-[family-name:var(--font-inter)] text-xl font-bold text-zinc-900 mb-2">
+            <h2 className="text-xl font-bold text-zinc-900 mb-2">
               Get in touch
             </h2>
             <p className="text-zinc-500 text-sm mb-8">
@@ -139,7 +139,7 @@ export default function AboutPage() {
 
           {/* CTA */}
           <div className="rounded-2xl bg-zinc-900 p-8 text-center">
-            <h3 className="font-[family-name:var(--font-inter)] text-lg font-bold text-white mb-2">
+            <h3 className="text-lg font-bold text-white mb-2">
               Ready to start tracking?
             </h3>
             <p className="text-zinc-400 text-sm mb-6">
