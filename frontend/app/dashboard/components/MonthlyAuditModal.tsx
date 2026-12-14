@@ -196,7 +196,7 @@ export function MonthlyAuditModal({ open, onOpenChange, onSuccess }: MonthlyAudi
               {/* ── Cash Accounts ── */}
               {cashAccounts.length > 0 && (
                 <section className="space-y-3">
-                  <h3 className="text-sm font-semibold flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400">
+                  <h3 className="text-sm font-semibold flex items-center gap-1.5 text-gain dark:text-gain">
                     <Banknote className="h-4 w-4" /> Cash Accounts
                   </h3>
                   <div className="space-y-2">{cashAccounts.map(renderAccountRow)}</div>
@@ -206,7 +206,7 @@ export function MonthlyAuditModal({ open, onOpenChange, onSuccess }: MonthlyAudi
               {/* ── Investment Accounts ── */}
               {investmentAccounts.length > 0 && (
                 <section className="space-y-3">
-                  <h3 className="text-sm font-semibold flex items-center gap-1.5 text-blue-600 dark:text-blue-400">
+                  <h3 className="text-sm font-semibold flex items-center gap-1.5 text-lavender-strong dark:text-lavender-strong">
                     <TrendingUp className="h-4 w-4" /> Investment Accounts
                   </h3>
                   <div className="space-y-2">{investmentAccounts.map(renderAccountRow)}</div>
@@ -216,7 +216,7 @@ export function MonthlyAuditModal({ open, onOpenChange, onSuccess }: MonthlyAudi
               {/* ── Liabilities ── */}
               {liabilityAccounts.length > 0 && (
                 <section className="space-y-3">
-                  <h3 className="text-sm font-semibold flex items-center gap-1.5 text-red-600 dark:text-red-400">
+                  <h3 className="text-sm font-semibold flex items-center gap-1.5 text-loss dark:text-loss">
                     <CreditCard className="h-4 w-4" /> Liabilities
                   </h3>
                   <div className="space-y-2">{liabilityAccounts.map(renderAccountRow)}</div>
@@ -226,7 +226,7 @@ export function MonthlyAuditModal({ open, onOpenChange, onSuccess }: MonthlyAudi
               {/* ── Physical Assets ── */}
               {assets.length > 0 && (
                 <section className="space-y-3">
-                  <h3 className="text-sm font-semibold flex items-center gap-1.5 text-amber-600 dark:text-amber-400">
+                  <h3 className="text-sm font-semibold flex items-center gap-1.5 text-warn dark:text-warn">
                     <Package className="h-4 w-4" /> Physical Assets
                   </h3>
                   <div className="space-y-2">{assets.map(renderAssetRow)}</div>

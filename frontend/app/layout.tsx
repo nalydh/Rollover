@@ -1,4 +1,4 @@
-import { Geist, Geist_Mono, Source_Code_Pro, Inter, Poppins } from "next/font/google";
+import { Inter, Space_Grotesk, Space_Mono } from "next/font/google";
 import "./globals.css";
 import "react-tooltip/dist/react-tooltip.css";
 import { Metadata } from "next";
@@ -6,10 +6,15 @@ import ConditionalNav from "@/components/ConditionalNav";
 import AuthProvider from "@/components/AuthProvider";
 import { Toaster } from "sonner";
 
-const poppins = Poppins({
-  variable: "--font-poppins",
+/*
+  The three Rollover typefaces (see the design system):
+  Space Grotesk for numbers, titles, buttons and nav; Inter for body copy;
+  Space Mono for exact amounts in ledgers and money inputs.
+*/
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  weight: ["400", "500", "700"],
 });
 
 const inter = Inter({
@@ -17,31 +22,26 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-const sourceCodePro = Source_Code_Pro({
-  variable: "--font-source-code-pro",
+const spaceMono = Space_Mono({
+  variable: "--font-space-mono",
   subsets: ["latin"],
-});
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: ["400", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "Rollover — Time for your money, once a week",
-  description: "Rollover is a calm weekly money check-in for students and young earners. Type in your balances, see what changed, and know the cash you can actually use. Then get on with your week.",
+  title: {
+    default: "Rollover: time for your money, once a week",
+    template: "%s · Rollover",
+  },
+  description:
+    "Five minutes a week. Type in your balances and Rollover works out where your money went, without logging a single transaction. Time for your money, once a week. Then get on with your week.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body
-        className={`${poppins.variable} ${inter.variable} ${geistSans.variable} ${geistMono.variable} ${sourceCodePro.variable} antialiased`}
+        className={`${spaceGrotesk.variable} ${inter.variable} ${spaceMono.variable} antialiased`}
       >
         <AuthProvider>
           <ConditionalNav />

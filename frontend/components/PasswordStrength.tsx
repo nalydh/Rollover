@@ -19,10 +19,10 @@ export function PasswordStrength({ password }: { password: string }) {
   const checks = PASSWORD_CHECKS.map((c) => ({ label: c.label, pass: c.test(password) }));
   const passed = checks.filter((c) => c.pass).length;
   const strengthColor =
-    passed === 0 ? "bg-zinc-200"
-    : passed === 1 ? "bg-red-400"
-    : passed === 2 ? "bg-amber-400"
-    : "bg-emerald-500";
+    passed === 0 ? "bg-surface-sunken"
+    : passed === 1 ? "bg-coral"
+    : passed === 2 ? "bg-warn"
+    : "bg-action";
 
   return (
     <div className="mt-2 space-y-2">
@@ -32,7 +32,7 @@ export function PasswordStrength({ password }: { password: string }) {
           <div
             key={i}
             className={`h-1 flex-1 rounded-full transition-all duration-300 ${
-              i < passed ? strengthColor : "bg-zinc-200"
+              i < passed ? strengthColor : "bg-surface-sunken"
             }`}
           />
         ))}
@@ -43,12 +43,12 @@ export function PasswordStrength({ password }: { password: string }) {
           <span
             key={label}
             className={`flex items-center gap-1 text-xs transition-colors ${
-              pass ? "text-emerald-600" : "text-red-400"
+              pass ? "text-gain" : "text-loss"
             }`}
           >
             {pass
-              ? <CheckCircle2 className="h-3 w-3 text-emerald-500" />
-              : <XCircle className="h-3 w-3 text-red-400" />}
+              ? <CheckCircle2 className="h-3 w-3 text-gain" />
+              : <XCircle className="h-3 w-3 text-loss" />}
             {label}
           </span>
         ))}

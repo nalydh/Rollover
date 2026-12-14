@@ -79,11 +79,11 @@ export function NetWorthCard({ onReady }: { onReady?: () => void }) {
       <CardContent className="space-y-4">
         {/* Big number */}
         <div>
-          <p className={`text-3xl font-bold tracking-tight ${latest.net_worth >= 0 ? "text-emerald-600" : "text-red-600"}`}>
+          <p className={`text-3xl font-bold tracking-tight ${latest.net_worth >= 0 ? "text-gain" : "text-loss"}`}>
             ${money(latest.net_worth)}
           </p>
           {change !== null && (
-            <div className={`flex items-center gap-1 mt-1 text-sm font-medium ${isPositive ? "text-emerald-600" : isNegative ? "text-red-600" : "text-muted-foreground"}`}>
+            <div className={`flex items-center gap-1 mt-1 text-sm font-medium ${isPositive ? "text-gain" : isNegative ? "text-loss" : "text-muted-foreground"}`}>
               {isPositive ? <TrendingUp className="h-4 w-4" /> : isNegative ? <TrendingDown className="h-4 w-4" /> : <Minus className="h-4 w-4" />}
               <span>
                 {isPositive ? "+" : ""}
@@ -101,27 +101,27 @@ export function NetWorthCard({ onReady }: { onReady?: () => void }) {
 
         {/* Breakdown */}
         <div className="grid grid-cols-2 gap-3 text-sm">
-          <div className="rounded-md bg-emerald-50 dark:bg-emerald-950/30 px-3 py-2">
+          <div className="rounded-md bg-gain-soft dark:bg-action/30 px-3 py-2">
             <p className="text-muted-foreground text-xs">Cash</p>
-            <p className="font-semibold text-emerald-700 dark:text-emerald-400">
+            <p className="font-semibold text-gain dark:text-gain">
               ${money(latest.total_cash)}
             </p>
           </div>
-          <div className="rounded-md bg-blue-50 dark:bg-blue-950/30 px-3 py-2">
+          <div className="rounded-md bg-lavender-soft dark:bg-lavender-strong/30 px-3 py-2">
             <p className="text-muted-foreground text-xs">Investments</p>
-            <p className="font-semibold text-blue-700 dark:text-blue-400">
+            <p className="font-semibold text-lavender-strong dark:text-lavender-strong">
               ${money(latest.total_investments)}
             </p>
           </div>
-          <div className="rounded-md bg-amber-50 dark:bg-amber-950/30 px-3 py-2">
+          <div className="rounded-md bg-surface-sunken dark:bg-warn/30 px-3 py-2">
             <p className="text-muted-foreground text-xs">Assets</p>
-            <p className="font-semibold text-amber-700 dark:text-amber-400">
+            <p className="font-semibold text-warn dark:text-warn">
               ${money(latest.total_assets)}
             </p>
           </div>
-          <div className="rounded-md bg-red-50 dark:bg-red-950/30 px-3 py-2">
+          <div className="rounded-md bg-loss-soft dark:bg-loss/30 px-3 py-2">
             <p className="text-muted-foreground text-xs">Liabilities</p>
-            <p className="font-semibold text-red-700 dark:text-red-400">
+            <p className="font-semibold text-loss dark:text-loss">
               -${money(latest.total_liabilities)}
             </p>
           </div>

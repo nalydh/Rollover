@@ -152,11 +152,11 @@ export function BreakdownSheet({
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="font-semibold text-lg">Items</h3>
-            <span className="text-xs text-gray-500">{items.length > 1 ? `${items.length} items` : `${items.length} item`}</span>
+            <span className="text-xs text-ink-muted">{items.length > 1 ? `${items.length} items` : `${items.length} item`}</span>
           </div>
 
           {items.length === 0 && !isAdding ? (
-            <div className="text-center py-8 border-2 border-dashed rounded-lg text-gray-400">
+            <div className="text-center py-8 border-2 border-dashed rounded-lg text-ink-muted">
               <p>No items added yet.</p>
             </div>
           ) : (
@@ -166,7 +166,7 @@ export function BreakdownSheet({
 
                 if (isEditing) {
                   return (
-                    <div key={item.id} className="p-4 border-2 border-primary/30 rounded-lg bg-gray-50 space-y-3">
+                    <div key={item.id} className="p-4 border-2 border-primary/30 rounded-lg bg-canvas space-y-3">
                       <div className="flex items-center justify-between mb-2">
                         <h4 className="font-semibold text-sm">
                           Edit {category} Item
@@ -190,7 +190,7 @@ export function BreakdownSheet({
                           type="text"
                           value={editItemName}
                           onChange={(e) => setEditItemName(e.target.value)}
-                          className="focus-visible:ring-primary-light"
+                          className="focus-visible:ring-focus"
                           maxLength={50}
                         />
                       </div>
@@ -208,7 +208,7 @@ export function BreakdownSheet({
                           value={editItemAmount}
                           onChange={(e) => setEditItemAmount(e.target.value)}
                           pattern="[0-9]*\.?[0-9]*"
-                          className="focus-visible:ring-primary-light"
+                          className="focus-visible:ring-focus"
                           maxLength={15}
                         />
                       </div>
@@ -225,7 +225,7 @@ export function BreakdownSheet({
                         >
                           <SelectTrigger
                             id={`edit-frequency-${item.id}`}
-                            className="focus-visible:ring-primary-light"
+                            className="focus-visible:ring-focus"
                           >
                             <SelectValue />
                           </SelectTrigger>
@@ -240,7 +240,7 @@ export function BreakdownSheet({
                       <div className="flex gap-2 pt-2">
                         <Button
                           onClick={() => handleSaveEdit(item.id)}
-                          className="flex-1 bg-primary-dark hover:bg-primary-light"
+                          className="flex-1 bg-action text-on-action hover:bg-action-hover"
                           disabled={!editItemName || !editItemAmount}
                         >
                           Save Changes
@@ -260,24 +260,24 @@ export function BreakdownSheet({
                 return (
                   <div
                     key={item.id}
-                    className="group flex items-center justify-between p-3 border rounded-md shadow-sm bg-white hover:shadow-md transition-shadow"
+                    className="group flex items-center justify-between p-3 border rounded-md shadow-sm bg-surface hover:shadow-md transition-shadow"
                   >
                     <div>
-                      <p className="font-medium text-gray-800">{item.name}</p>
+                      <p className="font-medium text-ink">{item.name}</p>
                     </div>
                     <div className="flex items-center gap-3">
                       <div className="text-right">
-                        <p className="font-mono font-bold text-gray-700">
+                        <p className="font-mono font-bold text-ink">
                           ${item.amount.toFixed(2)} / {frequencyLabel(item.frequency)}
                         </p>
-                        <p className="text-[11px] text-gray-500">
+                        <p className="text-[11px] text-ink-muted">
                           ${toWeeklyAmount(item.amount, item.frequency).toFixed(2)} / week
                         </p>
                       </div>
                       <Button
                         variant="ghost"
                         size="icon"
-                        className="h-8 w-8 text-gray-400 hover:text-primary hover:bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity"
+                        className="h-8 w-8 text-ink-muted hover:text-primary hover:bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity"
                         onClick={() => handleStartEdit(item)}
                       >
                         <Pencil className="w-4 h-4" />
@@ -285,7 +285,7 @@ export function BreakdownSheet({
                       <Button
                         variant="ghost"
                         size="icon"
-                        className="h-8 w-8 text-gray-400 hover:text-red-500 hover:bg-red-50 opacity-0 group-hover:opacity-100 transition-opacity"
+                        className="h-8 w-8 text-ink-muted hover:text-loss hover:bg-loss-soft opacity-0 group-hover:opacity-100 transition-opacity"
                         onClick={() => handleDeleteItem(item.id)}
                       >
                         <Trash2Icon className="w-4 h-4" />
@@ -297,7 +297,7 @@ export function BreakdownSheet({
 
               {/* ADD NEW ITEM FORM */}
               {isAdding && (
-                <div className="p-4 border-2 border-primary/30 rounded-lg bg-white space-y-3">
+                <div className="p-4 border-2 border-primary/30 rounded-lg bg-surface space-y-3">
                   <div className="flex items-center justify-between mb-2">
                     <h4 className="font-semibold text-sm">
                       New {category} Item
@@ -328,7 +328,7 @@ export function BreakdownSheet({
                       }
                       value={newItemName}
                       onChange={(e) => setNewItemName(e.target.value)}
-                      className="focus-visible:ring-primary-light"
+                      className="focus-visible:ring-focus"
                       maxLength={50}
                     />
                   </div>
@@ -346,7 +346,7 @@ export function BreakdownSheet({
                       value={newItemAmount}
                       onChange={(e) => setNewItemAmount(e.target.value)}
                       pattern="[0-9]*\.?[0-9]*"
-                      className="focus-visible:ring-primary-light"
+                      className="focus-visible:ring-focus"
                       maxLength={15}
                     />
                   </div>
@@ -361,7 +361,7 @@ export function BreakdownSheet({
                         setNewItemFrequency(value as "weekly" | "monthly" | "annually")
                       }
                     >
-                      <SelectTrigger id="item-frequency" className="focus-visible:ring-primary-light">
+                      <SelectTrigger id="item-frequency" className="focus-visible:ring-focus">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -375,7 +375,7 @@ export function BreakdownSheet({
                   <div className="flex gap-2 pt-2">
                     <Button
                       onClick={handleAddItem}
-                      className="flex-1 bg-primary-dark hover:bg-primary-light"
+                      className="flex-1 bg-action text-on-action hover:bg-action-hover"
                       disabled={!newItemName || !newItemAmount}
                     >
                       Add Item
@@ -397,7 +397,7 @@ export function BreakdownSheet({
           {!isAdding && (
             <Button
               variant="outline"
-              className="w-full mt-4 py-6 text-gray-500 hover:text-primary hover:border-primary hover:bg-primary/5 transition-colors"
+              className="w-full mt-4 py-6 text-ink-muted hover:text-primary hover:border-primary hover:bg-primary/5 transition-colors"
               onClick={() => setIsAdding(true)}
             >
               <PlusIcon className="w-4 h-4 mr-2" />

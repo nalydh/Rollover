@@ -93,13 +93,13 @@ export function NetWorthChart() {
       {
         label: "Net Worth",
         data: filteredSnapshots.map((s) => s.net_worth),
-        borderColor: "rgb(16, 185, 129)",    // emerald-500
-        backgroundColor: "rgba(16, 185, 129, 0.1)",
+        borderColor: "rgb(122, 112, 214)",  // lavender-strong
+        backgroundColor: "rgba(122, 112, 214, 0.12)",
         fill: true,
         tension: 0.3,
         pointRadius: 4,
         pointHoverRadius: 6,
-        pointBackgroundColor: "rgb(16, 185, 129)",
+        pointBackgroundColor: "rgb(122, 112, 214)",
       },
     ],
   };

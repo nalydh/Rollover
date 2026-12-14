@@ -35,22 +35,22 @@ function UnsubscribeContent() {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[60vh] px-4 text-center">
-      <div className="max-w-md w-full bg-white p-8 rounded-2xl border border-zinc-100 shadow-sm">
+      <div className="max-w-md w-full bg-surface p-8 rounded-2xl border border-line shadow-sm">
         {status === "loading" && (
           <div className="flex flex-col items-center gap-4">
-            <Loader2 className="h-8 w-8 animate-spin text-emerald-500" />
-            <h2 className="text-xl font-semibold text-zinc-900">Unsubscribing...</h2>
-            <p className="text-zinc-500 text-sm">Please wait while we process your request.</p>
+            <Loader2 className="h-8 w-8 animate-spin text-gain" />
+            <h2 className="text-xl font-semibold text-ink">Unsubscribing...</h2>
+            <p className="text-ink-muted text-sm">Please wait while we process your request.</p>
           </div>
         )}
 
         {status === "success" && (
           <div className="flex flex-col items-center gap-4 animate-in fade-in zoom-in duration-500">
-            <div className="h-12 w-12 rounded-full bg-emerald-100 flex items-center justify-center">
-              <CheckCircle2 className="h-6 w-6 text-emerald-600" />
+            <div className="h-12 w-12 rounded-full bg-gain-soft flex items-center justify-center">
+              <CheckCircle2 className="h-6 w-6 text-gain" />
             </div>
-            <h2 className="text-xl font-semibold text-zinc-900">Successfully Unsubscribed</h2>
-            <p className="text-zinc-500 text-sm">
+            <h2 className="text-xl font-semibold text-ink">Successfully Unsubscribed</h2>
+            <p className="text-ink-muted text-sm">
               You will no longer receive weekly check-in reminders. You can re-enable them later from your account settings if you change your mind.
             </p>
           </div>
@@ -58,18 +58,18 @@ function UnsubscribeContent() {
 
         {status === "error" && (
           <div className="flex flex-col items-center gap-4 animate-in fade-in zoom-in duration-500">
-            <div className="h-12 w-12 rounded-full bg-red-100 flex items-center justify-center">
-              <XCircle className="h-6 w-6 text-red-600" />
+            <div className="h-12 w-12 rounded-full bg-loss-soft flex items-center justify-center">
+              <XCircle className="h-6 w-6 text-loss" />
             </div>
-            <h2 className="text-xl font-semibold text-zinc-900">Unsubscribe Failed</h2>
-            <p className="text-red-500 text-sm">{errorMessage}</p>
+            <h2 className="text-xl font-semibold text-ink">Unsubscribe Failed</h2>
+            <p className="text-loss text-sm">{errorMessage}</p>
           </div>
         )}
 
-        <div className="mt-8 pt-6 border-t border-zinc-100">
+        <div className="mt-8 pt-6 border-t border-line">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm font-medium text-zinc-600 hover:text-zinc-900 transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-medium text-ink-muted hover:text-ink transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />
             Return to Home
@@ -82,8 +82,8 @@ function UnsubscribeContent() {
 
 export default function UnsubscribePage() {
   return (
-    <div className="min-h-screen bg-zinc-50 flex items-center justify-center py-12">
-      <Suspense fallback={<Loader2 className="h-8 w-8 animate-spin text-emerald-500 mx-auto" />}>
+    <div className="min-h-screen bg-canvas flex items-center justify-center py-12">
+      <Suspense fallback={<Loader2 className="h-8 w-8 animate-spin text-gain mx-auto" />}>
         <UnsubscribeContent />
       </Suspense>
     </div>

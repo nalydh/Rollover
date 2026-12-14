@@ -13,23 +13,23 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       return (
         <div className="relative flex items-center">
           {prefix && (
-            <span className="absolute left-3 text-muted-foreground">
+            <span className="pointer-events-none absolute left-5 text-ink-muted">
               {prefix}
             </span>
           )}
           <input
             type={type}
             className={cn(
-              "flex h-9 w-full rounded-md border border-input bg-transparent py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed disabled:opacity-50 md:text-sm",
-              prefix ? "pl-7" : "pl-3",
-              suffix ? "pr-7" : "pr-3",
+              "flex h-control w-full rounded-full border border-input bg-surface py-1 text-body text-ink transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-ink-muted focus-visible:border-focus focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-focus disabled:cursor-not-allowed disabled:bg-surface-sunken disabled:text-ink-muted aria-[invalid=true]:border-loss aria-[invalid=true]:ring-1 aria-[invalid=true]:ring-loss",
+              prefix ? "pl-9" : "pl-5",
+              suffix ? "pr-9" : "pr-5",
               className
             )}
             ref={ref}
             {...props}
           />
           {suffix && (
-            <span className="absolute right-3 text-muted-foreground">
+            <span className="pointer-events-none absolute right-5 text-ink-muted">
               {suffix}
             </span>
           )}
@@ -41,7 +41,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       <input
         type={type}
         className={cn(
-          "flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed disabled:opacity-50 md:text-sm",
+          "flex h-control w-full rounded-full border border-input bg-surface px-5 py-1 text-body text-ink transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-ink-muted focus-visible:border-focus focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-focus disabled:cursor-not-allowed disabled:bg-surface-sunken disabled:text-ink-muted aria-[invalid=true]:border-loss aria-[invalid=true]:ring-1 aria-[invalid=true]:ring-loss",
           className
         )}
         ref={ref}

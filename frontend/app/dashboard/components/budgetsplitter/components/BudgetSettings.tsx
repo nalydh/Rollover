@@ -207,7 +207,7 @@ export function BudgetSettings({
           <div className="border-t" />
 
           {/* General Preferences Section */}
-          <div className="space-y-4 bg-white p-4 rounded-lg border">
+          <div className="space-y-4 bg-surface p-4 rounded-lg border">
             <h3 className="font-semibold text-sm uppercase tracking-wide">
               General Preferences
             </h3>
@@ -216,7 +216,7 @@ export function BudgetSettings({
               <div className="space-y-2">
                 <Label htmlFor="weekStart" className="text-sm font-medium">Week Starts On</Label>
                 <Select value={weekStartDay} onValueChange={setWeekStartDay}>
-                  <SelectTrigger id="weekStart" className="focus-visible:ring-primary-light">
+                  <SelectTrigger id="weekStart" className="focus-visible:ring-focus">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -229,7 +229,7 @@ export function BudgetSettings({
               <div className="space-y-2">
                 <Label htmlFor="incomeType" className="text-sm font-medium">Income Type</Label>
                 <Select value={incomeType} onValueChange={setIncomeType}>
-                  <SelectTrigger id="incomeType" className="focus-visible:ring-primary-light">
+                  <SelectTrigger id="incomeType" className="focus-visible:ring-focus">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -251,10 +251,10 @@ export function BudgetSettings({
                     value={salaryAmount}
                     onChange={(e) => setSalaryAmount(e.target.value)}
                     placeholder="e.g. 60000"
-                    className={(!salaryAmount || Number(salaryAmount) <= 0) ? "border-red-400 bg-red-50/50 focus-visible:ring-red-400" : ""}
+                    className={(!salaryAmount || Number(salaryAmount) <= 0) ? "border-loss bg-loss-soft/50 focus-visible:ring-loss" : ""}
                   />
                   {(!salaryAmount || Number(salaryAmount) <= 0) && (
-                    <p className="text-[11px] text-red-600 font-medium tracking-tight">
+                    <p className="text-[11px] text-loss font-medium tracking-tight">
                       * A salary amount is required
                     </p>
                   )}
@@ -276,7 +276,7 @@ export function BudgetSettings({
               </div>
             )}
 
-            <div className="flex items-start gap-2 text-xs text-muted-foreground bg-white p-3 rounded border">
+            <div className="flex items-start gap-2 text-xs text-muted-foreground bg-surface p-3 rounded border">
               <InfoIcon className="w-4 h-4 mt-0.5 flex-shrink-0" />
               <p>
                 {incomeType === "salary" 
@@ -287,7 +287,7 @@ export function BudgetSettings({
           </div>
 
           {error && (
-            <div className="flex items-center gap-2 text-sm text-red-600 bg-red-50 p-3 rounded">
+            <div className="flex items-center gap-2 text-sm text-loss bg-loss-soft p-3 rounded">
               <InfoIcon className="w-4 h-4" />
               <span>{error}</span>
             </div>
@@ -304,7 +304,7 @@ export function BudgetSettings({
             <Button 
               type="submit"
               disabled={!isValid}
-              className="bg-primary-dark hover:bg-primary-light disabled:opacity-50"
+              className="bg-action text-on-action hover:bg-action-hover disabled:opacity-50"
             >
               Save Changes
             </Button>
