@@ -79,6 +79,7 @@ created from scratch, so delete `local.db` if a local schema drifts.
   redirect URI in Google Cloud Console. Email/password sign-in works without any
   of that.
 - **Production env vars**: backend (DigitalOcean) needs `JWT_SECRET`,
-  `DATABASE_URL`, `GOOGLE_CLIENT_ID`, `RESEND_API_KEY`, `APP_URL`/`APP_URLS`;
+  `DATABASE_URL`, `GOOGLE_CLIENT_ID`, `RESEND_API_KEY`, `APP_URL`/`APP_URLS`, and
+  `APP_URL_REGEX` to let Vercel preview deployments call the API;
   frontend (Vercel) needs `NEXT_PUBLIC_API_BASE`, `NEXTAUTH_URL`,
   `NEXTAUTH_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`.

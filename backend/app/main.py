@@ -1,4 +1,5 @@
 import os
+import re
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -60,13 +61,26 @@ for _url in os.getenv("APP_URLS", os.getenv("APP_URL", "")).split(","):
     if _url and _url not in _allowed_origins:
         _allowed_origins.append(_url)
 
+# Vercel preview deployments get a new hostname per branch, so they can't be
+# listed one by one. Set APP_URL_REGEX to allow them, for example:
+#   https://studult-finance-.*-dylans-projects-58e14e06\.vercel\.app
+_allowed_origin_regex = os.getenv("APP_URL_REGEX") or None
+
+
+def _origin_allowed(origin: str) -> bool:
+    if origin in _allowed_origins:
+        return True
+    return bool(_allowed_origin_regex and re.fullmatch(_allowed_origin_regex, origin))
+
+
 # This prints to the DigitalOcean runtime logs — confirms exactly what origins
 # the running instance sees. Check the app's Runtime Logs after your next deploy.
-print(f"[CORS] Allowed origins: {_allowed_origins}")
+print(f"[CORS] Allowed origins: {_allowed_origins} (pattern: {_allowed_origin_regex})")
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=_allowed_origins,
+    allow_origin_regex=_allowed_origin_regex,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -86,7 +100,7 @@ def _cors_aware_rate_limit_handler(request: Request, exc: RateLimitExceeded) -> 
     headers: dict[str, str] = {}
     if hasattr(exc, "retry_after"):
         headers["Retry-After"] = str(exc.retry_after)
-    if origin in _allowed_origins:
+    if _origin_allowed(origin):
         headers["Access-Control-Allow-Origin"] = origin
         headers["Access-Control-Allow-Credentials"] = "true"
         headers["Vary"] = "Origin"
