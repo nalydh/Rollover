@@ -82,15 +82,15 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen flex bg-white">
+    <div className="min-h-screen flex bg-surface">
 
       {/* ─── Left panel — brand ─────────────────────────────── */}
-      <div className="ground-night hidden lg:flex lg:w-1/2 flex-col justify-between bg-zinc-950 p-12 relative overflow-hidden">
+      <div className="ground-night hidden lg:flex lg:w-1/2 flex-col justify-between bg-night p-12 relative overflow-hidden">
 
         {/* Background glow */}
         <div aria-hidden className="pointer-events-none absolute inset-0">
-          <div className="absolute top-[25%] left-[20%] h-[500px] w-[500px] rounded-full bg-emerald-900/20 blur-[100px]" />
-          <div className="absolute bottom-[10%] right-[10%] h-[300px] w-[300px] rounded-full bg-emerald-800/10 blur-[80px]" />
+          <div className="absolute top-[25%] left-[20%] h-[500px] w-[500px] rounded-full bg-action/20 blur-[100px]" />
+          <div className="absolute bottom-[10%] right-[10%] h-[300px] w-[300px] rounded-full bg-action/10 blur-[80px]" />
         </div>
 
         {/* Logo */}
@@ -100,11 +100,11 @@ export default function RegisterPage() {
 
         {/* Centre copy */}
         <div className="relative z-10 space-y-6">
-          <h1 className="text-4xl font-bold leading-tight text-white">
+          <h1 className="text-4xl font-bold leading-tight text-on-night">
             Start building<br />
-            <span className="text-emerald-400">conscious wealth.</span>
+            <span className="text-lime">conscious wealth.</span>
           </h1>
-          <p className="text-zinc-400 text-base leading-relaxed max-w-sm">
+          <p className="text-on-night-muted text-base leading-relaxed max-w-sm">
             Join Rollover and start monitoring your net worth. 
             A simple regular check-in system is all it takes to build financial 
             awareness and start building wealth.
@@ -118,29 +118,29 @@ export default function RegisterPage() {
               "Your numbers stay yours",
             ].map((point) => (
               <div key={point} className="flex items-center gap-3">
-                <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/20">
-                  <div className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-action/20">
+                  <div className="h-1.5 w-1.5 rounded-full bg-lime" />
                 </div>
-                <p className="text-sm text-zinc-400">{point}</p>
+                <p className="text-sm text-on-night-muted">{point}</p>
               </div>
             ))}
           </div>
         </div>
 
         {/* Bottom tagline */}
-        <p className="relative z-10 text-xs text-zinc-700">
+        <p className="relative z-10 text-xs text-ink">
           Manual first. Always.
         </p>
       </div>
 
       {/* ─── Right panel — form ──────────────────────────────── */}
-      <div className="relative flex flex-1 flex-col justify-center px-6 py-12 lg:px-16 bg-white">
+      <div className="relative flex flex-1 flex-col justify-center px-6 py-12 lg:px-16 bg-surface">
 
         {/* Back to home */}
         <div className="absolute top-6 left-6">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-sm text-zinc-400 hover:text-zinc-700 transition-colors group"
+            className="inline-flex items-center gap-1.5 text-sm text-ink-muted hover:text-ink transition-colors group"
           >
             <ArrowLeft className="h-4 w-4 group-hover:-translate-x-0.5 transition-transform" />
             Back to home
@@ -149,17 +149,17 @@ export default function RegisterPage() {
 
         <div className="mx-auto w-full max-w-sm">
           <div className="mb-8">
-            <h2 className="text-2xl font-bold text-zinc-900">
+            <h2 className="text-2xl font-bold text-ink">
               Create your account
             </h2>
-            <p className="mt-1.5 text-sm text-zinc-500">
+            <p className="mt-1.5 text-sm text-ink-muted">
               It only takes a minute.
             </p>
           </div>
 
           {/* Error message */}
           {error && (
-            <div className="mb-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+            <div className="mb-5 rounded-lg border border-loss/40 bg-loss-soft px-4 py-3 text-sm text-loss">
               {error}
             </div>
           )}
@@ -170,10 +170,10 @@ export default function RegisterPage() {
             type="button"
             onClick={handleGoogleSignIn}
             disabled={googleLoading || isLoading || !consentChecked}
-            className="w-full flex items-center justify-center gap-3 rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-sm font-medium text-zinc-700 shadow-sm hover:bg-zinc-50 hover:border-zinc-300 transition-all duration-200 disabled:opacity-50"
+            className="w-full flex items-center justify-center gap-3 rounded-xl border border-line bg-surface px-4 py-2.5 text-sm font-medium text-ink shadow-sm hover:bg-canvas hover:border-line transition-all duration-200 disabled:opacity-50"
           >
             {googleLoading ? (
-              <Loader2 className="h-4 w-4 animate-spin text-zinc-400" />
+              <Loader2 className="h-4 w-4 animate-spin text-ink-muted" />
             ) : (
               <GoogleIcon />
             )}
@@ -183,10 +183,10 @@ export default function RegisterPage() {
           {/* Divider */}
           <div className="relative my-6">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-zinc-200" />
+              <div className="w-full border-t border-line" />
             </div>
             <div className="relative flex justify-center">
-              <span className="bg-white px-3 text-xs text-zinc-400 uppercase tracking-wider">or</span>
+              <span className="bg-surface px-3 text-xs text-ink-muted uppercase tracking-wider">or</span>
             </div>
           </div>
 
@@ -194,8 +194,8 @@ export default function RegisterPage() {
           <form id="register-form" onSubmit={handleRegister} className="space-y-4">
             {/* Name (optional) */}
             <div>
-              <label htmlFor="register-name" className="block text-sm font-medium text-zinc-700 mb-1.5">
-                Name <span className="text-zinc-400 font-normal">(optional)</span>
+              <label htmlFor="register-name" className="block text-sm font-medium text-ink mb-1.5">
+                Name <span className="text-ink-muted font-normal">(optional)</span>
               </label>
               <input
                 id="register-name"
@@ -205,13 +205,13 @@ export default function RegisterPage() {
                 placeholder="Your name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-400 transition-all"
+                className="w-full rounded-xl border border-line bg-surface px-4 py-2.5 text-sm text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-focus/40 focus:border-gain transition-all"
               />
             </div>
 
             {/* Email */}
             <div>
-              <label htmlFor="register-email" className="block text-sm font-medium text-zinc-700 mb-1.5">
+              <label htmlFor="register-email" className="block text-sm font-medium text-ink mb-1.5">
                 Email
               </label>
               <input
@@ -223,13 +223,13 @@ export default function RegisterPage() {
                 placeholder="you@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-400 transition-all"
+                className="w-full rounded-xl border border-line bg-surface px-4 py-2.5 text-sm text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-focus/40 focus:border-gain transition-all"
               />
             </div>
 
             {/* Password */}
             <div>
-              <label htmlFor="register-password" className="block text-sm font-medium text-zinc-700 mb-1.5">
+              <label htmlFor="register-password" className="block text-sm font-medium text-ink mb-1.5">
                 Password
               </label>
               <div className="relative">
@@ -243,12 +243,12 @@ export default function RegisterPage() {
                   placeholder="••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full rounded-xl border border-zinc-200 bg-white px-4 py-2.5 pr-11 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-400 transition-all"
+                  className="w-full rounded-xl border border-line bg-surface px-4 py-2.5 pr-11 text-sm text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-focus/40 focus:border-gain transition-all"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 transition-colors"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-ink-muted hover:text-ink-muted transition-colors"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -266,14 +266,14 @@ export default function RegisterPage() {
                   type="checkbox"
                   checked={consentChecked}
                   onChange={(e) => setConsentChecked(e.target.checked)}
-                  className="h-4 w-4 rounded border-zinc-300 text-emerald-600 focus:ring-emerald-500/40 transition-all"
+                  className="h-4 w-4 rounded border-line text-gain focus:ring-focus/40 transition-all"
                 />
               </div>
               <div className="text-sm">
-                <label htmlFor="consent" className="font-medium text-zinc-700">
+                <label htmlFor="consent" className="font-medium text-ink">
                   Terms & Communication
                 </label>
-                <p className="text-zinc-500 mt-0.5">
+                <p className="text-ink-muted mt-0.5">
                   I agree to the Privacy Policy and to receive weekly check-in reminder emails.
                 </p>
               </div>
@@ -284,7 +284,7 @@ export default function RegisterPage() {
               id="register-submit-button"
               type="submit"
               disabled={isLoading || googleLoading || !canSubmit}
-              className="w-full flex items-center justify-center gap-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white py-2.5 text-sm font-semibold transition-all duration-200 shadow-sm disabled:opacity-40 disabled:cursor-not-allowed group mt-2"
+              className="w-full flex items-center justify-center gap-2 rounded-xl bg-night hover:bg-night text-on-night py-2.5 text-sm font-semibold transition-all duration-200 shadow-sm disabled:opacity-40 disabled:cursor-not-allowed group mt-2"
             >
               {isLoading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -298,11 +298,11 @@ export default function RegisterPage() {
           </form>
 
           {/* Sign in link */}
-          <p className="mt-6 text-center text-sm text-zinc-500">
+          <p className="mt-6 text-center text-sm text-ink-muted">
             Already have an account?{" "}
             <Link
               href="/auth/signin"
-              className="font-medium text-emerald-600 hover:text-emerald-700 transition-colors"
+              className="font-medium text-gain hover:text-gain transition-colors"
             >
               Sign in
             </Link>

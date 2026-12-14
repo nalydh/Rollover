@@ -92,7 +92,7 @@ function DashboardContent() {
   if (status === "loading" || isCheckingPrefs) {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center gap-4">
-        <Loader2 className="h-8 w-8 animate-spin text-emerald-500" />
+        <Loader2 className="h-8 w-8 animate-spin text-gain" />
         <p className="text-sm text-muted-foreground">Loading your dashboard…</p>
       </div>
     );
@@ -103,7 +103,7 @@ function DashboardContent() {
       {/* Spinner overlay shown until all cards are ready */}
       {!allCardsReady && (
         <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-background">
-          <Loader2 className="h-8 w-8 animate-spin text-emerald-500" />
+          <Loader2 className="h-8 w-8 animate-spin text-gain" />
           <p className="text-sm text-muted-foreground">Loading your dashboard…</p>
         </div>
       )}
@@ -128,7 +128,7 @@ function DashboardContent() {
               <button
                 onClick={() => { setTourKey((k) => k + 1); setShowTour(true); }}
                 title="Start guided tour"
-                className="group flex items-center justify-center w-7 h-7 rounded-full border-2 border-emerald-300 bg-emerald-50 text-emerald-600 hover:bg-emerald-500 hover:border-emerald-500 hover:text-white transition-all duration-200 shadow-sm hover:shadow-emerald-200 hover:shadow-md"
+                className="group flex items-center justify-center w-7 h-7 rounded-full border-2 border-gain/40 bg-gain-soft text-gain hover:bg-action hover:border-gain hover:text-on-night transition-all duration-200 shadow-sm hover:shadow-md"
               >
                 <HelpCircle className="w-3.5 h-3.5 transition-transform duration-200 group-hover:scale-110" />
               </button>
@@ -140,7 +140,7 @@ function DashboardContent() {
           <div className="flex items-center gap-4">
             <Link
               href="/analytics"
-              className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-800 transition-colors duration-200 group"
+              className="inline-flex items-center gap-1.5 text-sm text-ink-muted hover:text-ink transition-colors duration-200 group"
             >
               View Analytics
               <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-200" />

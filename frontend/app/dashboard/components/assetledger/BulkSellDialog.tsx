@@ -63,8 +63,8 @@ export function BulkSellDialog({ open, onOpenChange, assets, categories, onSubmi
       <DialogContent className="max-h-[85vh] overflow-y-auto">
         <DialogHeader>
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-100 dark:bg-emerald-950">
-              <DollarSign className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gain-soft dark:bg-action">
+              <DollarSign className="h-5 w-5 text-gain dark:text-gain" />
             </div>
             <div>
               <DialogTitle>Sell {assets.length} Asset{assets.length !== 1 && "s"}</DialogTitle>
@@ -115,12 +115,12 @@ export function BulkSellDialog({ open, onOpenChange, assets, categories, onSubmi
                     return (
                       <div className="flex items-center gap-1.5 text-xs">
                         {isProfit
-                          ? <TrendingUp className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
-                          : <TrendingDown className="h-3 w-3 text-red-500 dark:text-red-400" />
+                          ? <TrendingUp className="h-3 w-3 text-gain dark:text-gain" />
+                          : <TrendingDown className="h-3 w-3 text-loss dark:text-loss" />
                         }
                         <span className={cn(
                           "font-medium",
-                          isProfit ? "text-emerald-600 dark:text-emerald-400" : "text-red-500 dark:text-red-400"
+                          isProfit ? "text-gain dark:text-gain" : "text-loss dark:text-loss"
                         )}>
                           {isProfit ? "+" : ""}${money(pl)} {isProfit ? "Profit" : "Loss"}
                         </span>
@@ -180,8 +180,8 @@ export function BulkSellDialog({ open, onOpenChange, assets, categories, onSubmi
               <div className={cn(
                 "rounded-md border p-3 text-sm space-y-2",
                 isProfit
-                  ? "border-emerald-200 bg-emerald-50 dark:border-emerald-900 dark:bg-emerald-950/40"
-                  : "border-red-200 bg-red-50 dark:border-red-900 dark:bg-red-950/40"
+                  ? "border-gain/40 bg-gain-soft dark:border-gain dark:bg-action/40"
+                  : "border-loss/40 bg-loss-soft dark:border-loss dark:bg-loss/40"
               )}>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Total Sale Value</span>
@@ -192,14 +192,14 @@ export function BulkSellDialog({ open, onOpenChange, assets, categories, onSubmi
                 <div className="flex items-center justify-between">
                   <span className="flex items-center gap-1.5 text-muted-foreground">
                     {isProfit
-                      ? <TrendingUp className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                      : <TrendingDown className="h-3.5 w-3.5 text-red-500 dark:text-red-400" />
+                      ? <TrendingUp className="h-3.5 w-3.5 text-gain dark:text-gain" />
+                      : <TrendingDown className="h-3.5 w-3.5 text-loss dark:text-loss" />
                     }
                     {isProfit ? "Total Profit" : "Total Loss"}
                   </span>
                   <span className={cn(
                     "font-semibold",
-                    isProfit ? "text-emerald-600 dark:text-emerald-400" : "text-red-500 dark:text-red-400"
+                    isProfit ? "text-gain dark:text-gain" : "text-loss dark:text-loss"
                   )}>
                     {isProfit ? "+" : ""}${money(totalPL)}
                   </span>
@@ -217,7 +217,7 @@ export function BulkSellDialog({ open, onOpenChange, assets, categories, onSubmi
             <Button
               type="submit"
               disabled={!bulkDestinationWallet || Object.values(bulkSalePrices).some((p) => !p)}
-              className="bg-emerald-600 text-white hover:bg-emerald-700 dark:bg-emerald-600 dark:hover:bg-emerald-700"
+              className="bg-action text-on-night hover:bg-action dark:bg-action dark:hover:bg-action"
             >
               <DollarSign className="h-4 w-4 mr-1" />
               Confirm {assets.length} Sale{assets.length !== 1 && "s"}

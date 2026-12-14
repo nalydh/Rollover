@@ -127,32 +127,32 @@ export default function WelcomePage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-4">
-      <div className="w-full max-w-4xl bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-100 flex flex-col md:flex-row min-h-[600px]">
+    <div className="min-h-screen bg-canvas flex flex-col items-center justify-center p-4">
+      <div className="w-full max-w-4xl bg-surface rounded-2xl shadow-xl overflow-hidden border border-line flex flex-col md:flex-row min-h-[600px]">
         {/* Left Sidebar */}
-        <div className="bg-emerald-600 text-white p-8 md:w-1/3 flex flex-col justify-between">
+        <div className="bg-action text-on-night p-8 md:w-1/3 flex flex-col justify-between">
           <div>
             <h1 className="text-3xl font-bold mb-2">Welcome!</h1>
-            <p className="text-emerald-100 mb-8">
+            <p className="text-lime mb-8">
               Let's get your Rollover account set up. This will only take a minute.
             </p>
             
             <div className="space-y-6">
               <div className={`flex items-center gap-3 transition-opacity ${step >= 1 ? "opacity-100" : "opacity-50"}`}>
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold ${step === 1 ? "bg-white text-emerald-600" : "bg-emerald-500 text-white"}`}>1</div>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold ${step === 1 ? "bg-surface text-gain" : "bg-action text-on-night"}`}>1</div>
                 <span className={step === 1 ? "font-semibold" : ""}>Strategy</span>
               </div>
               <div className={`flex items-center gap-3 transition-opacity ${step >= 2 ? "opacity-100" : "opacity-50"}`}>
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold ${step === 2 ? "bg-white text-emerald-600" : step > 2 ? "bg-emerald-500 text-white" : "bg-emerald-800 text-emerald-300"}`}>2</div>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold ${step === 2 ? "bg-surface text-gain" : step > 2 ? "bg-action text-on-night" : "bg-action text-lime"}`}>2</div>
                 <span className={step === 2 ? "font-semibold" : ""}>Income Setup</span>
               </div>
               <div className={`flex items-center gap-3 transition-opacity ${step >= 3 ? "opacity-100" : "opacity-50"}`}>
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold ${step === 3 ? "bg-white text-emerald-600" : step > 3 ? "bg-emerald-500 text-white" : "bg-emerald-800 text-emerald-300"}`}>3</div>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold ${step === 3 ? "bg-surface text-gain" : step > 3 ? "bg-action text-on-night" : "bg-action text-lime"}`}>3</div>
                 <span className={step === 3 ? "font-semibold" : ""}>Preferences</span>
               </div>
             </div>
           </div>
-          <div className="mt-8 text-sm text-emerald-200">
+          <div className="mt-8 text-sm text-lime">
             You can always change these settings later from your dashboard.
           </div>
         </div>
@@ -177,28 +177,28 @@ export default function WelcomePage() {
             {step === 2 && (
               <div className="space-y-8">
                 <div>
-                  <h2 className="text-2xl font-bold text-slate-800 mb-2">Income Details</h2>
-                  <p className="text-slate-600">Tell us how you get paid so we can automate your reporting appropriately.</p>
+                  <h2 className="text-2xl font-bold text-ink mb-2">Income Details</h2>
+                  <p className="text-ink-muted">Tell us how you get paid so we can automate your reporting appropriately.</p>
                 </div>
 
                 <div className="space-y-6">
                   <div className="space-y-3">
-                    <label className="text-sm font-semibold text-slate-700">Income Type</label>
+                    <label className="text-sm font-semibold text-ink">Income Type</label>
                     <div className="flex gap-4">
-                      <label className={`flex-1 border rounded-lg p-4 cursor-pointer transition-all ${incomeType === 'Salary' ? 'border-emerald-500 bg-emerald-50 text-emerald-700 ring-1 ring-emerald-500' : 'border-slate-200 hover:border-slate-300'}`}>
+                      <label className={`flex-1 border rounded-lg p-4 cursor-pointer transition-all ${incomeType === 'Salary' ? 'border-gain bg-gain-soft text-gain ring-1 ring-focus' : 'border-line hover:border-line'}`}>
                         <div className="flex items-center gap-2 mb-1">
                           <Briefcase className="w-5 h-5" />
                           <span className="font-semibold">Salary</span>
                         </div>
-                        <p className="text-xs text-slate-500">Consistent paycheck</p>
+                        <p className="text-xs text-ink-muted">Consistent paycheck</p>
                         <input type="radio" name="incomeType" value="Salary" className="hidden" checked={incomeType === "Salary"} onChange={(e) => setIncomeType(e.target.value)} />
                       </label>
-                      <label className={`flex-1 border rounded-lg p-4 cursor-pointer transition-all ${incomeType === 'Casual' ? 'border-emerald-500 bg-emerald-50 text-emerald-700 ring-1 ring-emerald-500' : 'border-slate-200 hover:border-slate-300'}`}>
+                      <label className={`flex-1 border rounded-lg p-4 cursor-pointer transition-all ${incomeType === 'Casual' ? 'border-gain bg-gain-soft text-gain ring-1 ring-focus' : 'border-line hover:border-line'}`}>
                          <div className="flex items-center gap-2 mb-1">
                           <HandCoins className="w-5 h-5" />
                           <span className="font-semibold">Casual</span>
                         </div>
-                        <p className="text-xs text-slate-500">Variable paycheck</p>
+                        <p className="text-xs text-ink-muted">Variable paycheck</p>
                         <input type="radio" name="incomeType" value="Casual" className="hidden" checked={incomeType === "Casual"} onChange={(e) => setIncomeType(e.target.value)} />
                       </label>
                     </div>
@@ -207,7 +207,7 @@ export default function WelcomePage() {
                   {incomeType === "Salary" && (
                     <>
                       <div className="space-y-2">
-                        <label className="text-sm font-semibold text-slate-700">Salary Amount</label>
+                        <label className="text-sm font-semibold text-ink">Salary Amount</label>
                         <Input 
                           type="number" 
                           placeholder="0.00" 
@@ -217,9 +217,9 @@ export default function WelcomePage() {
                         />
                       </div>
                       <div className="space-y-2">
-                        <label className="text-sm font-semibold text-slate-700">Payment Frequency</label>
+                        <label className="text-sm font-semibold text-ink">Payment Frequency</label>
                         <select 
-                          className="w-full border border-slate-200 rounded-md p-2.5 outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-shadow"
+                          className="w-full border border-line rounded-md p-2.5 outline-none focus:ring-2 focus:ring-focus focus:border-gain transition-shadow"
                           value={salaryFrequency}
                           onChange={(e) => setSalaryFrequency(e.target.value)}
                         >
@@ -238,22 +238,22 @@ export default function WelcomePage() {
             {step === 3 && (
               <div className="space-y-8">
                  <div>
-                  <h2 className="text-2xl font-bold text-slate-800 mb-2">Final Preferences</h2>
-                  <p className="text-slate-600">When do you want your weekly budget cycle to reset?</p>
+                  <h2 className="text-2xl font-bold text-ink mb-2">Final Preferences</h2>
+                  <p className="text-ink-muted">When do you want your weekly budget cycle to reset?</p>
                 </div>
 
                 <div className="space-y-6">
                   <div className="space-y-3">
-                    <label className="text-sm font-semibold text-slate-700">Week Starts On</label>
+                    <label className="text-sm font-semibold text-ink">Week Starts On</label>
                     <div className="flex gap-4">
-                      <label className={`flex-1 border rounded-lg p-5 cursor-pointer transition-all ${weekStartsOn === 'Monday' ? 'border-emerald-500 bg-emerald-50 text-emerald-700 ring-1 ring-emerald-500' : 'border-slate-200 hover:border-slate-300'}`}>
+                      <label className={`flex-1 border rounded-lg p-5 cursor-pointer transition-all ${weekStartsOn === 'Monday' ? 'border-gain bg-gain-soft text-gain ring-1 ring-focus' : 'border-line hover:border-line'}`}>
                         <div className="flex items-center gap-2 mb-1 justify-center">
                           <Calendar className="w-5 h-5" />
                           <span className="font-semibold text-lg">Monday</span>
                         </div>
                         <input type="radio" name="weekStartsOn" value="Monday" className="hidden" checked={weekStartsOn === "Monday"} onChange={(e) => setWeekStartsOn(e.target.value)} />
                       </label>
-                      <label className={`flex-1 border rounded-lg p-5 cursor-pointer transition-all ${weekStartsOn === 'Sunday' ? 'border-emerald-500 bg-emerald-50 text-emerald-700 ring-1 ring-emerald-500' : 'border-slate-200 hover:border-slate-300'}`}>
+                      <label className={`flex-1 border rounded-lg p-5 cursor-pointer transition-all ${weekStartsOn === 'Sunday' ? 'border-gain bg-gain-soft text-gain ring-1 ring-focus' : 'border-line hover:border-line'}`}>
                          <div className="flex items-center gap-2 mb-1 justify-center">
                           <Calendar className="w-5 h-5" />
                           <span className="font-semibold text-lg">Sunday</span>
@@ -267,15 +267,15 @@ export default function WelcomePage() {
             )}
             
             {apiError && (
-              <div className="mt-6 p-4 rounded-lg bg-red-50 border border-red-200 text-red-600 text-sm">
+              <div className="mt-6 p-4 rounded-lg bg-loss-soft border border-loss/40 text-loss text-sm">
                 <span className="font-semibold">Error:</span> {apiError}
               </div>
             )}
           </div>
 
-          <div className="flex justify-between items-center mt-12 pt-6 border-t border-slate-100">
+          <div className="flex justify-between items-center mt-12 pt-6 border-t border-line">
             {step > 1 ? (
-              <Button variant="ghost" onClick={() => setStep(step - 1)} className="text-slate-500 hover:text-slate-700">
+              <Button variant="ghost" onClick={() => setStep(step - 1)} className="text-ink-muted hover:text-ink">
                 <ArrowLeft className="w-4 h-4 mr-2" /> Back
               </Button>
             ) : (
@@ -285,7 +285,7 @@ export default function WelcomePage() {
             {step < 3 ? (
               <Button 
                 onClick={() => setStep(step + 1)} 
-                className="bg-emerald-600 hover:bg-emerald-700 text-white"
+                className="bg-action hover:bg-action text-on-night"
                 disabled={(step === 1 && !isStep1Valid()) || (step === 2 && !isStep2Valid())}
               >
                 Continue <ArrowRight className="w-4 h-4 ml-2" />
@@ -293,7 +293,7 @@ export default function WelcomePage() {
             ) : (
               <Button 
                 onClick={handleSubmit} 
-                className="bg-emerald-600 hover:bg-emerald-700 text-white min-w-[120px]"
+                className="bg-action hover:bg-action text-on-night min-w-[120px]"
                 disabled={isSubmitting}
               >
                 {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : "Complete Setup"}

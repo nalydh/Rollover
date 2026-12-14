@@ -277,21 +277,21 @@ function BudgetForm({ onReady }: { onReady?: () => void }) {
   const walletTypes = [
     {
       name: "Needs" as const,
-      icon: <Wallet className="text-green-400" />,
+      icon: <Wallet className="text-gain" />,
       value: splitAmounts?.needs || 0,
       percent: splitData?.needs || 0,
       items: budgetItems ? budgetItems.filter((item) => item.category === "Needs") : [],
     },
     {
       name: "Wants" as const,
-      icon: <PiggyBankIcon className="text-blue-600" />,
+      icon: <PiggyBankIcon className="text-lavender-strong" />,
       value: splitAmounts?.wants || 0,
       percent: splitData?.wants || 0,
       items: budgetItems ? budgetItems.filter((item) => item.category === "Wants") : [],
     },
     {
       name: "Savings" as const,
-      icon: <TrendingUp className="text-green-600" />,
+      icon: <TrendingUp className="text-gain" />,
       value: splitAmounts?.savings || 0,
       percent: splitData?.savings || 0,
       items: budgetItems ? budgetItems.filter((item) => item.category === "Savings") : [],
@@ -311,21 +311,21 @@ function BudgetForm({ onReady }: { onReady?: () => void }) {
       />
     )}
     <form onSubmit={handleSubmit}>
-      <Card id="tour-budget-splitter" style={{ scrollMarginTop: '80px' }} className={`w-full transition-all duration-300 ${!isLockedOut ? "border-2 border-emerald-500 shadow-lg shadow-emerald-500/10" : ""}`}>
+      <Card id="tour-budget-splitter" style={{ scrollMarginTop: '80px' }} className={`w-full transition-all duration-300 ${!isLockedOut ? "border-2 border-gain shadow-lg" : ""}`}>
         <CardHeader>
           <CardTitle className="text-center text-2xl font-bold flex items-center justify-center gap-2">
             Weekly Budget Splitter
             {!isLockedOut && (
               <span className="flex h-3 w-3 relative">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-lime opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-3 w-3 bg-action"></span>
               </span>
             )}
           </CardTitle>
-          <CardDescription className="text-center text-gray-600 flex flex-col items-center gap-2">
+          <CardDescription className="text-center text-ink-muted flex flex-col items-center gap-2">
             <span>Week of {format(weekStart, "MMM dd")} - {format(weekEnd, "MMM dd, yyyy")}</span>
             {!isLockedOut && (
-              <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+              <span className="text-xs font-semibold text-gain bg-gain-soft px-3 py-1 rounded-full border border-gain/40">
                 Awaiting your submission
               </span>
             )}
@@ -392,7 +392,7 @@ function BudgetForm({ onReady }: { onReady?: () => void }) {
                       </div>
 
                       <AccordionContent>
-                        <Card className="ml-8 mr-2 bg-gray-50">
+                        <Card className="ml-8 mr-2 bg-canvas">
                           <CardContent className="p-4 space-y-2 text-sm">
                             {wallet.items.length === 0 ? (
                               <p className="text-muted-foreground text-xs italic">No items yet</p>
@@ -422,8 +422,8 @@ function BudgetForm({ onReady }: { onReady?: () => void }) {
                                   <span
                                     className={`font-mono ${
                                       unallocated < 0
-                                        ? "text-red-600"
-                                        : "text-green-600"
+                                        ? "text-loss"
+                                        : "text-gain"
                                     }`}
                                   >
                                     ${unallocated.toFixed(2)}
@@ -442,7 +442,7 @@ function BudgetForm({ onReady }: { onReady?: () => void }) {
                                 type="button"
                                 variant="outline"
                                 size="sm" 
-                                className="w-full mt-2 border-dashed text-primary hover:border-black hover:bg-white hover:scale-[1.02] active:scale-[0.98]"
+                                className="w-full mt-2 border-dashed text-primary hover:border-black hover:bg-surface hover:scale-[1.02] active:scale-[0.98]"
                               >
                                 <Settings2 className="w-3 h-3 mr-1" />
                                 Manage
@@ -459,7 +459,7 @@ function BudgetForm({ onReady }: { onReady?: () => void }) {
           </div>
               <hr/>
           {submitError && (
-            <div className="rounded-md bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
+            <div className="rounded-md bg-loss-soft border border-loss/40 px-4 py-3 text-sm text-loss">
               {submitError}
             </div>
           )}

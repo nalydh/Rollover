@@ -35,18 +35,18 @@ const MAX_ACCOUNTS = 10;
 
 const CATEGORY_STYLE: Record<string, { bg: string; text: string; icon: React.ReactNode }> = {
   Cash: {
-    bg: "bg-emerald-100 dark:bg-emerald-950",
-    text: "text-emerald-700 dark:text-emerald-300",
+    bg: "bg-gain-soft dark:bg-action",
+    text: "text-gain dark:text-lime",
     icon: <Banknote className="h-3 w-3" />,
   },
   Investment: {
-    bg: "bg-blue-100 dark:bg-blue-950",
-    text: "text-blue-700 dark:text-blue-300",
+    bg: "bg-lavender-soft dark:bg-lavender-strong",
+    text: "text-lavender-strong dark:text-lavender-strong",
     icon: <TrendingUp className="h-3 w-3" />,
   },
   Liability: {
-    bg: "bg-red-100 dark:bg-red-950",
-    text: "text-red-700 dark:text-red-300",
+    bg: "bg-loss-soft dark:bg-loss",
+    text: "text-loss dark:text-loss",
     icon: <CreditCard className="h-3 w-3" />,
   },
 };
@@ -215,26 +215,26 @@ export default function AccountLedger({ onReady }: { onReady?: () => void }) {
         <div className="grid grid-cols-3 gap-3">
           <div className="rounded-lg border p-3 space-y-1">
             <p className="text-xs text-muted-foreground flex items-center gap-1">
-              <Banknote className="h-3.5 w-3.5 text-emerald-500" /> Total Cash
+              <Banknote className="h-3.5 w-3.5 text-gain" /> Total Cash
             </p>
-            <p className="text-lg font-semibold text-emerald-600 dark:text-emerald-400">${fmt(totalCash)}</p>
+            <p className="text-lg font-semibold text-gain dark:text-gain">${fmt(totalCash)}</p>
           </div>
           <div className="rounded-lg border p-3 space-y-1">
             <p className="text-xs text-muted-foreground flex items-center gap-1">
-              <TrendingUp className="h-3.5 w-3.5 text-blue-500" /> Total Investments
+              <TrendingUp className="h-3.5 w-3.5 text-lavender-strong" /> Total Investments
             </p>
-            <p className="text-lg font-semibold text-blue-600 dark:text-blue-400">${fmt(totalInvestments)}</p>
+            <p className="text-lg font-semibold text-lavender-strong dark:text-lavender-strong">${fmt(totalInvestments)}</p>
             {totalContributions > 0 && (
-              <p className={`text-[11px] font-semibold ${totalReturn >= 0 ? "text-emerald-600" : "text-red-500"}`}>
+              <p className={`text-[11px] font-semibold ${totalReturn >= 0 ? "text-gain" : "text-loss"}`}>
                 {totalReturn >= 0 ? "+" : ""}{((totalReturn / totalContributions) * 100).toFixed(1)}% return
               </p>
             )}
           </div>
           <div className="rounded-lg border p-3 space-y-1">
             <p className="text-xs text-muted-foreground flex items-center gap-1">
-              <CreditCard className="h-3.5 w-3.5 text-red-500" /> Total Liabilities
+              <CreditCard className="h-3.5 w-3.5 text-loss" /> Total Liabilities
             </p>
-            <p className="text-lg font-semibold text-red-600 dark:text-red-400">${fmt(totalLiabilities)}</p>
+            <p className="text-lg font-semibold text-loss dark:text-loss">${fmt(totalLiabilities)}</p>
           </div>
         </div>
 
@@ -282,7 +282,7 @@ export default function AccountLedger({ onReady }: { onReady?: () => void }) {
                         <p>${fmt(account.balance)}</p>
                         {isInvestment && roi !== null && (
                           <p className={`text-[11px] font-medium tabular-nums ${
-                            roi >= 0 ? "text-emerald-600" : "text-red-600"
+                            roi >= 0 ? "text-gain" : "text-loss"
                           }`}>
                             {roi >= 0 ? "+" : ""}{roi.toFixed(1)}% ROI
                           </p>
@@ -347,13 +347,13 @@ export default function AccountLedger({ onReady }: { onReady?: () => void }) {
                 placeholder="0.00" value={newBalance} onChange={(e) => setNewBalance(e.target.value)} required />
             </div>
             {newCategory === "Investment" && (
-              <div className="space-y-2 rounded-lg border border-blue-100 bg-blue-50/50 p-3">
-                <Label htmlFor="acc-contrib" className="flex items-center gap-1.5 text-blue-700">
+              <div className="space-y-2 rounded-lg border border-lavender bg-lavender-soft/50 p-3">
+                <Label htmlFor="acc-contrib" className="flex items-center gap-1.5 text-lavender-strong">
                   <PlusCircle className="h-3.5 w-3.5" /> Total Contributions
                 </Label>
                 <Input id="acc-contrib" type="number" step="0.01" min="0" max="1000000000" prefix="$"
                   placeholder="0.00" value={newContributions} onChange={(e) => setNewContributions(e.target.value)} />
-                <p className="text-[11px] text-blue-600">How much have you personally deposited into this account in total?</p>
+                <p className="text-[11px] text-lavender-strong">How much have you personally deposited into this account in total?</p>
               </div>
             )}
             <DialogFooter>
@@ -397,13 +397,13 @@ export default function AccountLedger({ onReady }: { onReady?: () => void }) {
                 placeholder="0.00" value={editBalance} onChange={(e) => setEditBalance(e.target.value)} required />
             </div>
             {editCategory === "Investment" && (
-              <div className="space-y-2 rounded-lg border border-blue-100 bg-blue-50/50 p-3">
-                <Label htmlFor="edit-contrib" className="flex items-center gap-1.5 text-blue-700">
+              <div className="space-y-2 rounded-lg border border-lavender bg-lavender-soft/50 p-3">
+                <Label htmlFor="edit-contrib" className="flex items-center gap-1.5 text-lavender-strong">
                   <PlusCircle className="h-3.5 w-3.5" /> Total Contributions
                 </Label>
                 <Input id="edit-contrib" type="number" step="0.01" min="0" max="1000000000" prefix="$"
                   placeholder="0.00" value={editContributions} onChange={(e) => setEditContributions(e.target.value)} />
-                <p className="text-[11px] text-blue-600">Cumulative amount you&apos;ve personally deposited into this account.</p>
+                <p className="text-[11px] text-lavender-strong">Cumulative amount you&apos;ve personally deposited into this account.</p>
               </div>
             )}
             <DialogFooter>

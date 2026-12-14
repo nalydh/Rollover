@@ -49,23 +49,23 @@ export function MilestoneModal({ streak, onClose }: { streak: number; onClose: (
       role="dialog"
       aria-modal="true"
       aria-label={`${streak} check-in streak reached`}
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-night/60 backdrop-blur-sm p-4"
     >
-      <div className="bg-zinc-950 border border-zinc-800 rounded-3xl p-8 max-w-sm w-full text-center shadow-2xl shadow-orange-900/20 animate-in zoom-in-95 duration-500 fade-in slide-in-from-bottom-4">
-        <div className="mx-auto w-24 h-24 bg-gradient-to-tr from-orange-600/20 to-yellow-500/20 rounded-full flex items-center justify-center mb-6 relative">
-          <div className="absolute inset-0 bg-orange-500/20 rounded-full animate-ping opacity-20"></div>
-          <Flame className="w-12 h-12 text-orange-500 drop-shadow-[0_0_15px_rgba(249,115,22,0.8)]" fill="currentColor" />
+      <div className="bg-night border border-night-raised rounded-3xl p-8 max-w-sm w-full text-center shadow-pop animate-in zoom-in-95 duration-500 fade-in slide-in-from-bottom-4">
+        <div className="mx-auto w-24 h-24 bg-night-raised rounded-full flex items-center justify-center mb-6 relative">
+          <div className="absolute inset-0 bg-streak/20 rounded-full animate-ping opacity-20"></div>
+          <Flame className="w-12 h-12 text-streak drop-shadow-[0_0_15px_rgba(249,115,22,0.8)]" fill="currentColor" />
         </div>
-        <h2 className="text-3xl font-black text-white mb-3">
-          <span className="bg-clip-text text-transparent bg-gradient-to-r from-orange-400 to-yellow-500">
+        <h2 className="font-display text-3xl font-bold text-on-night mb-3">
+          <span>
             {streak} Streak!
           </span>
         </h2>
-        <p className="text-zinc-400 leading-relaxed mb-8">{milestoneMessage(streak)}</p>
+        <p className="text-on-night-muted leading-relaxed mb-8">{milestoneMessage(streak)}</p>
         <button
           onClick={onClose}
           autoFocus
-          className="w-full bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-white font-bold py-3 rounded-xl shadow-lg hover:shadow-orange-500/25 transition-all active:scale-[0.98]"
+          className="w-full bg-lime hover:bg-lime/90 text-on-lime font-display font-medium py-3 rounded-full transition-all active:scale-[0.98]"
         >
           Keep it up!
         </button>

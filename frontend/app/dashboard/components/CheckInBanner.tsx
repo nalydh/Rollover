@@ -39,23 +39,23 @@ export function CheckInBanner() {
   if (!shouldShow) return null;
 
   return (
-    <div className="rounded-lg border border-amber-200 bg-amber-50 dark:border-amber-900 dark:bg-amber-950/40 p-4 flex items-center justify-between gap-4">
+    <div className="rounded-lg border border-warn/40 bg-surface-sunken dark:border-warn/40 dark:bg-warn/40 p-4 flex items-center justify-between gap-4">
       <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-100 dark:bg-amber-900">
-          <CalendarClock className="h-5 w-5 text-amber-600 dark:text-amber-400" />
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-sunken dark:bg-warn">
+          <CalendarClock className="h-5 w-5 text-warn dark:text-warn" />
         </div>
         <div>
-          <p className="text-sm font-semibold text-amber-800 dark:text-amber-200">
+          <p className="text-sm font-semibold text-warn dark:text-warn">
             Time for your Monthly Check-In!
           </p>
-          <p className="text-sm text-amber-700 dark:text-amber-300">
+          <p className="text-sm text-warn dark:text-warn">
             {daysSince !== null
               ? `It's been ${daysSince} days since your last snapshot. Update your balances to see your new net worth.`
               : "You haven't recorded a snapshot yet. Complete your first check-in to start tracking your net worth."}
           </p>
         </div>
       </div>
-      <Button asChild size="sm" className="shrink-0 bg-amber-600 hover:bg-amber-700 text-white">
+      <Button asChild size="sm" className="shrink-0 bg-warn hover:bg-warn text-on-night">
         <Link href="/check-in">
           Check In
           <ArrowRight className="h-4 w-4 ml-1" />

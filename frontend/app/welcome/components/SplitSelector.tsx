@@ -82,13 +82,13 @@ function SplitSelector({
               ${
                 selected === option.id
                   ? "ring-2 ring-action"
-                  : "hover:ring-1 ring-gray-300"
+                  : "hover:ring-1 ring-line"
               }`}
               >
                 <h3 className="text-lg font-bold text-center">
                   {option.label}
                 </h3>
-                <p className="text-gray-600 text-sm text-center">
+                <p className="text-ink-muted text-sm text-center">
                   {option.description}
                 </p>
                 <div className="mt-2 text-sm font-mono text-center">
@@ -147,7 +147,7 @@ function SplitSelector({
             className={`mt-4 transition rounded-xl shadow hover:shadow-lg ${
               selected === CUSTOM_SPLIT_ID
                 ? "ring-2 ring-action"
-                : "hover:ring-1 ring-gray-300"
+                : "hover:ring-1 ring-line"
             }`}
             onClick={() => {
               handleSelect({ id: CUSTOM_SPLIT_ID });

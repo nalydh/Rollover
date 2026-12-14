@@ -54,8 +54,8 @@ export function SellAssetDialog({ open, onOpenChange, asset, onSubmit }: SellAss
       <DialogContent>
         <DialogHeader>
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-100 dark:bg-emerald-950">
-              <DollarSign className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gain-soft dark:bg-action">
+              <DollarSign className="h-5 w-5 text-gain dark:text-gain" />
             </div>
             <div>
               <DialogTitle>Sell {asset?.name}</DialogTitle>
@@ -146,20 +146,20 @@ export function SellAssetDialog({ open, onOpenChange, asset, onSubmit }: SellAss
               <div className={cn(
                 "rounded-md border p-3 text-sm space-y-2",
                 isProfitVsPurchase
-                  ? "border-emerald-200 bg-emerald-50 dark:border-emerald-900 dark:bg-emerald-950/40"
-                  : "border-red-200 bg-red-50 dark:border-red-900 dark:bg-red-950/40"
+                  ? "border-gain/40 bg-gain-soft dark:border-gain dark:bg-action/40"
+                  : "border-loss/40 bg-loss-soft dark:border-loss dark:bg-loss/40"
               )}>
                 <div className="flex items-center justify-between">
                   <span className="flex items-center gap-1.5 text-muted-foreground">
                     {isProfitVsPurchase
-                      ? <TrendingUp className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                      : <TrendingDown className="h-3.5 w-3.5 text-red-500 dark:text-red-400" />
+                      ? <TrendingUp className="h-3.5 w-3.5 text-gain dark:text-gain" />
+                      : <TrendingDown className="h-3.5 w-3.5 text-loss dark:text-loss" />
                     }
                     vs. Purchase Price
                   </span>
                   <span className={cn(
                     "font-semibold",
-                    isProfitVsPurchase ? "text-emerald-600 dark:text-emerald-400" : "text-red-500 dark:text-red-400"
+                    isProfitVsPurchase ? "text-gain dark:text-gain" : "text-loss dark:text-loss"
                   )}>
                     {isProfitVsPurchase ? "+" : ""}${money(netVsPurchase)}
                   </span>
@@ -168,14 +168,14 @@ export function SellAssetDialog({ open, onOpenChange, asset, onSubmit }: SellAss
                 <div className="flex items-center justify-between">
                   <span className="flex items-center gap-1.5 text-muted-foreground">
                     {isProfitVsMarket
-                      ? <TrendingUp className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                      : <TrendingDown className="h-3.5 w-3.5 text-red-500 dark:text-red-400" />
+                      ? <TrendingUp className="h-3.5 w-3.5 text-gain dark:text-gain" />
+                      : <TrendingDown className="h-3.5 w-3.5 text-loss dark:text-loss" />
                     }
                     vs. Market Value
                   </span>
                   <span className={cn(
                     "font-semibold",
-                    isProfitVsMarket ? "text-emerald-600 dark:text-emerald-400" : "text-red-500 dark:text-red-400"
+                    isProfitVsMarket ? "text-gain dark:text-gain" : "text-loss dark:text-loss"
                   )}>
                     {isProfitVsMarket ? "+" : ""}${money(netVsMarket)}
                   </span>
@@ -194,7 +194,7 @@ export function SellAssetDialog({ open, onOpenChange, asset, onSubmit }: SellAss
             <Button
               type="submit"
               disabled={!destinationWallet || !salePrice}
-              className="bg-emerald-600 text-white hover:bg-emerald-700 dark:bg-emerald-600 dark:hover:bg-emerald-700"
+              className="bg-action text-on-night hover:bg-action dark:bg-action dark:hover:bg-action"
             >
               <DollarSign className="h-4 w-4 mr-1" />
               Confirm Sale

@@ -48,7 +48,7 @@ function VerifyEmailContent() {
   }, [token]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-white px-6">
+    <div className="min-h-screen flex items-center justify-center bg-surface px-6">
       <div className="w-full max-w-sm text-center space-y-6">
 
         {/* Logo */}
@@ -58,23 +58,23 @@ function VerifyEmailContent() {
 
         {status === "loading" && (
           <>
-            <Loader2 className="h-12 w-12 animate-spin text-zinc-300 mx-auto" />
-            <p className="text-sm text-zinc-500">Verifying your email…</p>
+            <Loader2 className="h-12 w-12 animate-spin text-ink-muted mx-auto" />
+            <p className="text-sm text-ink-muted">Verifying your email…</p>
           </>
         )}
 
         {status === "success" && (
           <>
             <div className="flex justify-center">
-              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100">
-                <CheckCircle2 className="h-8 w-8 text-emerald-600" />
+              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gain-soft">
+                <CheckCircle2 className="h-8 w-8 text-gain" />
               </div>
             </div>
-            <h1 className="text-2xl font-bold text-zinc-900">Email verified!</h1>
-            <p className="text-sm text-zinc-500">Your email has been confirmed. You can now sign in to your account.</p>
+            <h1 className="text-2xl font-bold text-ink">Email verified!</h1>
+            <p className="text-sm text-ink-muted">Your email has been confirmed. You can now sign in to your account.</p>
             <Link
               href="/auth/signin?verified=1"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white px-6 py-2.5 text-sm font-semibold transition-all"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-night hover:bg-night text-on-night px-6 py-2.5 text-sm font-semibold transition-all"
             >
               Sign in
             </Link>
@@ -84,22 +84,22 @@ function VerifyEmailContent() {
         {status === "error" && (
           <>
             <div className="flex justify-center">
-              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-red-100">
-                <XCircle className="h-8 w-8 text-red-500" />
+              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-loss-soft">
+                <XCircle className="h-8 w-8 text-loss" />
               </div>
             </div>
-            <h1 className="text-2xl font-bold text-zinc-900">Verification failed</h1>
-            <p className="text-sm text-zinc-500">{message}</p>
+            <h1 className="text-2xl font-bold text-ink">Verification failed</h1>
+            <p className="text-sm text-ink-muted">{message}</p>
             <div className="flex flex-col items-center gap-3">
               <Link
                 href="/auth/signin"
-                className="inline-flex items-center justify-center rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white px-6 py-2.5 text-sm font-semibold transition-all"
+                className="inline-flex items-center justify-center rounded-xl bg-night hover:bg-night text-on-night px-6 py-2.5 text-sm font-semibold transition-all"
               >
                 Back to sign in
               </Link>
-              <p className="text-xs text-zinc-400">
+              <p className="text-xs text-ink-muted">
                 Need a new link? Enter your email on the{" "}
-                <Link href="/auth/signin?registered=1" className="text-emerald-600 hover:text-emerald-700 font-medium">
+                <Link href="/auth/signin?registered=1" className="text-gain hover:text-gain font-medium">
                   sign in page
                 </Link>
                 {" "}to request another.
@@ -116,7 +116,7 @@ export default function VerifyEmailPage() {
   return (
     <Suspense fallback={
       <div className="min-h-screen flex items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-zinc-400" />
+        <Loader2 className="h-8 w-8 animate-spin text-ink-muted" />
       </div>
     }>
       <VerifyEmailContent />

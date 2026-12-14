@@ -17,6 +17,6 @@ export default auth((req) => {
 });
 
 export const config = {
-  // Run middleware on all routes except static files and Next.js internals
+  // Run the proxy on all routes except static files and Next.js internals
   matcher: ["/((?!_next/static|_next/image|icon.png|brand|icons).*)"],
 };
