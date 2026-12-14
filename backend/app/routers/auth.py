@@ -42,6 +42,7 @@ class RegisterRequest(BaseModel):
     email: EmailStr
     password: str
     name: Optional[str] = None
+    # Separate, unticked opt-in for tips and birthday notes (Spam Act 2003).
     marketing_emails_enabled: bool = False
 
     @field_validator("email")
@@ -166,6 +167,14 @@ def _validate_password(password: str) -> str | None:
 
 # ── Endpoints ────────────────────────────────────────────────────
 
+@router.get("/next-member-number")
+def next_member_number(session: Session = Depends(get_session)):
+    """Member numbers follow sign-up order. The sign-up page shows the next
+    one ("Join now and you're member No. 1,284")."""
+    count = session.exec(select(func.count()).select_from(User)).one()
+    return {"next": int(count) + 1}
+
+
 @router.post("/register")
 @limiter.limit("5/minute")
 def register(request: Request, req: RegisterRequest, session: Session = Depends(get_session)):
@@ -184,6 +193,7 @@ def register(request: Request, req: RegisterRequest, session: Session = Depends(
         hashed_password=hash_password(req.password),
         email_verified=False,
         marketing_emails_enabled=req.marketing_emails_enabled,
+        celebration_emails_enabled=req.marketing_emails_enabled,
     )
     session.add(user)
     session.commit()

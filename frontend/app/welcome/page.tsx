@@ -159,6 +159,16 @@ export default function WelcomePage() {
   const [day, setDay] = useState("Sunday");
   const [time, setTime] = useState("18:00");
 
+  // Keep the email choice made at sign-up.
+  React.useEffect(() => {
+    authFetch("/profile/")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((p) => {
+        if (p?.celebration_emails_enabled) setCelebrate(true);
+      })
+      .catch(() => null);
+  }, [authFetch]);
+
   // Prefill the name once the session arrives.
   React.useEffect(() => {
     if (!firstName && session?.user?.name) setFirstName(session.user.name.split(" ")[0]);

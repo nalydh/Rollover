@@ -1,315 +1,211 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
-import { Eye, EyeOff, ArrowRight, ArrowLeft, Loader2 } from "lucide-react";
-import { PasswordStrength, passwordValid } from "@/components/PasswordStrength";
-import { Wordmark } from "@/components/ui/wordmark";
+import { ArrowRight, MailCheck } from "lucide-react";
+import { PASSWORD_CHECKS, passwordValid } from "@/components/PasswordStrength";
+import {
+  API_BASE,
+  AuthHeading,
+  AuthShell,
+  AuthToggle,
+  CheckRow,
+  GoogleButton,
+  Notice,
+  PasswordField,
+  SignUpScene,
+  SubmitButton,
+  TextField,
+  formatMemberNo,
+} from "../components/AuthShell";
+import { cn } from "@/lib/utils";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE;
-
-/* ── Google SVG Icon ── */
-function GoogleIcon() {
+/* A calm strength bar: one segment per rule, no red, and plain words. */
+function StrengthHint({ password }: { password: string }) {
+  const passed = PASSWORD_CHECKS.filter((c) => c.test(password)).length;
+  const missing = PASSWORD_CHECKS.filter((c) => !c.test(password)).map((c) => c.label.toLowerCase());
   return (
-    <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
-      <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
-      <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853" />
-      <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05" />
-      <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335" />
-    </svg>
+    <div className="flex items-center gap-3 pl-1">
+      <span className="flex gap-1.5" aria-hidden="true">
+        {PASSWORD_CHECKS.map((c, i) => (
+          <span key={c.label} className={cn("h-1.5 w-9 rounded-full", i < passed ? "bg-action" : "bg-line")} />
+        ))}
+      </span>
+      <span className="text-body-sm text-ink-muted">
+        {password.length === 0
+          ? "At least 8 characters, with a capital letter and a number."
+          : missing.length === 0
+            ? "Good to go."
+            : `Still needs: ${missing.join(", ")}.`}
+      </span>
+    </div>
   );
 }
 
-/* ═══════════════════════════════════════════════════════════ */
-
 export default function RegisterPage() {
-  const router = useRouter();
-  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
+  const [agreed, setAgreed] = useState(false);
+  const [optIn, setOptIn] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [consentChecked, setConsentChecked] = useState(false);
+  const [sentTo, setSentTo] = useState<string | null>(null);
+  const [resent, setResent] = useState(false);
+  const [memberNo, setMemberNo] = useState<number | null>(null);
 
-  const canSubmit = email.trim().length > 0 && passwordValid(password) && consentChecked;
+  useEffect(() => {
+    fetch(`${API_BASE}/auth/next-member-number`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => setMemberNo(d?.next ?? null))
+      .catch(() => setMemberNo(null));
+  }, []);
 
-  async function handleRegister(e: React.FormEvent) {
+  // Errors only show once the user has tried to submit.
+  const emailError = submitted && !/^\S+@\S+\.\S+$/.test(email.trim()) ? "Enter the email you'd like to use." : null;
+  const passwordError = submitted && !passwordValid(password) ? "Your password needs a few more characters." : null;
+  const termsError = submitted && !agreed;
+
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    setSubmitted(true);
     setError(null);
-    setIsLoading(true);
-
+    if (!/^\S+@\S+\.\S+$/.test(email.trim()) || !passwordValid(password) || !agreed) return;
+    setLoading(true);
     try {
       const res = await fetch(`${API_BASE}/auth/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ 
-          email, 
-          password, 
-          name: name || undefined,
-          marketing_emails_enabled: consentChecked
-        }),
+        body: JSON.stringify({ email: email.trim(), password, marketing_emails_enabled: optIn }),
       });
-
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        // detail can be a pydantic validation-error array — only render strings
         setError(
-          typeof data.detail === "string"
-            ? data.detail
-            : "Registration failed. Please check your details and try again."
+          data.detail === "Email already registered"
+            ? "There's already an account with that email. Try logging in instead."
+            : typeof data.detail === "string"
+              ? data.detail
+              : "We couldn't create your account. Check your details and try again."
         );
         return;
       }
-
-      // The account must verify its email before it can sign in,
-      // so send the user straight to the sign-in page with instructions.
-      router.push("/auth/signin?registered=1");
+      setSentTo(email.trim());
     } catch {
-      setError("Something went wrong. Please check your connection and try again.");
+      setError("We couldn't reach Rollover. Check your connection and try again.");
     } finally {
-      setIsLoading(false);
+      setLoading(false);
     }
   }
 
-  async function handleGoogleSignIn() {
+  async function handleGoogle() {
+    if (!agreed) {
+      setSubmitted(true);
+      setError("Tick that you agree to the Terms and Privacy policy first.");
+      return;
+    }
     setGoogleLoading(true);
-    document.cookie = `marketing_consent=${consentChecked}; path=/; max-age=3600; samesite=lax`;
+    document.cookie = `marketing_consent=${optIn}; path=/; max-age=3600; samesite=lax`;
     await signIn("google", { callbackUrl: "/welcome" });
   }
 
+  async function resend() {
+    if (!sentTo) return;
+    await fetch(`${API_BASE}/auth/resend-verification`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: sentTo }),
+    }).catch(() => null);
+    setResent(true);
+  }
+
   return (
-    <div className="min-h-screen flex bg-surface">
-
-      {/* ─── Left panel — brand ─────────────────────────────── */}
-      <div className="ground-night hidden lg:flex lg:w-1/2 flex-col justify-between bg-night p-12 relative overflow-hidden">
-
-        {/* Background glow */}
-        <div aria-hidden className="pointer-events-none absolute inset-0">
-          <div className="absolute top-[25%] left-[20%] h-[500px] w-[500px] rounded-full bg-action/20 blur-[100px]" />
-          <div className="absolute bottom-[10%] right-[10%] h-[300px] w-[300px] rounded-full bg-action/10 blur-[80px]" />
-        </div>
-
-        {/* Logo */}
-        <Link href="/" className="relative z-10 inline-flex items-center group w-fit">
-          <Wordmark tone="night" className="text-[26px]" />
-        </Link>
-
-        {/* Centre copy */}
-        <div className="relative z-10 space-y-6">
-          <h1 className="text-4xl font-bold leading-tight text-on-night">
-            Start building<br />
-            <span className="text-lime">conscious wealth.</span>
-          </h1>
-          <p className="text-on-night-muted text-base leading-relaxed max-w-sm">
-            Join Rollover and start monitoring your net worth. 
-            A simple regular check-in system is all it takes to build financial 
-            awareness and start building wealth.
-          </p>
-
-          {/* Pillars */}
-          <div className="space-y-3 pt-2">
-            {[
-              "Free to use — always",
-              "No bank connections, no data selling",
-              "Your numbers stay yours",
-            ].map((point) => (
-              <div key={point} className="flex items-center gap-3">
-                <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-action/20">
-                  <div className="h-1.5 w-1.5 rounded-full bg-lime" />
-                </div>
-                <p className="text-sm text-on-night-muted">{point}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Bottom tagline */}
-        <p className="relative z-10 text-xs text-ink">
-          Manual first. Always.
-        </p>
-      </div>
-
-      {/* ─── Right panel — form ──────────────────────────────── */}
-      <div className="relative flex flex-1 flex-col justify-center px-6 py-12 lg:px-16 bg-surface">
-
-        {/* Back to home */}
-        <div className="absolute top-6 left-6">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 text-sm text-ink-muted hover:text-ink transition-colors group"
-          >
-            <ArrowLeft className="h-4 w-4 group-hover:-translate-x-0.5 transition-transform" />
-            Back to home
-          </Link>
-        </div>
-
-        <div className="mx-auto w-full max-w-sm">
-          <div className="mb-8">
-            <h2 className="text-2xl font-bold text-ink">
-              Create your account
-            </h2>
-            <p className="mt-1.5 text-sm text-ink-muted">
-              It only takes a minute.
-            </p>
-          </div>
-
-          {/* Error message */}
-          {error && (
-            <div className="mb-5 rounded-lg border border-loss/40 bg-loss-soft px-4 py-3 text-sm text-loss">
-              {error}
-            </div>
-          )}
-
-          {/* Google button */}
-          <button
-            id="register-google-button"
-            type="button"
-            onClick={handleGoogleSignIn}
-            disabled={googleLoading || isLoading || !consentChecked}
-            className="w-full flex items-center justify-center gap-3 rounded-xl border border-line bg-surface px-4 py-2.5 text-sm font-medium text-ink shadow-sm hover:bg-canvas hover:border-line transition-all duration-200 disabled:opacity-50"
-          >
-            {googleLoading ? (
-              <Loader2 className="h-4 w-4 animate-spin text-ink-muted" />
-            ) : (
-              <GoogleIcon />
-            )}
-            Continue with Google
-          </button>
-
-          {/* Divider */}
-          <div className="relative my-6">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-line" />
-            </div>
-            <div className="relative flex justify-center">
-              <span className="bg-surface px-3 text-xs text-ink-muted uppercase tracking-wider">or</span>
-            </div>
-          </div>
-
-          {/* Registration form */}
-          <form id="register-form" onSubmit={handleRegister} className="space-y-4">
-            {/* Name (optional) */}
-            <div>
-              <label htmlFor="register-name" className="block text-sm font-medium text-ink mb-1.5">
-                Name <span className="text-ink-muted font-normal">(optional)</span>
-              </label>
-              <input
-                id="register-name"
-                type="text"
-                autoComplete="name"
-                maxLength={80}
-                placeholder="Your name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                className="w-full rounded-xl border border-line bg-surface px-4 py-2.5 text-sm text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-focus/40 focus:border-gain transition-all"
-              />
-            </div>
-
-            {/* Email */}
-            <div>
-              <label htmlFor="register-email" className="block text-sm font-medium text-ink mb-1.5">
-                Email
-              </label>
-              <input
-                id="register-email"
-                type="email"
-                autoComplete="email"
-                required
-                maxLength={254}
-                placeholder="you@example.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-xl border border-line bg-surface px-4 py-2.5 text-sm text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-focus/40 focus:border-gain transition-all"
-              />
-            </div>
-
-            {/* Password */}
-            <div>
-              <label htmlFor="register-password" className="block text-sm font-medium text-ink mb-1.5">
-                Password
-              </label>
-              <div className="relative">
-                <input
-                  id="register-password"
-                  type={showPassword ? "text" : "password"}
-                  autoComplete="new-password"
-                  required
-                  minLength={8}
-                  maxLength={128}
-                  placeholder="••••••••"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="w-full rounded-xl border border-line bg-surface px-4 py-2.5 pr-11 text-sm text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-focus/40 focus:border-gain transition-all"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((v) => !v)}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-ink-muted hover:text-ink-muted transition-colors"
-                  aria-label={showPassword ? "Hide password" : "Show password"}
-                >
-                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                </button>
-              </div>
-              <PasswordStrength password={password} />
-            </div>
-
-            {/* Consent Checkbox */}
-            <div className="flex items-start gap-3 mt-4">
-              <div className="flex items-center h-5">
-                <input
-                  id="consent"
-                  name="consent"
-                  type="checkbox"
-                  checked={consentChecked}
-                  onChange={(e) => setConsentChecked(e.target.checked)}
-                  className="h-4 w-4 rounded border-line text-gain focus:ring-focus/40 transition-all"
-                />
-              </div>
-              <div className="text-sm">
-                <label htmlFor="consent" className="font-medium text-ink">
-                  Terms & Communication
-                </label>
-                <p className="text-ink-muted mt-0.5">
-                  I agree to the Privacy Policy and to receive weekly check-in reminder emails.
-                </p>
-              </div>
-            </div>
-
-            {/* Submit */}
-            <button
-              id="register-submit-button"
-              type="submit"
-              disabled={isLoading || googleLoading || !canSubmit}
-              className="w-full flex items-center justify-center gap-2 rounded-xl bg-night hover:bg-night text-on-night py-2.5 text-sm font-semibold transition-all duration-200 shadow-sm disabled:opacity-40 disabled:cursor-not-allowed group mt-2"
-            >
-              {isLoading ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <>
-                  Create account
-                  <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
-                </>
-              )}
+    <AuthShell
+      eyebrow="Time for your money, once a week"
+      headline={
+        <>
+          Know where you stand. Then get on with your week.
+        </>
+      }
+      intro="A few calm minutes a week: type your balances, read one insight, see your net worth next to the cash you can actually use."
+      art={<SignUpScene memberNo={formatMemberNo(memberNo)} />}
+    >
+      {sentTo ? (
+        <div>
+          <span className="mb-6 inline-flex size-14 items-center justify-center rounded-full bg-lime text-on-lime">
+            <MailCheck className="size-6" aria-hidden="true" />
+          </span>
+          <AuthHeading title="Check your email" sub={`We sent a link to ${sentTo}. Open it to confirm it's you, then you'll go straight into a short setup.`} />
+          <p className="text-body text-ink-muted">
+            Nothing there after a minute? Check spam, or{" "}
+            <button type="button" onClick={resend} disabled={resent} className="font-medium text-ink underline underline-offset-4 disabled:no-underline disabled:opacity-60">
+              {resent ? "we've sent another" : "send it again"}
             </button>
-          </form>
-
-          {/* Sign in link */}
-          <p className="mt-6 text-center text-sm text-ink-muted">
-            Already have an account?{" "}
-            <Link
-              href="/auth/signin"
-              className="font-medium text-gain hover:text-gain transition-colors"
-            >
-              Sign in
+            .
+          </p>
+          <p className="mt-8 text-body text-ink-muted">
+            Already confirmed?{" "}
+            <Link href="/auth/signin" className="font-medium text-ink underline underline-offset-4">
+              Log in
             </Link>
           </p>
         </div>
-      </div>
-
-    </div>
+      ) : (
+        <>
+          <AuthToggle active="signup" />
+          <AuthHeading title="Create your account" sub="Free. Takes about a minute, then a short setup." />
+          {error && <Notice tone="error">{error}</Notice>}
+          <GoogleButton label="Sign up with Google" loading={googleLoading} onClick={handleGoogle} />
+          <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
+            <TextField
+              label="Email"
+              type="email"
+              autoComplete="email"
+              placeholder="you@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              error={emailError}
+            />
+            <PasswordField
+              label="Password"
+              placeholder="At least 8 characters"
+              autoComplete="new-password"
+              value={password}
+              onChange={setPassword}
+              error={passwordError}
+              hint={<StrengthHint password={password} />}
+            />
+            <div className="flex flex-col gap-3">
+              <CheckRow checked={agreed} onChange={setAgreed} error={termsError}>
+                I agree to the{" "}
+                <Link href="/terms" target="_blank" className="underline underline-offset-4">
+                  Terms
+                </Link>{" "}
+                and{" "}
+                <Link href="/privacy" target="_blank" className="underline underline-offset-4">
+                  Privacy policy
+                </Link>
+                .
+              </CheckRow>
+              {termsError && <p className="pl-9 text-body-sm text-loss">Tick this to create your account.</p>}
+              <CheckRow checked={optIn} onChange={setOptIn}>
+                Send me the odd tip and birthday note by email. Optional, and you can stop any time.
+              </CheckRow>
+            </div>
+            <SubmitButton loading={loading}>
+              Create account
+              <ArrowRight className="size-5" aria-hidden="true" />
+            </SubmitButton>
+          </form>
+          <p className="mt-8 text-center text-body text-ink-muted">
+            Already have an account?{" "}
+            <Link href="/auth/signin" className="font-medium text-ink underline underline-offset-4">
+              Log in
+            </Link>
+          </p>
+        </>
+      )}
+    </AuthShell>
   );
 }
