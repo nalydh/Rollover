@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Loader2, CheckCircle2, Mail } from "lucide-react";
+import RolloverLogo from "@/components/RolloverLogo";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE;
 
@@ -82,10 +83,7 @@ export default function ForgotPasswordPage() {
           <div className="absolute top-[25%] left-[20%] h-[500px] w-[500px] rounded-full bg-emerald-900/20 blur-[100px]" />
         </div>
         <Link href="/" className="relative z-10 inline-flex items-center w-fit">
-          <span className="font-[family-name:var(--font-poppins)] text-xl font-bold tracking-[0.25em]">
-            <span className="text-zinc-300">STU</span>
-            <span className="text-emerald-500">FIN</span>
-          </span>
+          <RolloverLogo variant="reverse" height={22} />
         </Link>
         <div className="relative z-10 space-y-4">
           <h1 className="font-[family-name:var(--font-inter)] text-4xl font-bold leading-tight text-white">

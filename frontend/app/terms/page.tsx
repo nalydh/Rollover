@@ -4,9 +4,9 @@ import { FileText, ArrowRight } from "lucide-react";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Terms of Service — StuFin",
+  title: "Terms of Service — Rollover",
   description:
-    "Read StuFin's Terms of Service to understand the rules and guidelines governing your use of the platform.",
+    "Read Rollover's Terms of Service to understand the rules and guidelines governing your use of the platform.",
 };
 
 const LAST_UPDATED = "20 March 2026";
@@ -63,7 +63,7 @@ export default function TermsPage() {
               Terms of Service
             </h1>
             <p className="mx-auto max-w-xl text-base text-zinc-400 leading-relaxed">
-              Please read these terms carefully before using StuFin. By accessing
+              Please read these terms carefully before using Rollover. By accessing
               or using our service, you agree to be bound by them.
             </p>
             <p className="mt-4 text-xs text-zinc-600">
@@ -107,15 +107,15 @@ export default function TermsPage() {
               {/* Intro */}
               <div className="rounded-2xl bg-emerald-50 border border-emerald-100 p-5 text-sm text-emerald-800 leading-relaxed">
                 These Terms of Service (&ldquo;Terms&rdquo;) govern your access to and use of
-                StuFin (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;), a personal finance tracking web application
+                Rollover (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;), a personal finance tracking web application
                 available at <strong>stufin.starkandco.site</strong>. By creating an account or using any
                 part of the service, you agree to these Terms. If you do not agree, please do
-                not use StuFin.
+                not use Rollover.
               </div>
 
               <Section id="acceptance" title="1. Acceptance of Terms">
                 <p>
-                  By accessing or using StuFin in any way — including without limitation,
+                  By accessing or using Rollover in any way — including without limitation,
                   visiting or browsing the website, creating an account, or submitting data —
                   you affirm that you have read, understood, and agree to be legally bound by
                   these Terms, as well as our{" "}
@@ -128,7 +128,7 @@ export default function TermsPage() {
 
               <Section id="description" title="2. Description of Service">
                 <p>
-                  StuFin is a manual personal finance tracking tool designed for students and
+                  Rollover is a manual personal finance tracking tool designed for students and
                   young adults. The service allows users to:
                 </p>
                 <ul className="list-disc list-inside space-y-1 ml-2">
@@ -138,7 +138,7 @@ export default function TermsPage() {
                   <li>View analytics and financial trends over time</li>
                 </ul>
                 <p>
-                  StuFin is a <strong>manual-entry tool only</strong>. It does not connect to
+                  Rollover is a <strong>manual-entry tool only</strong>. It does not connect to
                   any bank, financial institution, or third-party financial data provider.
                   Nothing in the service constitutes financial advice.
                 </p>
@@ -146,20 +146,20 @@ export default function TermsPage() {
 
               <Section id="eligibility" title="3. Eligibility">
                 <p>
-                  You must be at least <strong>13 years of age </strong> to use StuFin. If you
+                  You must be at least <strong>13 years of age </strong> to use Rollover. If you
                   are under 18, you represent that you have your parent or guardian&apos;s permission
-                  to use the service. By using StuFin, you represent and warrant that you meet
+                  to use the service. By using Rollover, you represent and warrant that you meet
                   this requirement.
                 </p>
                 <p>
-                  StuFin is currently available to users worldwide. Access to certain features
+                  Rollover is currently available to users worldwide. Access to certain features
                   may be restricted in specific regions due to applicable laws.
                 </p>
               </Section>
 
               <Section id="accounts" title="4. Accounts & Registration">
                 <p>
-                  To access most features of StuFin, you must create an account. You agree to:
+                  To access most features of Rollover, you must create an account. You agree to:
                 </p>
                 <ul className="list-disc list-inside space-y-1 ml-2">
                   <li>Provide accurate, current, and complete registration information</li>
@@ -175,14 +175,14 @@ export default function TermsPage() {
               </Section>
 
               <Section id="acceptable-use" title="5. Acceptable Use">
-                <p>You agree not to use StuFin to:</p>
+                <p>You agree not to use Rollover to:</p>
                 <ul className="list-disc list-inside space-y-1 ml-2">
                   <li>Violate any applicable local, state, national, or international law or regulation</li>
                   <li>Attempt to gain unauthorised access to other user accounts or our systems</li>
                   <li>Transmit any malware, viruses, or other harmful code</li>
                   <li>Reverse engineer, decompile, or disassemble any part of the service</li>
                   <li>Use automated scripts, bots, or scrapers to access the service</li>
-                  <li>Infringe the intellectual property rights of StuFin or any third party</li>
+                  <li>Infringe the intellectual property rights of Rollover or any third party</li>
                   <li>Engage in any conduct that restricts or inhibits anyone&apos;s use or enjoyment of the service</li>
                 </ul>
                 <p>
@@ -196,7 +196,7 @@ export default function TermsPage() {
                   You are granted a limited, non-exclusive, non-transferable licence to access and use the service for your personal, non-commercial purposes.
                 </p>
                 <p>
-                  You retain ownership of all financial data you enter into StuFin. By
+                  You retain ownership of all financial data you enter into Rollover. By
                   submitting data, you grant us a limited licence to store and process it solely
                   to provide the service to you. We do not claim ownership of your data.
                 </p>
@@ -204,19 +204,19 @@ export default function TermsPage() {
 
               <Section id="disclaimer" title="7. Disclaimers">
                 <p>
-                  <strong>StuFin is provided &ldquo;as is&rdquo; and &ldquo;as available&rdquo; without warranties of any
+                  <strong>Rollover is provided &ldquo;as is&rdquo; and &ldquo;as available&rdquo; without warranties of any
                   kind</strong>, either express or implied, including but not limited to implied
                   warranties of merchantability, fitness for a particular purpose, or
                   non-infringement.
                 </p>
                 <p>
-                  StuFin is a personal project maintained by a solo student developer.
+                  Rollover is a personal project maintained by a solo student developer.
                   We do not guarantee that the service will be error-free, uninterrupted, or
                   completely secure. We are not liable for any loss of data.
                 </p>
                 <p>
                   <strong>
-                    Nothing in StuFin constitutes financial, investment, tax, or legal advice.
+                    Nothing in Rollover constitutes financial, investment, tax, or legal advice.
                   </strong>{" "}
                   All financial decisions are made solely by you. We strongly recommend
                   consulting a qualified financial professional before making significant
@@ -226,7 +226,7 @@ export default function TermsPage() {
 
               <Section id="limitation" title="8. Limitation of Liability">
                 <p>
-                  To the fullest extent permitted by applicable law, StuFin and its developer
+                  To the fullest extent permitted by applicable law, Rollover and its developer
                   shall not be liable for any indirect, incidental, special, consequential, or
                   punitive damages, including but not limited to loss of profits, data, or
                   goodwill, arising out of or in connection with your use of — or inability to
@@ -240,7 +240,7 @@ export default function TermsPage() {
 
               <Section id="termination" title="9. Termination">
                 <p>
-                  You may stop using StuFin at any time. You may request deletion of your
+                  You may stop using Rollover at any time. You may request deletion of your
                   account and associated data by contacting us at{" "}
                   <a href="mailto:stufinsupport@gmail.com" className="text-emerald-600 hover:underline">
                     stufinsupport@gmail.com
@@ -250,7 +250,7 @@ export default function TermsPage() {
                 <p>
                   We reserve the right to suspend or terminate your account without notice if
                   we reasonably believe you have violated these Terms, or if we discontinue the
-                  service. Upon termination, your right to use StuFin will immediately cease.
+                  service. Upon termination, your right to use Rollover will immediately cease.
                 </p>
               </Section>
 
@@ -262,7 +262,7 @@ export default function TermsPage() {
                   prominent notice within the app).
                 </p>
                 <p>
-                  Your continued use of StuFin after any changes constitutes your acceptance
+                  Your continued use of Rollover after any changes constitutes your acceptance
                   of the updated Terms.
                 </p>
               </Section>
@@ -285,7 +285,7 @@ export default function TermsPage() {
                     <FileText className="h-4 w-4 text-emerald-600" />
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-zinc-900">StuFin Legal</p>
+                    <p className="text-sm font-semibold text-zinc-900">Rollover Legal</p>
                     <a
                       href="mailto:stufinsupport@gmail.com"
                       className="text-xs text-emerald-600 hover:underline"

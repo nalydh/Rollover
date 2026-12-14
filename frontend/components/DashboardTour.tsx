@@ -63,7 +63,7 @@ export default function DashboardTour({ run, onFinish }: DashboardTourProps) {
     {
       target: "body",
       placement: "center",
-      title: <span className="flex items-center gap-2">Welcome to Studult Finance! <Star className="w-5 h-5 text-emerald-500 fill-emerald-500" /></span>,
+      title: <span className="flex items-center gap-2">Welcome to Rollover! <Star className="w-5 h-5 text-emerald-500 fill-emerald-500" /></span>,
       content:
         "Consistent tracking is the key to financial success. Ideally every payday (or whenever you decide to process your finances), you'll start here by entering your net income.",
     },

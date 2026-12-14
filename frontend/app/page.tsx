@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useState, useEffect, useRef, ReactNode } from "react";
 import { ArrowRight, Wallet, Landmark, Package, Clock, BarChart3, ChevronRight, Eye, PiggyBank, TrendingUp, Shield } from "lucide-react";
@@ -56,35 +55,30 @@ const tutorialSteps = [
     title: "Conscious 50/30/20 Splitting",
     desc: "Allocate your paycheck into Needs, Wants, and Investing. Stop the mindless flow.",
     icon: Wallet,
-    imageUrl: "/screenshots/BudgetSplitterDEmo.png",
   },
   {
     step: "02",
     title: "Financial Account Ledger",
     desc: "Track your checking accounts, stock portfolios, and tackle debts like HECS. See your real trajectory.",
     icon: Landmark,
-    imageUrl: "/screenshots/AccountLedgerDemo.png",
   },
   {
     step: "03",
     title: "Physical Asset Ledger",
     desc: "Add tech, collectibles, and physical holdings. Manual visibility prevents blind spending.",
     icon: Package,
-    imageUrl: "/screenshots/AssetLedgetDemo.png",
   },
   {
     step: "04",
-    title: "The Monthly Check-In",
-    desc: "Your 10-minute monthly ritual to manually reconcile your numbers and stay conscious of your spending.",
+    title: "The Weekly Check-In",
+    desc: "A few minutes once a week to update your balances. Then get on with your week.",
     icon: Clock,
-    imageUrl: "/screenshots/CheckInDemo.png",
   },
   {
     step: "05",
     title: "Trajectory & Data Graphs",
     desc: "Visualize your growth with multiple data graphs. See exactly how your intentional choices compound over time.",
     icon: BarChart3,
-    imageUrl: "/screenshots/AnalyticsDemo.png",
   },
 ];
 
@@ -112,18 +106,18 @@ export default function HomePage() {
           <div className="relative z-10 mx-auto max-w-5xl px-6 pt-40 pb-24 text-center">
             <Reveal delay={0} type="up">
               <h1 className="font-[family-name:var(--font-inter)] text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[1.05] text-white">
-                Check in monthly.
+                Time for your money, once a week.
                 <br />
                 <span className="text-emerald-500 drop-shadow-[0_0_40px_rgba(16,185,129,0.3)]">
-                  Watch your wealth grow.
+                  Then get on with your week.
                 </span>
               </h1>
             </Reveal>
 
             <Reveal delay={180} type="fade" className="mt-6">
               <p className="mx-auto max-w-xl text-base sm:text-lg text-zinc-400 leading-relaxed">
-                StuFin is your simplified monthly ritual to track net worth,
-                split budgets, and build real wealth — intentionally.
+                Rollover is a calm weekly money check-in. Type in your balances, see what changed,
+                and know the cash you can actually use.
               </p>
             </Reveal>
 
@@ -224,14 +218,13 @@ export default function HomePage() {
                               : "opacity-0 scale-[0.98] pointer-events-none z-0"
                           }`}
                         >
-                          <Image
-                            src={step.imageUrl}
-                            alt={step.title}
-                            width={900}
-                            height={1200}
-                            className="w-full h-auto"
-                            sizes="(max-width: 1024px) 100vw, 50vw"
-                          />
+                          <div className="flex h-full flex-col items-center justify-center gap-5 px-10 text-center">
+                            {/* Placeholder until Rollover product shots exist */}
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src="/brand/rollover-icon.svg" alt="" width={96} height={96} />
+                            <p className="text-xl font-semibold text-zinc-900">{step.title}</p>
+                            <p className="max-w-sm text-sm leading-relaxed text-zinc-600">{step.desc}</p>
+                          </div>
                         </div>
                       );
                     })}
@@ -263,11 +256,11 @@ export default function HomePage() {
                 The Philosophy
               </p>
               <h2 className="font-[family-name:var(--font-inter)] text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 mb-5">
-                Why I Built StuFin
+                Why I Built Rollover
               </h2>
               <p className="mx-auto max-w-2xl text-base sm:text-lg leading-relaxed text-zinc-600">
                 I built this tool because true financial clarity comes from regular and intentional check-ins.
-                StuFin is your monthly ritual to collate your net worth and monitor your real performance.
+                Rollover is your weekly check-in to see your net worth and the cash you can actually use.
               </p>
             </Reveal>
 
@@ -315,12 +308,12 @@ export default function HomePage() {
                     The 3-Account Prerequisite
                   </h3>
                   <p className="text-sm sm:text-base leading-relaxed text-zinc-600">
-                    To get the absolute most out of StuFin, you don&apos;t need a complex
+                    To get the absolute most out of Rollover, you don&apos;t need a complex
                     financial setup. You just need three standard bank accounts in real life:
                     <span className="font-semibold text-zinc-800"> Savings</span>,
                     <span className="font-semibold text-zinc-800"> Needs</span>, and
                     <span className="font-semibold text-zinc-800"> Wants</span>.
-                    Set those up, check in once a month, and StuFin will handle the rest.
+                    Set those up, check in once a week, and Rollover will handle the rest.
                   </p>
                 </div>
               </div>

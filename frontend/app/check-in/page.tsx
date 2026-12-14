@@ -81,7 +81,7 @@ const STEP_TIPS: Record<number, { heading: string; points: string[] }> = {
     points: [
       "Open your banking app and check the current balance of every everyday, savings, and offset account you hold.",
       "Don't forget to count the physical cash you have in your wallet — it counts!",
-      "StuFin never connects to your bank. You are manually entering these balances, so make sure they're fresh.",
+      "Rollover never connects to your bank. You are manually entering these balances, so make sure they're fresh.",
       "Complete this check-in after you have already set up your accounts in the Account Ledger on the Dashboard.",
     ],
   },

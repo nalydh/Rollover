@@ -18,5 +18,5 @@ export default auth((req) => {
 
 export const config = {
   // Run middleware on all routes except static files and Next.js internals
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|screenshots|icons).*)"],
+  matcher: ["/((?!_next/static|_next/image|icon.png|brand|icons).*)"],
 };

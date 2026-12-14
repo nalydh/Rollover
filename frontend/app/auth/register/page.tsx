@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
 import { Eye, EyeOff, ArrowRight, ArrowLeft, Loader2 } from "lucide-react";
 import { PasswordStrength, passwordValid } from "@/components/PasswordStrength";
+import RolloverLogo from "@/components/RolloverLogo";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE;
 
@@ -94,10 +95,7 @@ export default function RegisterPage() {
 
         {/* Logo */}
         <Link href="/" className="relative z-10 inline-flex items-center group w-fit">
-          <span className="font-[family-name:var(--font-poppins)] text-xl font-bold tracking-[0.25em]">
-            <span className="text-zinc-300">STU</span>
-            <span className="text-emerald-500">FIN</span>
-          </span>
+          <RolloverLogo variant="reverse" height={22} />
         </Link>
 
         {/* Centre copy */}
@@ -107,7 +105,7 @@ export default function RegisterPage() {
             <span className="text-emerald-400">conscious wealth.</span>
           </h1>
           <p className="text-zinc-400 text-base leading-relaxed max-w-sm">
-            Join StuFin and start monitoring your net worth. 
+            Join Rollover and start monitoring your net worth. 
             A simple regular check-in system is all it takes to build financial 
             awareness and start building wealth.
           </p>

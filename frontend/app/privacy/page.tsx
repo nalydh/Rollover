@@ -4,9 +4,9 @@ import { Shield, ArrowRight } from "lucide-react";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — StuFin",
+  title: "Privacy Policy — Rollover",
   description:
-    "Learn how StuFin collects, uses, stores, and protects your personal data.",
+    "Learn how Rollover collects, uses, stores, and protects your personal data.",
 };
 
 const LAST_UPDATED = "20 March 2026";
@@ -104,7 +104,7 @@ export default function PrivacyPage() {
 
               {/* Intro highlight */}
               <div className="rounded-2xl bg-blue-50 border border-blue-100 p-5 text-sm text-blue-900 leading-relaxed">
-                <strong>The short version: </strong> StuFin is a manual-entry finance tracker.
+                <strong>The short version: </strong> Rollover is a manual-entry finance tracker.
                 We do not connect to your bank. We do not sell your data. We do not run
                 advertising. We collect only what&apos;s needed to run the service and keep your
                 account secure.
@@ -112,12 +112,12 @@ export default function PrivacyPage() {
 
               <Section id="overview" title="1. Overview">
                 <p>
-                  This Privacy Policy explains how StuFin (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;) collects,
+                  This Privacy Policy explains how Rollover (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;) collects,
                   uses, and safeguards information about you when you use our web application
                   at <strong>stufin.starkandco.site</strong> (&ldquo;Service&rdquo;).
                 </p>
                 <p>
-                  StuFin is a personal project operated by Dylan, a student developer based in
+                  Rollover is a personal project operated by Dylan, a student developer based in
                   Melbourne, Australia. We are committed to handling your personal information
                   responsibly and in accordance with the{" "}
                   <strong>Australian Privacy Act 1988 (Cth)</strong> and, where applicable,
@@ -149,7 +149,7 @@ export default function PrivacyPage() {
               <Section id="how-we-use" title="3. How We Use Your Data">
                 <p>We use the data we collect to:</p>
                 <ul className="list-disc list-inside space-y-1 ml-2">
-                  <li>Provide, maintain, and improve the StuFin service</li>
+                  <li>Provide, maintain, and improve the Rollover service</li>
                   <li>Authenticate you and keep your account secure</li>
                   <li>Display your financial data back to you within the application</li>
                   <li>Respond to your support requests or enquiries</li>
@@ -209,7 +209,7 @@ export default function PrivacyPage() {
 
               <Section id="cookies" title="6. Cookies & Tracking">
                 <p>
-                  StuFin uses a minimal number of cookies strictly necessary to operate the service:
+                  Rollover uses a minimal number of cookies strictly necessary to operate the service:
                 </p>
                 <ul className="list-disc list-inside space-y-1 ml-2">
                   <li><strong>Session cookies:</strong> to keep you authenticated between page loads</li>
@@ -218,7 +218,7 @@ export default function PrivacyPage() {
                 <p>
                   We do <strong>not</strong> use advertising cookies, cross-site tracking cookies,
                   or analytics platforms that profile individual users (e.g., Google Analytics is
-                  not currently deployed on StuFin).
+                  not currently deployed on Rollover).
                 </p>
               </Section>
 
@@ -249,7 +249,7 @@ export default function PrivacyPage() {
 
               <Section id="childrens-privacy" title="8. Children's Privacy">
                 <p>
-                  StuFin is not directed at children under the age of 13. We do not knowingly
+                  Rollover is not directed at children under the age of 13. We do not knowingly
                   collect personal information from children under 13. If we become aware that
                   we have collected data from a child under 13 without parental consent, we will
                   promptly delete it. If you believe we may have such information, please
@@ -268,7 +268,7 @@ export default function PrivacyPage() {
                   will be communicated via email or a prominent in-app notice.
                 </p>
                 <p>
-                  Your continued use of StuFin after any changes constitutes acceptance of the
+                  Your continued use of Rollover after any changes constitutes acceptance of the
                   updated policy.
                 </p>
               </Section>
@@ -283,7 +283,7 @@ export default function PrivacyPage() {
                     <Shield className="h-4 w-4 text-blue-600" />
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-zinc-900">StuFin Privacy</p>
+                    <p className="text-sm font-semibold text-zinc-900">Rollover Privacy</p>
                     <a
                       href="mailto:stufinsupport@gmail.com"
                       className="text-xs text-blue-600 hover:underline"
@@ -300,7 +300,7 @@ export default function PrivacyPage() {
                   Also see our Terms of Service
                 </h3>
                 <p className="text-zinc-400 text-sm mb-6">
-                  The rules that govern your use of the StuFin platform.
+                  The rules that govern your use of the Rollover platform.
                 </p>
                 <Link
                   href="/terms"

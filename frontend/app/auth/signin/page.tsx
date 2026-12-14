@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { signIn } from "next-auth/react";
 import { Eye, EyeOff, ArrowRight, ArrowLeft, Loader2 } from "lucide-react";
+import RolloverLogo from "@/components/RolloverLogo";
 
 /* ── Google SVG Icon ── */
 function GoogleIcon() {
@@ -159,10 +160,7 @@ export default function SignInPage() {
 
         {/* Logo — text only */}
         <Link href="/" className="relative z-10 inline-flex items-center group w-fit">
-          <span className="font-[family-name:var(--font-poppins)] text-xl font-bold tracking-[0.25em]">
-            <span className="text-zinc-300">STU</span>
-            <span className="text-emerald-500">FIN</span>
-          </span>
+          <RolloverLogo variant="reverse" height={22} />
         </Link>
 
         {/* Centre copy */}
@@ -172,7 +170,7 @@ export default function SignInPage() {
             <span className="text-emerald-400">finally clear.</span>
           </h1>
           <p className="text-zinc-400 text-base leading-relaxed max-w-sm">
-            StuFin is your weekly and monthly ritual to track net worth,
+            Rollover is your weekly check-in to track net worth,
             manage budgets, and build real wealth — intentionally.
           </p>
 
@@ -219,7 +217,7 @@ export default function SignInPage() {
               Welcome back
             </h2>
             <p className="mt-1.5 text-sm text-zinc-500">
-              Sign in to your StuFin account.
+              Sign in to your Rollover account.
             </p>
           </div>
 

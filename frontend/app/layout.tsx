@@ -33,8 +33,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "StuFin — Conscious Wealth-Building",
-  description: "Stop automating. Start building. StuFin is your simplified weekly ritual to manually consolidate your entire financial universe and build a massive long-term position.",
+  title: "Rollover — Time for your money, once a week",
+  description: "Rollover is a calm weekly money check-in for students and young earners. Type in your balances, see what changed, and know the cash you can actually use. Then get on with your week.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
