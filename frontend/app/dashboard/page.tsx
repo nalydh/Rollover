@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useAuthFetch } from "@/hooks/useAuthFetch";
-import AssetLedger from "./components/assetledger/AssetLedger";
+import { CollectionCard } from "./components/CollectionCard";
 import AccountLedger from "./components/accountledger/AccountLedger";
 import { ThisWeek } from "./components/ThisWeek";
 import Link from "next/link";
@@ -162,7 +162,7 @@ function DashboardContent() {
           </div>
           <div id="tour-asset-ledger" style={{ scrollMarginTop: '80px' }}>
             <FadeCard delay={200}>
-              <AssetLedger onReady={handleCardReady} />
+              <CollectionCard onReady={handleCardReady} />
             </FadeCard>
           </div>
         </div>

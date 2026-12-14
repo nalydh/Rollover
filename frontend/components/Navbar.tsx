@@ -11,6 +11,7 @@ import { StreakBadge } from "@/components/ui/streak-badge";
 
 const navLinks = [
   { label: "Dashboard", href: "/dashboard" },
+  { label: "Collection", href: "/collection" },
   { label: "Analytics", href: "/analytics" },
   { label: "About", href: "/about" },
 ];

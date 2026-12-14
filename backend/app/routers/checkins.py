@@ -265,7 +265,13 @@ def create_check_in(
     counted_contributions = sum(v for aid, v in contributions.items() if aid in previous)
     spend: Optional[float] = None
     if not is_baseline:
-        spend = logic.infer_spend(data.income, previous, current, counted_contributions)
+        # Selling a collectible turns an asset into cash without being spent
+        # or earned, so its proceeds count alongside income here.
+        sold = session.exec(
+            select(Asset).where(Asset.user_id == user_id, Asset.is_sold == True, Asset.date_sold > last.created_at)  # noqa: E712
+        ).all()
+        sale_proceeds = sum(max((a.sale_price or 0) - (a.sale_fees or 0), 0) for a in sold)
+        spend = logic.infer_spend(data.income + sale_proceeds, previous, current, counted_contributions)
         if weeks_covered > logic.NOT_ENOUGH_INFO_WEEKS and data.income <= 0:
             spend = None
 

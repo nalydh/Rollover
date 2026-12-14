@@ -2,7 +2,7 @@ import { auth } from "./auth";
 import { NextResponse } from "next/server";
 
 // Routes that require authentication
-const PROTECTED_PREFIXES = ["/dashboard", "/analytics", "/check-in", "/budget", "/welcome"];
+const PROTECTED_PREFIXES = ["/dashboard", "/analytics", "/check-in", "/budget", "/welcome", "/collection"];
 
 export default auth((req) => {
   const { pathname } = req.nextUrl;

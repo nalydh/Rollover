@@ -89,9 +89,9 @@ export default function DashboardTour({ run, onFinish }: DashboardTourProps) {
     },
     {
       target: "#tour-asset-ledger",
-      title: "Things you own",
+      title: "Your collection",
       content:
-        "Log bigger things you own, like a laptop or a collection. They're revalued monthly, not weekly.",
+        "Track cards, sealed product or anything else you own: what you paid, what it's worth, and your profit or loss. Revalued monthly, not weekly.",
       placement: "top",
     },
   ]);
