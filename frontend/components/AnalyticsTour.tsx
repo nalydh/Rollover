@@ -67,7 +67,7 @@ export default function AnalyticsTour({ run, onFinish }: AnalyticsTourProps) {
       target: "#tour-net-worth-chart",
       title: "Net Worth Over Time",
       content:
-        "A monthly snapshot of your total assets minus liabilities. Track your wealth trajectory over different time periods.",
+        "Everything you own minus what you owe, one point per month from your weekly check-ins.",
       placement: "bottom",    },
     {
       target: "#tour-breakdown-chart",

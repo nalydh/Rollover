@@ -4,11 +4,9 @@ import React, { useCallback, useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useAuthFetch } from "@/hooks/useAuthFetch";
-import BudgetForm from "./components/budgetsplitter/components/BudgetForm";
 import AssetLedger from "./components/assetledger/AssetLedger";
 import AccountLedger from "./components/accountledger/AccountLedger";
-import { CheckInBanner } from "./components/CheckInBanner";
-import { NetWorthCard } from "./components/NetWorthCard";
+import { ThisWeek } from "./components/ThisWeek";
 import Link from "next/link";
 import { ArrowRight, Loader2, HelpCircle } from "lucide-react";
 import DashboardTour from "@/components/DashboardTour";
@@ -44,8 +42,8 @@ function DashboardContent() {
   const [showTour, setShowTour] = useState(false);
   const [tourKey, setTourKey] = useState(0);
 
-  // Gate: wait for all 4 cards to finish their initial fetch before revealing the dashboard
-  const CARDS_TOTAL = 4;
+  // Gate: wait for all 3 sections to finish their initial fetch before revealing the dashboard
+  const CARDS_TOTAL = 3;
   const [readyCount, setReadyCount] = useState(0);
   const handleCardReady = useCallback(() => {
     setReadyCount((n) => n + 1);
@@ -122,19 +120,20 @@ function DashboardContent() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-4">
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-2xl font-bold">
-                {userName ? `Welcome back, ${userName[0].toUpperCase() + userName.slice(1)}!` : "Dashboard"}
+              <h1 className="font-display text-heading text-ink">
+                {userName ? `Welcome back, ${userName[0].toUpperCase() + userName.slice(1)}` : "Dashboard"}
               </h1>
               <button
                 onClick={() => { setTourKey((k) => k + 1); setShowTour(true); }}
                 title="Start guided tour"
-                className="group flex items-center justify-center w-7 h-7 rounded-full border-2 border-gain/40 bg-gain-soft text-gain hover:bg-action hover:border-gain hover:text-on-night transition-all duration-200 shadow-sm hover:shadow-md"
+                aria-label="Start guided tour"
+                className="group flex items-center justify-center w-7 h-7 rounded-full bg-surface-sunken text-ink-muted hover:bg-action hover:text-on-action transition-colors duration-200"
               >
                 <HelpCircle className="w-3.5 h-3.5 transition-transform duration-200 group-hover:scale-110" />
               </button>
             </div>
             {userName && (
-              <p className="text-sm text-muted-foreground mt-0.5">Here's your financial overview.</p>
+              <p className="text-sm text-muted-foreground mt-0.5">Time for your money, once a week. Then get on with your week.</p>
             )}
           </div>
           <div className="flex items-center gap-4">
@@ -152,33 +151,19 @@ function DashboardContent() {
       {/* Dashboard body — invisible until all cards have fetched */}
       <div className={`max-w-7xl mx-auto px-4 pb-6 ${!allCardsReady ? "invisible" : ""}`}>
         <FadeCard delay={0}>
-          <CheckInBanner />
+          <ThisWeek onReady={handleCardReady} />
         </FadeCard>
 
-        {/* Canvas Grid layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-4">
-          {/* Left column: Budget Splitter */}
-          <div className="col-span-1 lg:col-span-4 space-y-6">
-            <FadeCard delay={80}>
-              <BudgetForm onReady={handleCardReady} />
+        <div className="mt-6 space-y-6">
+          <div id="tour-account-ledger" style={{ scrollMarginTop: '80px' }}>
+            <FadeCard delay={120}>
+              <AccountLedger onReady={handleCardReady} />
             </FadeCard>
           </div>
-
-          {/* Right column: Net Worth Card → Accounts → Assets */}
-          <div className="col-span-1 lg:col-span-8 space-y-6">
-            <FadeCard delay={160}>
-              <NetWorthCard onReady={handleCardReady} />
+          <div id="tour-asset-ledger" style={{ scrollMarginTop: '80px' }}>
+            <FadeCard delay={200}>
+              <AssetLedger onReady={handleCardReady} />
             </FadeCard>
-            <div id="tour-account-ledger" style={{ scrollMarginTop: '80px' }}>
-              <FadeCard delay={240}>
-                <AccountLedger onReady={handleCardReady} />
-              </FadeCard>
-            </div>
-            <div id="tour-asset-ledger" style={{ scrollMarginTop: '80px' }}>
-              <FadeCard delay={320}>
-                <AssetLedger onReady={handleCardReady} />
-              </FadeCard>
-            </div>
           </div>
         </div>
       </div>

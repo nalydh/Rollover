@@ -412,7 +412,7 @@ function InvestmentModal({ account, onClose }: { account: Account; onClose: () =
         <div className="px-6 pb-6">
           <div className="flex items-center justify-between mb-2">
             <p className="text-xs font-medium text-ink-muted uppercase tracking-wider">Contribution History</p>
-            <span className="text-[11px] text-ink-muted">Logged via monthly check-in</span>
+            <span className="text-[11px] text-ink-muted">Logged at your weekly check-in</span>
           </div>
 
           {/* Log table */}
@@ -450,7 +450,7 @@ function InvestmentModal({ account, onClose }: { account: Account; onClose: () =
             </div>
           ) : (
             <p className="text-[11px] text-ink-muted text-center py-3">
-              No entries yet — complete your first monthly check-in to start tracking.
+              No entries yet. Your weekly check-in starts tracking this.
             </p>
           )}
         </div>

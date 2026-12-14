@@ -16,9 +16,12 @@ from app.routers import accounts
 from app.routers import analytics
 from app.routers import investmentcontributions
 from app.routers import auth
+from app.routers import checkins
+from app.routers import profile
 from app.models import investmentcontribution
 from app.models import user
 from app.models import emailtoken
+from app.models import checkin
 
 
 limiter = Limiter(key_func=get_remote_address)
@@ -105,3 +108,5 @@ app.include_router(accounts.router)
 app.include_router(analytics.router)
 app.include_router(investmentcontributions.router)
 app.include_router(auth.router)
+app.include_router(checkins.router)
+app.include_router(profile.router)
