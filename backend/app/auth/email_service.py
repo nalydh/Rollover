@@ -10,7 +10,7 @@ RESEND_API_KEY = os.getenv("RESEND_API_KEY")
 APP_URL = os.getenv("APP_URL", "https://stufin.starkandco.site")
 # Once starkandco.site is verified in Resend, this sender will work for all users.
 # Until then, onboarding@resend.dev sends only to your own verified Resend email.
-FROM_EMAIL = "StuFin <noreply@starkandco.site>"
+FROM_EMAIL = "Rollover <noreply@starkandco.site>"
 
 
 def _send(to: str, subject: str, html: str) -> None:
@@ -39,7 +39,7 @@ def send_verification_email(to: str, token: str) -> None:
     link = f"{APP_URL}/auth/verify-email?token={token}"
     html = f"""
     <div style="font-family:sans-serif;max-width:520px;margin:0 auto;padding:32px">
-      <h2 style="color:#18181b;margin-bottom:8px">Verify your StuFin email</h2>
+      <h2 style="color:#18181b;margin-bottom:8px">Verify your Rollover email</h2>
       <p style="color:#71717a;margin-bottom:24px">
         Click the button below to verify your email address. This link expires in <strong>24 hours</strong>.
       </p>
@@ -53,18 +53,18 @@ def send_verification_email(to: str, token: str) -> None:
       </p>
       <hr style="border:none;border-top:1px solid #f4f4f5;margin:24px 0"/>
       <p style="color:#a1a1aa;font-size:12px">
-        If you didn't create a StuFin account, you can safely ignore this email.
+        If you didn't create a Rollover account, you can safely ignore this email.
       </p>
     </div>
     """
-    _send(to, "Verify your StuFin email", html)
+    _send(to, "Verify your Rollover email", html)
 
 
 def send_password_reset_email(to: str, token: str) -> None:
     link = f"{APP_URL}/auth/reset-password?token={token}"
     html = f"""
     <div style="font-family:sans-serif;max-width:520px;margin:0 auto;padding:32px">
-      <h2 style="color:#18181b;margin-bottom:8px">Reset your StuFin password</h2>
+      <h2 style="color:#18181b;margin-bottom:8px">Reset your Rollover password</h2>
       <p style="color:#71717a;margin-bottom:24px">
         Click the button below to set a new password. This link expires in <strong>15 minutes</strong>.
       </p>
@@ -82,7 +82,7 @@ def send_password_reset_email(to: str, token: str) -> None:
       </p>
     </div>
     """
-    _send(to, "Reset your StuFin password", html)
+    _send(to, "Reset your Rollover password", html)
 
 
 def send_weekly_reminder_email(to: str, name: str, unsubscribe_token: str) -> None:
@@ -94,7 +94,7 @@ def send_weekly_reminder_email(to: str, name: str, unsubscribe_token: str) -> No
       <h2 style="color: #18181b; margin-bottom: 16px; font-size: 24px;">Your week is about to begin.</h2>
       <p style="color: #71717a; margin-bottom: 24px; font-size: 16px; line-height: 1.5;">
         Hi {name},<br><br>
-        Your financial week starts tomorrow. Log in to StuFin to check your balances, log your latest income, and ensure your money is working for you.
+        Your financial week starts tomorrow. Log in to Rollover to check your balances, log your latest income, and ensure your money is working for you.
       </p>
       <div style="text-align: center; margin-bottom: 32px;">
         <a href="{link}"
@@ -113,4 +113,4 @@ def send_weekly_reminder_email(to: str, name: str, unsubscribe_token: str) -> No
       </p>
     </div>
     """
-    _send(to, "Your StuFin week starts tomorrow", html)
+    _send(to, "Your Rollover week starts tomorrow", html)

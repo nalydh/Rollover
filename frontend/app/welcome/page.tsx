@@ -134,7 +134,7 @@ export default function WelcomePage() {
           <div>
             <h1 className="text-3xl font-bold mb-2">Welcome!</h1>
             <p className="text-emerald-100 mb-8">
-              Let's get your Studult Finance account set up. This will only take a minute.
+              Let's get your Rollover account set up. This will only take a minute.
             </p>
             
             <div className="space-y-6">

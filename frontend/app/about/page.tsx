@@ -4,8 +4,8 @@ import { Mail, ArrowRight, Heart, Shield, BookOpen } from "lucide-react";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About — StuFin",
-  description: "Learn about StuFin, the philosophy behind it, and how to get in touch with the developer for support or questions.",
+  title: "About — Rollover",
+  description: "Learn about Rollover, the philosophy behind it, and how to get in touch with the developer for support or questions.",
 };
 
 export default function AboutPage() {
@@ -27,7 +27,7 @@ export default function AboutPage() {
             <span className="text-emerald-400">Designed for discipline.</span>
           </h1>
           <p className="mx-auto max-w-xl text-base text-zinc-400 leading-relaxed">
-            StuFin is a personal finance tool built on a simple belief: you should
+            Rollover is a personal finance tool built on a simple belief: you should
             know exactly where your money is, where it&apos;s going, and where it&apos;s growing.
             No automations. Dedicate time to your finances and watch your wealth grow.
           </p>
@@ -48,13 +48,13 @@ export default function AboutPage() {
                 Who am I?
               </h2>
               <p className="text-zinc-600 leading-relaxed text-sm sm:text-base">
-                Hi, I&apos;m Dylan — a student developer who built StuFin for people who are trying to navigate 
+                Hi, I&apos;m Dylan — a student developer who built Rollover for people who are trying to navigate 
                 the transition to adulthood. I am obsessed with personal finance and enjoy building tools that help people 
                 achieve their financial goals. 
 
               </p>
               <p className="text-zinc-600 leading-relaxed text-sm sm:text-base mt-3">
-                I&apos;m based in Melbourne, Australia and currently study at Monash University. StuFin is a side project built
+                I&apos;m based in Melbourne, Australia and currently study at Monash University. Rollover is a side project built
                 in my own time, shaped by my own financial journey.
               </p>
             </div>
@@ -70,7 +70,7 @@ export default function AboutPage() {
                 The philosophy
               </h2>
               <p className="text-zinc-600 leading-relaxed text-sm sm:text-base">
-                Most personal finance apps try to automate everything. StuFin does the opposite.
+                Most personal finance apps try to automate everything. Rollover does the opposite.
                 The act of <strong className="text-zinc-800">manually entering your numbers </strong> is
                 the point — it creates awareness, accountability, and intention. You can&apos;t
                 fool yourself when you&apos;re the one typing the balance.
@@ -80,7 +80,7 @@ export default function AboutPage() {
                 these aren&apos;t just features. They&apos;re a framework for building genuine
                 financial literacy, one month at a time.
                 I am a big believer of tracking your financial position to facilitate small or big financial decisions that will
-                impact your life. StuFin is intentionally simple, provides you the information you need to see and nothing else.
+                impact your life. Rollover is intentionally simple, provides you the information you need to see and nothing else.
               </p>
             </div>
           </div>
@@ -95,7 +95,7 @@ export default function AboutPage() {
                 Your data is yours
               </h2>
               <p className="text-zinc-600 leading-relaxed text-sm sm:text-base">
-                StuFin never connects to your bank. You enter balances manually. There are no
+                Rollover never connects to your bank. You enter balances manually. There are no
                 third-party data brokers, no advertising, and no selling of your information.
                 Your financial data is stored securely and is only ever visible to you.
               </p>

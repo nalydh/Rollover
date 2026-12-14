@@ -164,7 +164,7 @@ def get_analytics_data(
 
         # 3. Derived spending.
         #
-        # StuFin deliberately records no transactions, so outflow is inferred
+        # Rollover deliberately records no transactions, so outflow is inferred
         # rather than entered: income that did not end up as net worth was spent.
         #
         #   ΔNW = income − spending + investment_growth + asset_revaluation

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { TrendingUp } from "lucide-react";
+import RolloverLogo from "@/components/RolloverLogo";
 
 const PRODUCT_LINKS = [
   { label: "Dashboard", href: "/dashboard" },
@@ -25,19 +25,14 @@ export default function Footer() {
         <div className="md:col-span-5 flex flex-col gap-4">
           {/* Logo */}
           <Link href="/" className="inline-flex items-center gap-2.5 group w-fit">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/10 ring-1 ring-emerald-500/30 group-hover:bg-emerald-500/20 transition-colors">
-              <TrendingUp className="h-4 w-4 text-emerald-400" />
-            </div>
-            <span className="font-[family-name:var(--font-poppins)] text-lg font-bold tracking-[0.25em]">
-              <span className="text-zinc-300">STU</span>
-              <span className="text-emerald-500">FIN</span>
-            </span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/rollover-icon.svg" alt="" width={32} height={32} className="h-8 w-8" />
+            <RolloverLogo variant="reverse" height={20} />
           </Link>
 
           {/* Tagline */}
           <p className="text-sm leading-relaxed text-zinc-400 max-w-xs">
-            Your weekly and monthly ritual to stay on top of your finances —
-            without the complexity of traditional budgeting apps.
+            Time for your money, once a week. Then get on with your week.
           </p>
 
 
@@ -90,7 +85,7 @@ export default function Footer() {
       <div className="border-t border-zinc-800/70">
         <div className="mx-auto max-w-7xl px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-xs text-zinc-600">
-            &copy; {year} StuFin &mdash; Built for students &amp; young adults.
+            &copy; {year} Rollover &mdash; Built for students &amp; young adults.
           </p>
           <div className="flex items-center gap-4">
             <Link href="/terms" className="text-xs text-zinc-700 hover:text-zinc-400 transition-colors">

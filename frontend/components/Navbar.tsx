@@ -5,6 +5,7 @@ import { useState, useEffect, useRef } from "react";
 import { useSession, signOut } from "next-auth/react";
 import { Menu, X, UserCircle2, LogOut, Flame, LogIn } from "lucide-react";
 import { API_BASE } from "@/lib/api";
+import RolloverLogo from "@/components/RolloverLogo";
 
 const navLinks = [
   { label: "Dashboard", href: "/dashboard" },
@@ -59,10 +60,7 @@ export default function Navbar() {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         {/* Logo */}
         <Link href="/" className="flex items-center">
-          <span className="font-[family-name:var(--font-poppins)] text-lg font-bold tracking-[0.25em]">
-            <span className="text-zinc-300">STU</span>
-            <span className="text-emerald-500">FIN</span>
-          </span>
+          <RolloverLogo variant="reverse" height={20} />
         </Link>
 
         {/* Desktop nav links */}

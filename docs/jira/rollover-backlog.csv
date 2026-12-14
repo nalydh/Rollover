@@ -1,0 +1,332 @@
+Issue ID,Parent ID,Issue Type,Summary,Description,Priority,Labels,Labels
+E1,,Epic,Weekly check-in,"One weekly check-in replaces the weekly split and the monthly check-in, and remembers every account's balance.
+
+Source: Rollover PRD (Confluence).",High,phase-now,
+E1-1,E1,Story,Store weekly balance history for every account,"As a user, I want every account's balance saved each week so that Rollover can show trends per account.
+
+*Acceptance criteria*
+* New AccountBalance table: account_id, week_start, balance, created_at; one row per account per week (unique on account_id + week_start)
+* Postgres migration added under backend/migrations with IF NOT EXISTS
+* Backfill writes one row per existing account using its current balance
+* Account.balance keeps showing the latest value so existing screens still work
+
+Source: Rollover PRD (Confluence), epic: Weekly check-in",High,phase-now,size-s
+E1-2,E1,Story,Weekly check-in API,"As a user, I want to submit all my balances, income and notes in one save so that the check-in is a single step.
+
+*Acceptance criteria*
+* GET /checkins/current returns every account with last week's balance pre-filled and this week's saved values if any
+* POST /checkins accepts balances, income (0 allowed) and optional chips, and saves or updates the current week
+* Saving twice in the same week updates that week instead of failing
+* Response includes the derived recap numbers (see Spend insights)
+
+Source: Rollover PRD (Confluence), epic: Weekly check-in",High,phase-now,size-m
+E1-3,E1,Story,Weekly check-in screen,"As a casual earner, I want a pre-filled one-screen check-in so that I only type what changed.
+
+*Acceptance criteria*
+* All accounts on one screen at 375px width, grouped as cash, investments, debt
+* Each account shows last week's balance pre-filled with a one-tap ""no change""
+* Income field accepts $0 and saves without warnings
+* Investment accounts ask for balance and this week's contribution
+* Save shows the recap without a page reload
+
+Source: Rollover PRD (Confluence), epic: Weekly check-in",High,phase-now,size-m
+E1-4,E1,Story,Order accounts to match my bank apps,"As a user, I want to reorder my accounts so that the check-in follows the order I open my bank apps.
+
+*Acceptance criteria*
+* Drag to reorder in account settings; order saved per account (sort_order)
+* Check-in screen uses the saved order
+
+Source: Rollover PRD (Confluence), epic: Weekly check-in",High,phase-now,size-s
+E1-5,E1,Story,"Streak counts check-ins, not paydays","As a casual earner, I want a week with no pay to keep my streak so that I'm not punished for not getting shifts.
+
+*Acceptance criteria*
+* Streak logic moves from /budget/calculate to the check-in save
+* A check-in with $0 income counts toward the streak
+* At most one streak increment per week; a missed week resets as today
+* The every-5-weeks ai_tokens reward still triggers
+
+Source: Rollover PRD (Confluence), epic: Weekly check-in",High,phase-now,size-s
+E1-6,E1,Story,Fold the weekly split and monthly check-in into the new flow,"As an existing user, I want my history kept when the two old rituals merge so that nothing I've logged is lost.
+
+*Acceptance criteria*
+* IncomeEvent and NetWorthSnapshot rows are kept and still shown in history
+* Monthly NetWorthSnapshot is written automatically from the last check-in of each month
+* Old weekly split and monthly check-in entry points redirect to the weekly check-in
+* The monthly moment becomes a read-only review screen plus the appraisal step
+
+Source: Rollover PRD (Confluence), epic: Weekly check-in",High,phase-now,size-m
+E1-7,E1,Story,Measure check-in time,"As the product owner, I want to know how long check-ins take so that I can track the under-3-minutes goal.
+
+*Acceptance criteria*
+* Store started_at when the check-in screen opens and saved_at on save
+* Median duration per week is queryable
+
+Source: Rollover PRD (Confluence), epic: Weekly check-in",High,phase-now,size-s
+E2,,Epic,Spend insights,"Work out spending and savings from balance changes, with no transaction entry.
+
+Source: Rollover PRD (Confluence).",High,phase-now,
+E2-1,E2,Story,Spend inference calculation,"As a user, I want Rollover to estimate what I spent this week from my balances so that I don't log transactions.
+
+*Acceptance criteria*
+* Spent = income - change in (cash + investments - debt) + market gains
+* Market gains = investment balance change - contribution, per investment account
+* Transfers between the user's own accounts net to zero
+* Unit tests cover a normal week, a $0-income week, a transfer week and a market-drop week
+
+Source: Rollover PRD (Confluence), epic: Spend insights",High,phase-now,size-m
+E2-2,E2,Story,Insight metrics,"As a user, I want my real savings rate, runway and safe-to-spend so that I know if I'm on track.
+
+*Acceptance criteria*
+* Actual savings rate over the last 4 weeks
+* Planned vs actual: actual rate against the split preset
+* Runway in weeks = cash / average weekly spend
+* Safe to spend = this week's wants allowance - spend so far
+* Income volatility over 12 weeks
+* Metrics are hidden until 2 check-ins exist, with a short explanation
+
+Source: Rollover PRD (Confluence), epic: Spend insights",High,phase-now,size-m
+E2-3,E2,Story,"Analytics shows actuals, not planned allocations","As a user, I want analytics to show what really happened so that the charts mean something.
+
+*Acceptance criteria*
+* Savings and spend charts read from inferred actuals, not IncomeEvent allocations
+* Spend is labelled as an estimate
+
+Source: Rollover PRD (Confluence), epic: Spend insights",High,phase-now,size-m
+E3,,Epic,Weekly reward,"Every check-in ends with a payoff: the recap, one insight and the future-you fund.
+
+Source: Rollover PRD (Confluence).",High,phase-now,
+E3-1,E3,Story,Your-week recap card,"As a user, I want a recap the moment I save so that checking in feels worth it.
+
+*Acceptance criteria*
+* Shows spend vs 8-week average, money paid to future you, net worth change, streak
+* Appears within 1 second of saving, with no extra tap
+* Uses the Rollover design system recap styling
+
+Source: Rollover PRD (Confluence), epic: Weekly reward",High,phase-now,size-s
+E3-2,E3,Story,Insight of the week,"As a user, I want one plain-language finding each week so that I learn something without reading charts.
+
+*Acceptance criteria*
+* Rules are evaluated in priority order and one insight is shown
+* The same insight is not repeated within 4 weeks
+* At least 6 rules at launch (e.g. under-average streak, savings rate beat plan, new net worth high)
+* Falls back to a neutral message when no rule fires
+
+Source: Rollover PRD (Confluence), epic: Weekly reward",High,phase-now,size-m
+E3-3,E3,Story,Future-you fund,"As a user, I want a running total of what I've paid future me so that saving feels like progress.
+
+*Acceptance criteria*
+* Running total of savings since the first check-in
+* Optional birth year in settings; when set, shows a projection at age 30 using a stated growth rate
+* Projection is labelled as an illustration, not advice
+
+Source: Rollover PRD (Confluence), epic: Weekly reward",High,phase-now,size-m
+E4,,Epic,Habit support,"Keep the streak alive through odd weeks, and nudge at the right moment.
+
+Source: Rollover PRD (Confluence).",Medium,phase-next,
+E4-1,E4,Story,Context chips and skip from averages,"As a user, I want to tag an unusual week so that one big purchase doesn't skew my averages.
+
+*Acceptance criteria*
+* Optional chips on the check-in: big purchase, gift, bill, moved money to investments, sold an item
+* A week can be marked ""skip from averages""
+* Chips show beside that week's spend in history
+
+Source: Rollover PRD (Confluence), epic: Habit support",Medium,phase-next,size-s
+E4-2,E4,Story,Streak freeze,"As a user, I want a missed week forgiven occasionally so that one slip doesn't wipe months of streak.
+
+*Acceptance criteria*
+* One freeze earned every 8 consecutive weeks, maximum 2 held
+* A missed week uses a freeze automatically and the recap says so
+
+Source: Rollover PRD (Confluence), epic: Habit support",Medium,phase-next,size-s
+E4-3,E4,Story,Installable app with push reminders,"As a user, I want a reminder on my phone at a time I choose so that I remember to check in.
+
+*Acceptance criteria*
+* App is installable as a PWA (manifest and service worker)
+* User picks reminder day and time; push sent then
+* No push if the week's check-in is already done
+* Email reminder remains as a fallback
+
+Source: Rollover PRD (Confluence), epic: Habit support",Medium,phase-next,size-m
+E4-4,E4,Story,Calendar invite for check-in,"As a user, I want a recurring calendar event so that the check-in sits in my week.
+
+*Acceptance criteria*
+* Download an .ics recurring weekly event at the chosen time, linking to the check-in
+
+Source: Rollover PRD (Confluence), epic: Habit support",Medium,phase-next,size-s
+E5,,Epic,Payroll and salary path,"Turn irregular pay into a steady weekly salary, and carry it over when a real salary arrives.
+
+Source: Rollover PRD (Confluence).",Medium,phase-next,
+E5-1,E5,Story,Payroll and weekly pay-yourself amount,"As a casual earner, I want a steady weekly amount to live on so that budgeting doesn't swing with my shifts.
+
+*Acceptance criteria*
+* User nominates one account as the Payroll
+* Suggested weekly pay = 80% of 12-week average income, lowered if the pot would drop below 2 weeks of spend
+* The 80% is editable in settings
+
+Source: Rollover PRD (Confluence), epic: Payroll and salary path",Medium,phase-next,size-m
+E5-2,E5,Story,Savings-first split,"As a user, I want savings taken off the top so that I pay future me first.
+
+*Acceptance criteria*
+* Split order: savings, then needs, then wants as the remainder
+* Applies to the weekly pay-yourself amount when a Payroll is set, otherwise to income
+
+Source: Rollover PRD (Confluence), epic: Payroll and salary path",Medium,phase-next,size-s
+E5-3,E5,Story,Stages and gates,"As a casual earner, I want to see which stage I'm at so that I know what unlocks next.
+
+*Acceptance criteria*
+* Stages: Observe, Pay yourself, Salary-ready, each with its gate
+* Progress toward the next gate shown on the dashboard
+
+Source: Rollover PRD (Confluence), epic: Payroll and salary path",Medium,phase-next,size-m
+E5-4,E5,Story,Graduate to a salary wizard,"As a graduating earner, I want a short wizard when my first salary arrives so that my budget carries over.
+
+*Acceptance criteria*
+* Switching income type to Salary opens the wizard
+* Turns the Payroll into an emergency fund with a target in weeks of spend
+* Suggests the day after payday as the check-in day (one tap to accept)
+* Asks how much of the pay rise to lock into savings, default 50%, shown in recaps
+* History, streak and split preset are unchanged
+
+Source: Rollover PRD (Confluence), epic: Payroll and salary path",Medium,phase-next,size-m
+E6,,Epic,Goals and progress,"Show progress over months: milestones, bills, bests and reflection.
+
+Source: Rollover PRD (Confluence).",Medium,phase-next,
+E6-1,E6,Story,Upcoming bills and sinking funds,"As a user, I want upcoming bills in my recap so that they don't surprise me.
+
+*Acceptance criteria*
+* BudgetItem rows with a due date show as upcoming bills
+* Recap lists bills due in the next 14 days and the amount set aside
+
+Source: Rollover PRD (Confluence), epic: Goals and progress",Medium,phase-next,size-m
+E6-2,E6,Story,Milestones with ETAs,"As a user, I want to know when I'll reach my next net worth milestone so that progress feels concrete.
+
+*Acceptance criteria*
+* Milestones at $1k, $5k, $10k and user-defined goals
+* ETA calculated from actual net worth velocity; hidden until 4 weeks of data
+
+Source: Rollover PRD (Confluence), epic: Goals and progress",Medium,phase-next,size-s
+E6-3,E6,Story,What-if slider,"As a user, I want to see how saving a bit more changes my milestone date so that I'm motivated to adjust.
+
+*Acceptance criteria*
+* Slider adds $0 to $100 a week to savings and updates the ETA live
+
+Source: Rollover PRD (Confluence), epic: Goals and progress",Medium,phase-next,size-s
+E6-4,E6,Story,Year in dots and personal bests,"As a user, I want to see my year at a glance and my records so that I can beat them.
+
+*Acceptance criteria*
+* 52-dot grid, one per week, shaded by savings rate; missed weeks shown empty
+* Personal bests: lowest-spend week, best savings week, longest streak, highest net worth
+* Badge on the recap when a best is broken
+
+Source: Rollover PRD (Confluence), epic: Goals and progress",Medium,phase-next,size-m
+E6-5,E6,Story,Month in review,"As a user, I want a monthly recap with a quick reflection so that I set one focus for next month.
+
+*Acceptance criteria*
+* Monthly recap plus three prompts: a win, a regret, one focus
+* Answers are saved (using the snapshot note) and shown in next month's review
+
+Source: Rollover PRD (Confluence), epic: Goals and progress",Medium,phase-next,size-s
+E7,,Epic,Collectibles inventory,"Track collectibles like a portfolio: cost, value history and true profit after fees.
+
+Source: Rollover PRD (Confluence).",Medium,phase-next,
+E7-1,E7,Story,Collectible fields on assets,"As a collector, I want to record quantity, condition and all-in cost so that my collection is valued properly.
+
+*Acceptance criteria*
+* Fields: quantity, condition (sealed, opened, graded, raw), grade, grader, collection, set, item ID/SKU, all-in cost, storage location, price source link, sale fee %
+* Existing assets keep working with the new fields empty
+
+Source: Rollover PRD (Confluence), epic: Collectibles inventory",Medium,phase-next,size-m
+E7-2,E7,Story,Valuation history and monthly appraisal pass,"As a collector, I want to update values monthly and keep their history so that I can see what my items are worth over time.
+
+*Acceptance criteria*
+* AssetValuation table: asset, date, value per unit, source link
+* Monthly appraisal lists items valued more than 30 days ago, highest value first
+* Item page shows a value history line
+
+Source: Rollover PRD (Confluence), epic: Collectibles inventory",Medium,phase-next,size-m
+E7-3,E7,Story,Item photos,"As a collector, I want a photo per item so that I have proof for insurance and selling.
+
+*Acceptance criteria*
+* Upload one photo per item; shown on the item page and in the list
+
+Source: Rollover PRD (Confluence), epic: Collectibles inventory",Medium,phase-next,size-s
+E7-4,E7,Story,Collection summary and item page,"As a collector, I want totals and an if-sold-today figure so that I know my real position.
+
+*Acceptance criteria*
+* Summary: all-in cost, current value, unrealised gain and gain % by collection and by condition
+* Item page: cost basis and net if sold today after sale fees
+
+Source: Rollover PRD (Confluence), epic: Collectibles inventory",Medium,phase-next,size-m
+E7-5,E7,Story,Purchase lots and sold log,"As a collector, I want profit worked out against the right purchase so that selling 1 of 3 boxes is accurate.
+
+*Acceptance criteria*
+* AssetLot records each purchase with price and quantity
+* Selling picks a lot; realised profit after fees and days held go to the sold log
+
+Source: Rollover PRD (Confluence), epic: Collectibles inventory",Medium,phase-next,size-m
+E7-6,E7,Story,Collectibles in net worth,"As a user, I want my collection in my net worth so that the headline figure is complete.
+
+*Acceptance criteria*
+* Collectibles shown as their own line in net worth
+* Items not revalued in 90 days are marked stale in the breakdown
+
+Source: Rollover PRD (Confluence), epic: Collectibles inventory",Medium,phase-next,size-s
+E8,,Epic,Accountability buddy,"Opt-in accountability with a friend, sharing streaks and milestones only.
+
+Source: Rollover PRD (Confluence).",Medium,phase-next,
+E8-1,E8,Story,Invite and view a buddy,"As a user, I want a friend to see my streak so that I stay accountable without sharing amounts.
+
+*Acceptance criteria*
+* Invite a buddy (method to be decided: link, username or email)
+* Buddy sees streak and milestones reached only, never amounts or accounts
+* Either side can remove the connection at any time
+
+Source: Rollover PRD (Confluence), epic: Accountability buddy",Medium,phase-next,size-m
+E8-2,E8,Story,Nudge a buddy,"As a buddy, I want to nudge my friend when they miss a week so that we keep each other going.
+
+*Acceptance criteria*
+* Nudge button appears when the buddy's week is not checked in
+* At most one nudge per buddy per week
+
+Source: Rollover PRD (Confluence), epic: Accountability buddy",Medium,phase-next,size-s
+E9,,Epic,Long-term payoff,"Bigger rewards and tools once there is months of history.
+
+Source: Rollover PRD (Confluence).",Low,phase-later,
+E9-1,E9,Story,Monthly and yearly wrapped,"As a user, I want a shareable recap of my month and year so that I can see and show how far I've come.
+
+*Acceptance criteria*
+* Wrapped screens with highlights (bests, net worth change, streak) and no account amounts unless the user turns them on
+* Export as an image
+
+Source: Rollover PRD (Confluence), epic: Long-term payoff",Low,phase-later,size-m
+E9-2,E9,Story,Ask Rollover,"As a user, I want to ask questions about my own numbers so that I get answers without digging through charts.
+
+*Acceptance criteria*
+* Chat answers only from the user's own history, showing the figures it used
+* No investment or product advice
+* Each question costs one ai_token; balance shown
+* Model receives summarised figures, not account names
+* Available after 8 weeks of check-ins
+
+Source: Rollover PRD (Confluence), epic: Long-term payoff",Low,phase-later,size-l
+E9-3,E9,Story,Token packs,"As a user, I want to buy more Ask Rollover questions so that I'm not limited to streak rewards.
+
+*Acceptance criteria*
+* Small paid token pack (price to be decided)
+* Purchased tokens added to the ai_tokens balance
+
+Source: Rollover PRD (Confluence), epic: Long-term payoff",Low,phase-later,size-s
+E9-4,E9,Story,CSV export and import,"As a user, I want to export my data and import past balances so that I own my history.
+
+*Acceptance criteria*
+* Export check-ins, balances, assets and valuations as CSV
+* Import past weekly balances from a template CSV with validation errors listed per row
+
+Source: Rollover PRD (Confluence), epic: Long-term payoff",Low,phase-later,size-s
+E9-5,E9,Story,Opt-in challenges,"As a user, I want 4-week challenges so that I have a short-term goal to chase.
+
+*Acceptance criteria*
+* Challenges: spend under your average, add $10 extra to future you, no-spend weekend
+* Progress updates at each check-in; badge on completion
+
+Source: Rollover PRD (Confluence), epic: Long-term payoff",Low,phase-later,size-m

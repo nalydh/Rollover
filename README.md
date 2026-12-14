@@ -1,4 +1,14 @@
-# StuFin
+# Rollover
+
+Rollover (formerly StuFin) is a calm weekly money check-in for students and young
+earners: type in your balances once a week, see what changed, one insight, and your
+net worth next to the cash you can actually use.
+
+- Product: [docs/PRD.md](docs/PRD.md) (imported from Confluence)
+- Working instructions for contributors and Claude: [CLAUDE.md](CLAUDE.md)
+- Brand, tokens and design references: [docs/design/](docs/design/)
+- Logos: `frontend/public/brand/`
+
 
 Frontend: Next.js (deployed on Vercel) · Backend: FastAPI (deployed on DigitalOcean App Platform)
 
