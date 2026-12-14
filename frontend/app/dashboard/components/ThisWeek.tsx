@@ -60,7 +60,7 @@ export function ThisWeek({ onReady }: { onReady?: () => void }) {
       <section
         id="tour-this-week"
         aria-labelledby="this-week-title"
-        className="flex flex-col gap-5 rounded-card bg-surface p-6 lg:col-span-4"
+        className="order-first flex flex-col gap-5 rounded-card bg-surface p-6 lg:order-none lg:col-span-4"
         style={{ scrollMarginTop: "80px" }}
       >
         <header className="flex items-center gap-3">

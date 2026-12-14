@@ -46,7 +46,11 @@ npm run dev
 
 ### Notes
 
-- **Database**: SQLite by default — delete `backend/local.db` to reset. To use
+- **Database**: SQLite by default — delete `backend/local.db` to reset.
+  The weekly check-in added columns to existing tables, so an older local
+  `local.db` needs deleting once (then rerun `seed_dev.py`).
+- **Tests**: check-in logic tests run with
+  `cd backend && DATABASE_URL=sqlite:///./test.db ./venv/bin/python -m unittest discover tests`. To use
   Postgres instead, change `DATABASE_URL` in `backend/.env`.
 
 ### Schema changes

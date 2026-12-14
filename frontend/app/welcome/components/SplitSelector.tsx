@@ -10,7 +10,7 @@ import { Tooltip } from "react-tooltip";
 import CustomSplit from "./CustomSplit";
 import { SPLIT_OPTIONS } from "../../../components/StrategyPresets";
 import { CUSTOM_SPLIT_ID } from "../../../components/StrategyPresets";
-import { BudgetForm } from "@/app/welcome/page";
+import { BudgetForm } from "@/app/welcome/components/types";
 
 interface SplitSelectorProps {
   form: BudgetForm;

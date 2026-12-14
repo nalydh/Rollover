@@ -5,7 +5,7 @@ import Navbar from "@/components/Navbar";
 
 // Routes where the Navbar and top padding should NOT appear.
 // The landing page ("/") draws its own header from the Rollover website design.
-const NAVBAR_EXCLUDED = ["/auth"];
+const NAVBAR_EXCLUDED = ["/auth", "/welcome"];
 const NAVBAR_EXCLUDED_EXACT = ["/"];
 
 export default function ConditionalNav() {
