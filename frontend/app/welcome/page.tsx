@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
-import { ArrowLeft, ArrowRight, Check, Loader2, Plus, Trash2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ChevronLeft, ChevronRight, Loader2, Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { NativeSelect } from "@/components/ui/native-select";
@@ -123,6 +123,45 @@ function SelectField({
       <NativeSelect id={id} value={value} onChange={(e) => onChange(e.target.value)}>
         {children}
       </NativeSelect>
+    </div>
+  );
+}
+
+/* Character-creator row: arrows flip through the options, the card updates live. */
+function Stepper({
+  label,
+  options,
+  value,
+  onChange,
+}: {
+  label: string;
+  options: { id: string; label: string; swatch?: string }[];
+  value: string;
+  onChange: (id: string) => void;
+}) {
+  const index = Math.max(0, options.findIndex((o) => o.id === value));
+  const current = options[index];
+  const go = (delta: number) => onChange(options[(index + delta + options.length) % options.length].id);
+  const arrow =
+    "inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-control-edge bg-surface text-ink transition-colors hover:bg-surface-sunken active:scale-95";
+  return (
+    <div className="flex items-center gap-3 rounded-full bg-surface-sunken py-1.5 pl-5 pr-1.5">
+      <span className="min-w-0 flex-1 truncate text-body-sm text-ink-muted">{label}</span>
+      <button type="button" className={arrow} onClick={() => go(-1)} aria-label={`Previous ${label.toLowerCase()}`}>
+        <ChevronLeft className="size-5" aria-hidden="true" />
+      </button>
+      <span
+        className="flex w-28 items-center justify-center gap-2 font-display text-[15px] font-medium text-ink sm:w-32"
+        aria-live="polite"
+      >
+        {current.swatch && (
+          <span className="size-4 shrink-0 rounded-full ring-1 ring-line" style={{ background: current.swatch }} aria-hidden="true" />
+        )}
+        <span className="truncate">{current.label}</span>
+      </span>
+      <button type="button" className={arrow} onClick={() => go(1)} aria-label={`Next ${label.toLowerCase()}`}>
+        <ChevronRight className="size-5" aria-hidden="true" />
+      </button>
     </div>
   );
 }
@@ -352,66 +391,55 @@ export default function WelcomePage() {
                       </p>
                     )}
                   </fieldset>
-                  <Group label="Style">
-                    {(["male", "female"] as AvatarBody[]).map((b) => (
-                      <Choice key={b} selected={avatar.body === b} onClick={() => setAvatarPart("body", b)} className="h-10">
-                        {b === "male" ? "Male" : "Female"}
-                      </Choice>
-                    ))}
-                  </Group>
-                  <Group label="Skin tone">
-                    {SKIN_CHOICES.map((s, i) => (
-                      <button
-                        key={s}
-                        type="button"
-                        aria-pressed={avatar.skin === s}
-                        aria-label={`Skin tone ${i + 1}`}
-                        onClick={() => setAvatarPart("skin", s)}
-                        className={cn(
-                          "size-10 rounded-full ring-offset-2 ring-offset-surface transition-shadow",
-                          avatar.skin === s ? "ring-2 ring-focus" : "ring-1 ring-line"
-                        )}
-                        style={{ background: SKIN_TONES[s] }}
-                      />
-                    ))}
-                  </Group>
-                  <Group label="Hair">
-                    {HAIR_BY_BODY[avatar.body].map((h) => (
-                      <Choice key={h.id} selected={avatar.hair === h.id} onClick={() => setAvatarPart("hair", h.id)} className="h-10">
-                        {h.label}
-                      </Choice>
-                    ))}
-                  </Group>
-                  <Group label="Hair colour">
-                    {(Object.keys(HAIR_COLOURS) as AvatarHairColour[]).map((c) => (
-                      <button
-                        key={c}
-                        type="button"
-                        aria-pressed={avatar.hair_colour === c}
-                        aria-label={c[0].toUpperCase() + c.slice(1)}
-                        onClick={() => setAvatarPart("hair_colour", c)}
-                        className={cn(
-                          "size-10 rounded-full ring-offset-2 ring-offset-surface transition-shadow",
-                          avatar.hair_colour === c ? "ring-2 ring-focus" : "ring-1 ring-line"
-                        )}
-                        style={{ background: HAIR_COLOURS[c] }}
-                      />
-                    ))}
-                  </Group>
-                  <Group label="Accessory">
-                    {(["none", "beanie", "glasses"] as AvatarAccessory[]).map((acc) => (
-                      <Choice key={acc} selected={avatar.accessory === acc} onClick={() => setAvatarPart("accessory", acc)} className="h-10">
-                        {acc === "none" ? "None" : acc === "beanie" ? "Beanie" : "Glasses"}
-                      </Choice>
-                    ))}
-                  </Group>
-                  <Group label="Blush">
-                    {[true, false].map((on) => (
-                      <Choice key={String(on)} selected={avatar.blush === on} onClick={() => setAvatarPart("blush", on)} className="h-10">
-                        {on ? "On" : "Off"}
-                      </Choice>
-                    ))}
-                  </Group>
+                  <div className="flex flex-col gap-3" role="group" aria-label="Your look">
+                    <span className="pl-1 text-label text-ink-muted">Your look</span>
+                    <Stepper
+                      label="Style"
+                      options={(["male", "female"] as AvatarBody[]).map((b) => ({ id: b, label: b === "male" ? "Male" : "Female" }))}
+                      value={avatar.body}
+                      onChange={(v) => setAvatarPart("body", v as AvatarBody)}
+                    />
+                    <Stepper
+                      label="Skin tone"
+                      options={SKIN_CHOICES.map((t, i) => ({ id: t, label: `Tone ${i + 1}`, swatch: SKIN_TONES[t] }))}
+                      value={avatar.skin}
+                      onChange={(v) => setAvatarPart("skin", v as AvatarConfig["skin"])}
+                    />
+                    <Stepper
+                      label="Hair"
+                      options={HAIR_BY_BODY[avatar.body].map((h) => ({ id: h.id, label: h.label }))}
+                      value={avatar.hair}
+                      onChange={(v) => setAvatarPart("hair", v as AvatarConfig["hair"])}
+                    />
+                    <Stepper
+                      label="Hair colour"
+                      options={(Object.keys(HAIR_COLOURS) as AvatarHairColour[]).map((c) => ({
+                        id: c,
+                        label: c[0].toUpperCase() + c.slice(1),
+                        swatch: HAIR_COLOURS[c],
+                      }))}
+                      value={avatar.hair_colour}
+                      onChange={(v) => setAvatarPart("hair_colour", v as AvatarHairColour)}
+                    />
+                    <Stepper
+                      label="Accessory"
+                      options={(["none", "beanie", "glasses"] as AvatarAccessory[]).map((acc) => ({
+                        id: acc,
+                        label: acc === "none" ? "None" : acc === "beanie" ? "Beanie" : "Glasses",
+                      }))}
+                      value={avatar.accessory}
+                      onChange={(v) => setAvatarPart("accessory", v as AvatarAccessory)}
+                    />
+                    <Stepper
+                      label="Blush"
+                      options={[
+                        { id: "on", label: "On" },
+                        { id: "off", label: "Off" },
+                      ]}
+                      value={avatar.blush ? "on" : "off"}
+                      onChange={(v) => setAvatarPart("blush", v === "on")}
+                    />
+                  </div>
                 </div>
                 <div className="lg:sticky lg:top-0 lg:self-start">
                   <AvatarCard config={avatar} name={name} />
