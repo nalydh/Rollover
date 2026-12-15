@@ -120,7 +120,7 @@ export default function SignInPage() {
       )}
 
       <GoogleButton label="Log in with Google" loading={googleLoading} onClick={handleGoogle} />
-      <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
+      <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
         <TextField
           label="Email"
           type="email"
@@ -151,7 +151,7 @@ export default function SignInPage() {
           <ArrowRight className="size-5" aria-hidden="true" />
         </SubmitButton>
       </form>
-      <p className="mt-8 text-center text-body text-ink-muted">
+      <p className="mt-4 text-center text-body-sm text-ink-muted">
         New to Rollover?{" "}
         <Link href="/auth/register" className="font-medium text-ink underline underline-offset-4">
           Create an account

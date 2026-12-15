@@ -29,12 +29,12 @@ function StrengthHint({ password }: { password: string }) {
     <div className="flex items-center gap-3 pl-1">
       <span className="flex gap-1.5" aria-hidden="true">
         {PASSWORD_CHECKS.map((c, i) => (
-          <span key={c.label} className={cn("h-1.5 w-9 rounded-full", i < passed ? "bg-action" : "bg-line")} />
+          <span key={c.label} className={cn("h-1.5 w-6 rounded-full", i < passed ? "bg-action" : "bg-line")} />
         ))}
       </span>
-      <span className="text-body-sm text-ink-muted">
+      <span className="text-[13px] leading-5 text-ink-muted">
         {password.length === 0
-          ? "At least 8 characters, with a capital letter and a number."
+          ? "8+ characters, with a capital letter and a number."
           : missing.length === 0
             ? "Good to go."
             : `Still needs: ${missing.join(", ")}.`}
@@ -157,7 +157,7 @@ export default function RegisterPage() {
           <AuthHeading title="Create your account" sub="Free. Takes about a minute, then a short setup." />
           {error && <Notice tone="error">{error}</Notice>}
           <GoogleButton label="Sign up with Google" loading={googleLoading} onClick={handleGoogle} />
-          <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
+          <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
             <TextField
               label="Email"
               type="email"
@@ -176,7 +176,7 @@ export default function RegisterPage() {
               error={passwordError}
               hint={<StrengthHint password={password} />}
             />
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-2.5">
               <CheckRow checked={agreed} onChange={setAgreed} error={termsError}>
                 I agree to the{" "}
                 <Link href="/terms" target="_blank" className="underline underline-offset-4">
@@ -188,7 +188,7 @@ export default function RegisterPage() {
                 </Link>
                 .
               </CheckRow>
-              {termsError && <p className="pl-9 text-body-sm text-loss">Tick this to create your account.</p>}
+              {termsError && <p className="pl-8 text-body-sm text-loss">Tick this to create your account.</p>}
               <CheckRow checked={optIn} onChange={setOptIn}>
                 Send me the odd tip and birthday note by email. Optional, and you can stop any time.
               </CheckRow>
@@ -198,7 +198,7 @@ export default function RegisterPage() {
               <ArrowRight className="size-5" aria-hidden="true" />
             </SubmitButton>
           </form>
-          <p className="mt-8 text-center text-body text-ink-muted">
+          <p className="mt-4 text-center text-body-sm text-ink-muted">
             Already have an account?{" "}
             <Link href="/auth/signin" className="font-medium text-ink underline underline-offset-4">
               Log in

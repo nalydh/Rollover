@@ -4,6 +4,11 @@ module.exports = {
   content: ["./app/**/*.{js,ts,jsx,tsx}", "./components/**/*.{js,ts,jsx,tsx}"],
   theme: {
   	extend: {
+  		// Height breakpoints for full-viewport screens (auth pages): only on desktop widths.
+  		screens: {
+  			tall: { raw: "(min-width: 1024px) and (min-height: 860px)" },
+  			taller: { raw: "(min-width: 1024px) and (min-height: 1000px)" },
+  		},
   		colors: {
   			/* Rollover tokens */
   			canvas: 'rgb(var(--canvas) / <alpha-value>)',

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Eye, EyeOff, Loader2 } from "lucide-react";
+import { ArrowLeft, Eye, EyeOff, Loader2 } from "lucide-react";
 import { Wordmark } from "@/components/ui/wordmark";
 import { Avatar, type AvatarConfig } from "@/components/avatar/Avatar";
 import { cn } from "@/lib/utils";
@@ -28,27 +28,54 @@ export function AuthShell({
   art?: React.ReactNode;
   children: React.ReactNode;
 }) {
+  /*
+  Sized to fit a laptop screen at 100% zoom (1366x768 and up) without
+  scrolling: the shell is locked to the viewport height on desktop, the
+  card scene scales with the space left, and only the form panel scrolls
+  if a very short window needs it. No site navbar or footer here (the usual
+  pattern for auth pages): a Back link, the logo and a slim legal line.
+  */
   return (
-    <div className="min-h-screen bg-canvas p-0 lg:p-4">
-      <div className="grid min-h-screen gap-4 lg:min-h-[calc(100vh-2rem)] lg:grid-cols-[1fr_1.05fr]">
-        <aside className="relative hidden flex-col overflow-hidden rounded-shell bg-night p-12 text-on-night lg:flex">
+    <div className="min-h-dvh bg-canvas lg:h-dvh lg:p-3">
+      <div className="grid min-h-dvh lg:h-full lg:min-h-0 lg:grid-cols-[1fr_1.05fr] lg:gap-3">
+        <aside className="relative hidden min-h-0 flex-col overflow-hidden rounded-shell bg-night px-10 py-8 text-on-night lg:flex xl:px-12 xl:py-10">
           <Link href="/" aria-label="Rollover home" className="w-fit">
-            <Wordmark tone="night" className="text-[30px]" />
+            <Wordmark tone="night" className="text-[26px]" />
           </Link>
-          <p className="mt-12 font-mono text-[13px] uppercase tracking-[0.14em] text-lime">{eyebrow}</p>
-          <h1 className="mt-4 max-w-xl font-display text-[52px] font-bold leading-[56px] tracking-[-0.035em]">{headline}</h1>
-          <p className="mt-4 max-w-lg text-body text-on-night-muted">{intro}</p>
-          <div className="flex flex-1 items-center justify-center py-6"><div className="origin-center scale-[0.72] xl:scale-90 2xl:scale-100">{art}</div></div>
-          <p className="max-w-xl text-body-sm text-on-night-muted">
+          <p className="mt-8 font-mono text-[12px] uppercase tracking-[0.14em] text-lime tall:mt-12">{eyebrow}</p>
+          <h1 className="mt-3 max-w-xl font-display text-[36px] font-bold leading-[40px] tracking-[-0.035em] xl:text-[40px] xl:leading-[44px] tall:text-[48px] tall:leading-[52px]">
+            {headline}
+          </h1>
+          <p className="mt-3 max-w-lg text-body-sm text-on-night-muted xl:text-body">{intro}</p>
+          <div className="relative min-h-0 flex-1">
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="origin-center scale-[0.56] xl:scale-[0.62] tall:scale-[0.78] taller:scale-90">{art}</div>
+            </div>
+          </div>
+          <p className="max-w-xl text-[13px] leading-5 text-on-night-muted">
             No bank logins, ever. You type your own balances once a week. General information, not personal financial advice.
           </p>
         </aside>
 
-        <main className="flex flex-col bg-surface px-6 py-10 lg:rounded-shell lg:px-16">
-          <Link href="/" aria-label="Rollover home" className="mb-10 w-fit lg:hidden">
-            <Wordmark />
-          </Link>
-          <div className="mx-auto flex w-full max-w-[520px] flex-1 flex-col justify-center">{children}</div>
+        <main className="flex min-h-dvh flex-col bg-surface px-5 py-4 sm:px-8 lg:min-h-0 lg:overflow-y-auto lg:rounded-shell lg:px-12 lg:py-4">
+          <header className="flex items-center justify-between gap-4">
+            <Link
+              href="/"
+              className="inline-flex h-10 items-center gap-2 rounded-full pl-2 pr-4 font-display text-[15px] font-medium text-ink-muted transition-colors hover:bg-surface-sunken hover:text-ink"
+            >
+              <ArrowLeft className="size-4" aria-hidden="true" />
+              Back to home
+            </Link>
+            <Link href="/" aria-label="Rollover home" className="lg:hidden">
+              <Wordmark className="text-[22px]" />
+            </Link>
+          </header>
+          <div className="mx-auto flex w-full max-w-[440px] flex-1 flex-col justify-center py-6 lg:py-3">{children}</div>
+          <footer className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[13px] text-ink-muted">
+            <span>&copy; {new Date().getFullYear()} Rollover</span>
+            <Link href="/terms" className="hover:text-ink hover:underline hover:underline-offset-4">Terms</Link>
+            <Link href="/privacy" className="hover:text-ink hover:underline hover:underline-offset-4">Privacy</Link>
+          </footer>
         </main>
       </div>
     </div>
@@ -61,7 +88,7 @@ export function AuthToggle({ active }: { active: "signup" | "login" }) {
       href={href}
       aria-current={active === key ? "page" : undefined}
       className={cn(
-        "flex h-12 flex-1 items-center justify-center rounded-full font-display text-button transition-colors",
+        "flex h-10 flex-1 items-center justify-center rounded-full font-display text-[15px] font-medium transition-colors",
         active === key ? "bg-action text-on-action" : "text-ink hover:bg-surface"
       )}
     >
@@ -69,7 +96,7 @@ export function AuthToggle({ active }: { active: "signup" | "login" }) {
     </Link>
   );
   return (
-    <nav aria-label="Sign up or log in" className="mb-8 flex gap-1 rounded-full bg-surface-sunken p-1">
+    <nav aria-label="Sign up or log in" className="mb-5 flex gap-1 rounded-full bg-surface-sunken p-1">
       {item("signup", "/auth/register", "Sign up")}
       {item("login", "/auth/signin", "Log in")}
     </nav>
@@ -78,9 +105,9 @@ export function AuthToggle({ active }: { active: "signup" | "login" }) {
 
 export function AuthHeading({ title, sub }: { title: string; sub: string }) {
   return (
-    <div className="mb-8">
-      <h2 className="font-display text-[40px] font-bold leading-[44px] tracking-[-0.03em] text-ink">{title}</h2>
-      <p className="mt-2 text-body text-ink-muted">{sub}</p>
+    <div className="mb-4 tall:mb-5">
+      <h2 className="font-display text-[30px] font-bold leading-[34px] tall:text-[34px] tall:leading-[38px] tracking-[-0.03em] text-ink">{title}</h2>
+      <p className="mt-1.5 text-body-sm text-ink-muted">{sub}</p>
     </div>
   );
 }
@@ -103,12 +130,12 @@ export function GoogleButton({ label, loading, onClick }: { label: string; loadi
         type="button"
         onClick={onClick}
         disabled={loading}
-        className="flex h-14 w-full items-center justify-center gap-3 rounded-full border border-control-edge bg-surface font-display text-[17px] font-medium text-ink transition-colors hover:bg-surface-sunken disabled:opacity-45"
+        className="flex h-12 w-full items-center justify-center gap-3 rounded-full border border-control-edge bg-surface font-display text-[16px] font-medium text-ink transition-colors hover:bg-surface-sunken disabled:opacity-45"
       >
         {loading ? <Loader2 className="size-5 animate-spin" aria-hidden="true" /> : <GoogleIcon />}
         {label}
       </button>
-      <div className="my-7 flex items-center gap-4 text-body-sm text-ink-muted">
+      <div className="my-4 flex items-center gap-4 text-body-sm text-ink-muted">
         <span className="h-px flex-1 bg-line" />
         or with email
         <span className="h-px flex-1 bg-line" />
@@ -125,9 +152,9 @@ export function TextField({
 }: React.InputHTMLAttributes<HTMLInputElement> & { label: string; aside?: React.ReactNode; error?: string | null }) {
   const id = React.useId();
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-1.5">
       <div className="flex items-baseline justify-between">
-        <label htmlFor={id} className="text-body font-medium text-ink">
+        <label htmlFor={id} className="text-body-sm font-medium text-ink">
           {label}
         </label>
         {aside}
@@ -136,7 +163,7 @@ export function TextField({
         id={id}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
-        className="h-14 w-full rounded-full border border-control-edge bg-surface-sunken px-6 text-[17px] text-ink placeholder:text-ink-muted focus-visible:border-focus focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-focus aria-[invalid=true]:border-loss"
+        className="h-12 w-full rounded-full border border-control-edge bg-surface-sunken px-5 text-[16px] text-ink placeholder:text-ink-muted focus-visible:border-focus focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-focus aria-[invalid=true]:border-loss"
         {...props}
       />
       {error && (
@@ -170,9 +197,9 @@ export function PasswordField({
   const id = React.useId();
   const [show, setShow] = React.useState(false);
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-1.5">
       <div className="flex items-baseline justify-between">
-        <label htmlFor={id} className="text-body font-medium text-ink">
+        <label htmlFor={id} className="text-body-sm font-medium text-ink">
           {label}
         </label>
         {aside}
@@ -187,14 +214,14 @@ export function PasswordField({
           autoComplete={autoComplete}
           aria-invalid={error ? true : undefined}
           aria-describedby={`${id}-hint`}
-          className="h-14 w-full rounded-full border border-control-edge bg-surface-sunken pl-6 pr-28 text-[17px] text-ink placeholder:text-ink-muted focus-visible:border-focus focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-focus aria-[invalid=true]:border-loss"
+          className="h-12 w-full rounded-full border border-control-edge bg-surface-sunken pl-5 pr-28 text-[16px] text-ink placeholder:text-ink-muted focus-visible:border-focus focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-focus aria-[invalid=true]:border-loss"
         />
         <button
           type="button"
           onClick={() => setShow((s) => !s)}
           aria-label={show ? "Hide password" : "Show password"}
           aria-pressed={show}
-          className="absolute right-1.5 top-1/2 inline-flex h-11 -translate-y-1/2 items-center gap-1.5 rounded-full bg-surface px-4 font-display text-[15px] font-medium text-ink hover:bg-canvas"
+          className="absolute right-1.5 top-1/2 inline-flex h-9 -translate-y-1/2 items-center gap-1.5 rounded-full bg-surface px-3.5 font-display text-[14px] font-medium text-ink hover:bg-canvas"
         >
           {show ? <EyeOff className="size-4" aria-hidden="true" /> : <Eye className="size-4" aria-hidden="true" />}
           {show ? "Hide" : "Show"}
@@ -219,13 +246,13 @@ export function CheckRow({
   error?: boolean;
 }) {
   return (
-    <label className="flex cursor-pointer items-start gap-3 text-body text-ink">
+    <label className="flex cursor-pointer items-start gap-3 text-body-sm text-ink">
       <input
         type="checkbox"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
         aria-invalid={error ? true : undefined}
-        className={cn("mt-0.5 size-6 shrink-0 rounded-md accent-[#1c1c1c]", error && "outline outline-2 outline-loss")}
+        className={cn("mt-px size-5 shrink-0 rounded-md accent-[#1c1c1c]", error && "outline outline-2 outline-loss")}
       />
       <span>{children}</span>
     </label>
@@ -237,7 +264,7 @@ export function SubmitButton({ loading, children, disabled }: { loading: boolean
     <button
       type="submit"
       disabled={loading || disabled}
-      className="flex h-14 w-full items-center justify-center gap-2 rounded-full bg-action font-display text-[18px] font-medium text-on-action transition-colors hover:bg-action-hover disabled:opacity-45"
+      className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-action font-display text-[17px] font-medium text-on-action transition-colors hover:bg-action-hover disabled:opacity-45"
     >
       {loading && <Loader2 className="size-5 animate-spin" aria-hidden="true" />}
       {children}
@@ -250,7 +277,7 @@ export function Notice({ tone, children }: { tone: "info" | "error"; children: R
     <div
       role={tone === "error" ? "alert" : "status"}
       className={cn(
-        "mb-6 rounded-[20px] px-5 py-4 text-body-sm",
+        "mb-4 rounded-[20px] px-5 py-3 text-body-sm",
         tone === "error" ? "bg-loss-soft text-loss" : "bg-surface-sunken text-ink"
       )}
     >

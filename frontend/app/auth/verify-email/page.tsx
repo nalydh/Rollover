@@ -47,7 +47,7 @@ function Verify() {
         <AuthHeading title="You're confirmed" sub="Log in and a short setup takes you to your first check-in." />
         <Link
           href="/auth/signin?verified=1"
-          className="flex h-14 w-full items-center justify-center gap-2 rounded-full bg-action font-display text-[18px] font-medium text-on-action hover:bg-action-hover"
+          className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-action font-display text-[17px] font-medium text-on-action hover:bg-action-hover"
         >
           Log in
           <ArrowRight className="size-5" aria-hidden="true" />
