@@ -16,7 +16,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { CalendarIcon, TrendingUp, TrendingDown } from "lucide-react";
 import { format } from "date-fns";
-import { cn } from "@/lib/utils";
+import { cn, money } from "@/lib/utils";
 import { COLOR_PALETTE, type CategoryItem, type Asset } from "./types";
 
 interface EditAssetDialogProps {
@@ -33,6 +33,7 @@ export function EditAssetDialog({ open, onOpenChange, asset, categories, onSubmi
   const [editPrice, setEditPrice] = useState("");
   const [editMarketValue, setEditMarketValue] = useState("");
   const [editDateAcquired, setEditDateAcquired] = useState<Date>(new Date());
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     if (open && asset) {
@@ -46,7 +47,8 @@ export function EditAssetDialog({ open, onOpenChange, asset, categories, onSubmi
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    if (!asset || !editName.trim() || !editCategory || !editPrice || !editDateAcquired) return;
+    if (!asset || !editName.trim() || !editCategory || !editPrice || !editDateAcquired || isSubmitting) return;
+    setIsSubmitting(true);
     try {
       await onSubmit(asset.id, {
         name: editName,
@@ -57,6 +59,8 @@ export function EditAssetDialog({ open, onOpenChange, asset, categories, onSubmi
       });
     } catch (error) {
       console.error("Error updating asset:", error);
+    } finally {
+      setIsSubmitting(false);
     }
   }
 
@@ -74,6 +78,7 @@ export function EditAssetDialog({ open, onOpenChange, asset, categories, onSubmi
               placeholder="e.g. MacBook Pro"
               value={editName}
               onChange={(e) => setEditName(e.target.value)}
+              maxLength={50}
               required
             />
           </div>
@@ -134,6 +139,7 @@ export function EditAssetDialog({ open, onOpenChange, asset, categories, onSubmi
               type="number"
               step="0.01"
               min="0"
+              max="1000000000"
               prefix="$"
               placeholder="0.00"
               value={editPrice}
@@ -153,14 +159,14 @@ export function EditAssetDialog({ open, onOpenChange, asset, categories, onSubmi
                 !hasMarketValue
                   ? "border-muted bg-muted/30"
                   : isUp
-                    ? "border-emerald-300 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-950/40"
-                    : "border-red-300 bg-red-50 dark:border-red-800 dark:bg-red-950/40"
+                    ? "border-gain/40 bg-gain-soft dark:border-gain dark:bg-action/40"
+                    : "border-loss/40 bg-loss-soft dark:border-loss dark:bg-loss/40"
               )}>
                 <Label htmlFor="edit-market-value" className="flex items-center gap-1.5 text-sm font-semibold">
                   {hasMarketValue
                     ? (isUp
-                      ? <TrendingUp className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-                      : <TrendingDown className="h-4 w-4 text-red-500 dark:text-red-400" />)
+                      ? <TrendingUp className="h-4 w-4 text-gain dark:text-gain" />
+                      : <TrendingDown className="h-4 w-4 text-loss dark:text-loss" />)
                     : null
                   }
                   Current Market Value
@@ -171,19 +177,20 @@ export function EditAssetDialog({ open, onOpenChange, asset, categories, onSubmi
                   type="number"
                   step="0.01"
                   min="0"
+                  max="1000000000"
                   prefix="$"
                   placeholder="0.00"
                   value={editMarketValue}
                   onChange={(e) => setEditMarketValue(e.target.value)}
-                  className="border-0 bg-white dark:bg-zinc-900 shadow-sm"
+                  className="border-0 bg-surface dark:bg-night shadow-sm"
                 />
                 {hasMarketValue && editPrice && (
                   <p className={cn(
                     "text-xs font-medium",
-                    isUp ? "text-emerald-600 dark:text-emerald-400" : "text-red-500 dark:text-red-400"
+                    isUp ? "text-gain dark:text-gain" : "text-loss dark:text-loss"
                   )}>
                     {isUp ? "+" : ""}
-                    ${diff.toLocaleString("en-US", { minimumFractionDigits: 2 })}
+                    ${money(diff)}
                     {" "}({purchaseVal > 0 ? (isUp ? "+" : "") + ((diff / purchaseVal) * 100).toFixed(1) : "0"}%) from purchase
                   </p>
                 )}
@@ -192,11 +199,13 @@ export function EditAssetDialog({ open, onOpenChange, asset, categories, onSubmi
           })()}
           <DialogFooter>
             <DialogClose asChild>
-              <Button type="button" variant="outline">
+              <Button type="button" variant="outline" disabled={isSubmitting}>
                 Cancel
               </Button>
             </DialogClose>
-            <Button type="submit" disabled={!editName.trim() || !editCategory || !editPrice}>Save Changes</Button>
+            <Button type="submit" disabled={!editName.trim() || !editCategory || !editPrice || isSubmitting}>
+              {isSubmitting ? "Saving..." : "Save Changes"}
+            </Button>
           </DialogFooter>
         </form>
       </DialogContent>

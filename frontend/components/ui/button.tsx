@@ -4,27 +4,33 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
 
+/*
+Button (Rollover design system):
+  Every button is a pill set in Space Grotesk. Focus uses the global 2px
+  outline from globals.css. Variant names keep the shadcn ones so existing
+  screens follow the new look; "primary" and "accent" are the design system's.
+  Icon-only buttons (size "icon" or "icon-sm") must be given an aria-label.
+*/
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-transparent font-display text-button transition-colors motion-safe:active:scale-[0.98] disabled:pointer-events-none disabled:opacity-45 [&_svg]:pointer-events-none [&_svg]:size-5 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default:
-          "bg-primary text-primary-foreground shadow hover:bg-primary/90",
-        destructive:
-          "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
-        outline:
-          "border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground",
-        secondary:
-          "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
+        default: "bg-action text-on-action hover:bg-action-hover",
+        primary: "bg-action text-on-action hover:bg-action-hover",
+        accent: "bg-lime text-on-lime hover:brightness-105",
+        destructive: "bg-loss text-on-loss hover:bg-loss/90",
+        outline: "border-control-edge bg-surface text-ink hover:bg-surface-sunken",
+        secondary: "border-control-edge bg-surface text-ink hover:bg-surface-sunken",
+        ghost: "text-ink hover:bg-surface-sunken",
+        link: "h-auto px-0 text-ink underline underline-offset-4 hover:text-ink-muted",
       },
       size: {
-        default: "h-9 px-4 py-2",
-        sm: "h-8 rounded-md px-3 text-xs",
-        lg: "h-10 rounded-md px-8",
-        icon: "h-9 w-9",
+        default: "h-control px-[22px]",
+        sm: "h-control-sm px-4 text-[13px] [&_svg]:size-4",
+        lg: "h-control px-8",
+        icon: "h-control w-control",
+        "icon-sm": "h-control-sm w-control-sm [&_svg]:size-4",
       },
     },
     defaultVariants: {

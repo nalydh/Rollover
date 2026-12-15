@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useMemo } from "react";
+import { money } from "@/lib/utils";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
@@ -92,13 +93,13 @@ export function NetWorthChart() {
       {
         label: "Net Worth",
         data: filteredSnapshots.map((s) => s.net_worth),
-        borderColor: "rgb(16, 185, 129)",    // emerald-500
-        backgroundColor: "rgba(16, 185, 129, 0.1)",
+        borderColor: "rgb(122, 112, 214)",  // lavender-strong
+        backgroundColor: "rgba(122, 112, 214, 0.12)",
         fill: true,
         tension: 0.3,
         pointRadius: 4,
         pointHoverRadius: 6,
-        pointBackgroundColor: "rgb(16, 185, 129)",
+        pointBackgroundColor: "rgb(122, 112, 214)",
       },
     ],
   };
@@ -115,7 +116,7 @@ export function NetWorthChart() {
       tooltip: {
         callbacks: {
           label: (ctx: { parsed: { y: number } }) =>
-            `Net Worth: $${ctx.parsed.y.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
+            `Net Worth: $${money(ctx.parsed.y)}`,
         },
       },
     },

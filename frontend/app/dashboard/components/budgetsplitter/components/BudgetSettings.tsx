@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useState, useEffect, ChangeEvent, FormEvent } from "react";
+import { toast } from "sonner";
 import { useAuthFetch } from "@/hooks/useAuthFetch";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
 import {
   Dialog,
   DialogContent,
@@ -32,34 +34,47 @@ interface BudgetSettingsProps {
   };
   currentWeekStartsOn?: string;
   currentIncomeType?: string;
+  currentSalaryAmount?: number | null;
+  currentSalaryFrequency?: string | null;
   onSplitUpdated?: () => void;
 }
 
-export function BudgetSettings({ currentSplit, currentWeekStartsOn = "Monday", currentIncomeType = "Salary", onSplitUpdated }: BudgetSettingsProps) {
+export function BudgetSettings({ 
+  currentSplit, 
+  currentWeekStartsOn = "Monday", 
+  currentIncomeType = "Salary", 
+  currentSalaryAmount = null,
+  currentSalaryFrequency = "monthly",
+  onSplitUpdated 
+}: BudgetSettingsProps) {
   const authFetch = useAuthFetch();
   const [open, setOpen] = useState(false);
   const [selectedPreset, setSelectedPreset] = useState<number | null>(null);
   const [weekStartDay, setWeekStartDay] = useState(currentWeekStartsOn.toLowerCase());
   const [incomeType, setIncomeType] = useState(currentIncomeType.toLowerCase());
+  const [salaryAmount, setSalaryAmount] = useState<string>(currentSalaryAmount ? currentSalaryAmount.toString() : "");
+  const [salaryFrequency, setSalaryFrequency] = useState<string>(currentSalaryFrequency || "monthly");
   const [error, setError] = useState("");
   
   // Form state for SplitSelector component
   const [form, setForm] = useState({
-    needsPct: currentSplit.needs.toString(),
-    wantsPct: currentSplit.wants.toString(),
-    savingsPct: currentSplit.savings.toString(),
+    needsPct: (currentSplit?.needs ?? 0).toString(),
+    wantsPct: (currentSplit?.wants ?? 0).toString(),
+    savingsPct: (currentSplit?.savings ?? 0).toString(),
   });
 
   // Initialize form when dialog opens
   useEffect(() => {
     if (open) {
       setForm({
-        needsPct: currentSplit.needs.toString(),
-        wantsPct: currentSplit.wants.toString(),
-        savingsPct: currentSplit.savings.toString(),
+        needsPct: (currentSplit?.needs ?? 0).toString(),
+        wantsPct: (currentSplit?.wants ?? 0).toString(),
+        savingsPct: (currentSplit?.savings ?? 0).toString(),
       });
       setWeekStartDay(currentWeekStartsOn.toLowerCase());
       setIncomeType(currentIncomeType.toLowerCase());
+      setSalaryAmount(currentSalaryAmount ? currentSalaryAmount.toString() : "");
+      setSalaryFrequency(currentSalaryFrequency || "monthly");
       
       // Check if current split matches a preset
       const matchingPreset = SPLIT_OPTIONS.find(
@@ -94,7 +109,9 @@ export function BudgetSettings({ currentSplit, currentWeekStartsOn = "Monday", c
   const wants = Number(form.wantsPct) || 0;
   const savings = Number(form.savingsPct) || 0;
   const total = needs + wants + savings;
-  const isValid = total === 100 && needs > 0 && wants > 0 && savings > 0;
+  const isSplitValid = total === 100 && needs > 0 && wants > 0 && savings > 0;
+  const isSalaryValid = incomeType !== "salary" || (Number(salaryAmount) > 0);
+  const isValid = isSplitValid && isSalaryValid;
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -103,6 +120,13 @@ export function BudgetSettings({ currentSplit, currentWeekStartsOn = "Monday", c
     if (!isValid) {
       setError("Percentages must add up to 100% and all must be greater than 0");
       return;
+    }
+    
+    if (incomeType === "salary") {
+      if (!Number(salaryAmount) || Number(salaryAmount) <= 0) {
+        setError("Please enter a valid salary amount");
+        return;
+      }
     }
 
     try {
@@ -124,6 +148,8 @@ export function BudgetSettings({ currentSplit, currentWeekStartsOn = "Monday", c
           savings_pct: savings,
           week_starts_on: weekStartDay.charAt(0).toUpperCase() + weekStartDay.slice(1),
           income_type: incomeType.charAt(0).toUpperCase() + incomeType.slice(1),
+          salary_amount: incomeType === "salary" ? Number(salaryAmount) : null,
+          salary_frequency: incomeType === "salary" ? salaryFrequency : null,
         }),
       });
 
@@ -138,8 +164,10 @@ export function BudgetSettings({ currentSplit, currentWeekStartsOn = "Monday", c
 
       setOpen(false);
       setError("");
+      toast.success("Budget settings updated");
     } catch (err) {
       setError("Failed to save settings. Please try again.");
+      toast.error("Failed to save budget settings. Please try again.");
       console.error("Error updating split:", err);
     }
   }
@@ -179,7 +207,7 @@ export function BudgetSettings({ currentSplit, currentWeekStartsOn = "Monday", c
           <div className="border-t" />
 
           {/* General Preferences Section */}
-          <div className="space-y-4 bg-white p-4 rounded-lg border">
+          <div className="space-y-4 bg-surface p-4 rounded-lg border">
             <h3 className="font-semibold text-sm uppercase tracking-wide">
               General Preferences
             </h3>
@@ -188,7 +216,7 @@ export function BudgetSettings({ currentSplit, currentWeekStartsOn = "Monday", c
               <div className="space-y-2">
                 <Label htmlFor="weekStart" className="text-sm font-medium">Week Starts On</Label>
                 <Select value={weekStartDay} onValueChange={setWeekStartDay}>
-                  <SelectTrigger id="weekStart" className="focus-visible:ring-primary-light">
+                  <SelectTrigger id="weekStart" className="focus-visible:ring-focus">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -201,7 +229,7 @@ export function BudgetSettings({ currentSplit, currentWeekStartsOn = "Monday", c
               <div className="space-y-2">
                 <Label htmlFor="incomeType" className="text-sm font-medium">Income Type</Label>
                 <Select value={incomeType} onValueChange={setIncomeType}>
-                  <SelectTrigger id="incomeType" className="focus-visible:ring-primary-light">
+                  <SelectTrigger id="incomeType" className="focus-visible:ring-focus">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -212,7 +240,43 @@ export function BudgetSettings({ currentSplit, currentWeekStartsOn = "Monday", c
               </div>
             </div>
 
-            <div className="flex items-start gap-2 text-xs text-muted-foreground bg-white p-3 rounded border">
+            {incomeType === "salary" && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4 pt-4 border-t border-dashed">
+                <div className="space-y-2">
+                  <Label htmlFor="salaryAmount" className="text-sm font-medium">Salary Amount</Label>
+                  <Input
+                    id="salaryAmount"
+                    type="text"
+                    inputMode="decimal"
+                    value={salaryAmount}
+                    onChange={(e) => setSalaryAmount(e.target.value)}
+                    placeholder="e.g. 60000"
+                    className={(!salaryAmount || Number(salaryAmount) <= 0) ? "border-loss bg-loss-soft/50 focus-visible:ring-loss" : ""}
+                  />
+                  {(!salaryAmount || Number(salaryAmount) <= 0) && (
+                    <p className="text-[11px] text-loss font-medium tracking-tight">
+                      * A salary amount is required
+                    </p>
+                  )}
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="salaryFrequency" className="text-sm font-medium">Frequency</Label>
+                  <Select value={salaryFrequency} onValueChange={setSalaryFrequency}>
+                    <SelectTrigger id="salaryFrequency">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="weekly">Weekly</SelectItem>
+                      <SelectItem value="fortnightly">Fortnightly</SelectItem>
+                      <SelectItem value="monthly">Monthly</SelectItem>
+                      <SelectItem value="yearly">Yearly</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+            )}
+
+            <div className="flex items-start gap-2 text-xs text-muted-foreground bg-surface p-3 rounded border">
               <InfoIcon className="w-4 h-4 mt-0.5 flex-shrink-0" />
               <p>
                 {incomeType === "salary" 
@@ -223,7 +287,7 @@ export function BudgetSettings({ currentSplit, currentWeekStartsOn = "Monday", c
           </div>
 
           {error && (
-            <div className="flex items-center gap-2 text-sm text-red-600 bg-red-50 p-3 rounded">
+            <div className="flex items-center gap-2 text-sm text-loss bg-loss-soft p-3 rounded">
               <InfoIcon className="w-4 h-4" />
               <span>{error}</span>
             </div>
@@ -240,7 +304,7 @@ export function BudgetSettings({ currentSplit, currentWeekStartsOn = "Monday", c
             <Button 
               type="submit"
               disabled={!isValid}
-              className="bg-primary-dark hover:bg-primary-light disabled:opacity-50"
+              className="bg-action text-on-action hover:bg-action-hover disabled:opacity-50"
             >
               Save Changes
             </Button>

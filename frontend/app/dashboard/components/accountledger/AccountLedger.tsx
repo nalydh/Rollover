@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState, useEffect, FormEvent } from "react";
+import React, { useState, useEffect, useCallback, FormEvent } from "react";
+import { toast } from "sonner";
 import {
   Table, TableHeader, TableBody, TableHead, TableRow, TableCell,
 } from "@/components/ui/table";
@@ -15,7 +16,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Plus, Pencil, Trash2, Landmark, Banknote, TrendingUp, CreditCard, PlusCircle } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn, money } from "@/lib/utils";
 import { API_BASE } from "@/lib/api";
 import { useAuthFetch } from "@/hooks/useAuthFetch";
 
@@ -30,34 +31,37 @@ interface Account {
 
 const CATEGORY_OPTIONS = ["Cash", "Investment", "Liability"] as const;
 
+const MAX_ACCOUNTS = 10;
+
 const CATEGORY_STYLE: Record<string, { bg: string; text: string; icon: React.ReactNode }> = {
   Cash: {
-    bg: "bg-emerald-100 dark:bg-emerald-950",
-    text: "text-emerald-700 dark:text-emerald-300",
+    bg: "bg-gain-soft dark:bg-action",
+    text: "text-gain dark:text-lime",
     icon: <Banknote className="h-3 w-3" />,
   },
   Investment: {
-    bg: "bg-blue-100 dark:bg-blue-950",
-    text: "text-blue-700 dark:text-blue-300",
+    bg: "bg-lavender-soft dark:bg-lavender-strong",
+    text: "text-lavender-strong dark:text-lavender-strong",
     icon: <TrendingUp className="h-3 w-3" />,
   },
   Liability: {
-    bg: "bg-red-100 dark:bg-red-950",
-    text: "text-red-700 dark:text-red-300",
+    bg: "bg-loss-soft dark:bg-loss",
+    text: "text-loss dark:text-loss",
     icon: <CreditCard className="h-3 w-3" />,
   },
 };
 
 function fmt(n: number) {
-  return n.toLocaleString("en-US", { minimumFractionDigits: 2 });
+  return money(n);
 }
 
 /* ══════════════════════════════════════════════════════════════════ */
 
-export default function AccountLedger() {
+export default function AccountLedger({ onReady }: { onReady?: () => void }) {
   const authFetch = useAuthFetch();
   const [accounts, setAccounts] = useState<Account[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const [addOpen, setAddOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
@@ -74,7 +78,7 @@ export default function AccountLedger() {
   const [editBalance, setEditBalance] = useState("");
   const [editContributions, setEditContributions] = useState("");
 
-  async function fetchAccounts() {
+  const fetchAccounts = useCallback(async () => {
     try {
       const res = await authFetch("/accounts/");
       const data = await res.json();
@@ -83,10 +87,11 @@ export default function AccountLedger() {
       console.error("Error fetching accounts:", err);
     } finally {
       setIsLoading(false);
+      onReady?.();
     }
-  }
+  }, [authFetch]);
 
-  useEffect(() => { fetchAccounts(); }, [authFetch]);
+  useEffect(() => { fetchAccounts(); }, [fetchAccounts]);
 
   // ─── Add ──────────────────────────────────────────────────────────
   function resetAddForm() {
@@ -95,7 +100,8 @@ export default function AccountLedger() {
 
   async function handleAdd(e: FormEvent) {
     e.preventDefault();
-    if (!newName.trim() || !newCategory || !newBalance) return;
+    if (!newName.trim() || !newCategory || !newBalance || isSubmitting) return;
+    setIsSubmitting(true);
     try {
       const res = await authFetch("/accounts/", {
         method: "POST",
@@ -107,11 +113,15 @@ export default function AccountLedger() {
         }),
       });
       if (!res.ok) throw new Error("Failed to create account");
+      toast.success(`Account "${newName}" created`);
       resetAddForm();
       setAddOpen(false);
       fetchAccounts();
     } catch (err) {
+      toast.error("Couldn't create the account. Please try again.");
       console.error("Error adding account:", err);
+    } finally {
+      setIsSubmitting(false);
     }
   }
 
@@ -127,7 +137,8 @@ export default function AccountLedger() {
 
   async function handleEdit(e: FormEvent) {
     e.preventDefault();
-    if (!editingAccount || !editName.trim() || !editCategory || !editBalance) return;
+    if (!editingAccount || !editName.trim() || !editCategory || !editBalance || isSubmitting) return;
+    setIsSubmitting(true);
     try {
       const res = await authFetch(`/accounts/${editingAccount.id}`, {
         method: "PUT",
@@ -139,24 +150,33 @@ export default function AccountLedger() {
         }),
       });
       if (!res.ok) throw new Error("Failed to update account");
+      toast.success(`Account "${editName}" updated`);
       setEditOpen(false);
       setEditingAccount(null);
       fetchAccounts();
     } catch (err) {
+      toast.error("Couldn't save the account changes. Please try again.");
       console.error("Error editing account:", err);
+    } finally {
+      setIsSubmitting(false);
     }
   }
 
   // ─── Delete ───────────────────────────────────────────────────────
   async function handleDelete() {
-    if (!deleteTarget) return;
+    if (!deleteTarget || isSubmitting) return;
+    setIsSubmitting(true);
     try {
       const res = await authFetch(`/accounts/${deleteTarget.id}`, { method: "DELETE" });
       if (!res.ok) throw new Error("Failed to delete account");
+      toast.success(`Account "${deleteTarget.name}" deleted`);
       setDeleteTarget(null);
       fetchAccounts();
     } catch (err) {
+      toast.error("Couldn't delete the account. Please try again.");
       console.error("Error deleting account:", err);
+    } finally {
+      setIsSubmitting(false);
     }
   }
 
@@ -177,10 +197,14 @@ export default function AccountLedger() {
             Financial Accounts
           </CardTitle>
           <p className="text-sm text-muted-foreground mt-1">
-            {accounts.length} account{accounts.length !== 1 && "s"}
+            {accounts.length}/{MAX_ACCOUNTS} accounts
           </p>
         </div>
-        <Button size="sm" onClick={() => setAddOpen(true)}>
+        <Button 
+          size="sm" 
+          onClick={() => setAddOpen(true)}
+          disabled={accounts.length >= MAX_ACCOUNTS}
+        >
           <Plus className="h-4 w-4 mr-1" />
           Add Account
         </Button>
@@ -191,26 +215,26 @@ export default function AccountLedger() {
         <div className="grid grid-cols-3 gap-3">
           <div className="rounded-lg border p-3 space-y-1">
             <p className="text-xs text-muted-foreground flex items-center gap-1">
-              <Banknote className="h-3.5 w-3.5 text-emerald-500" /> Total Cash
+              <Banknote className="h-3.5 w-3.5 text-gain" /> Total Cash
             </p>
-            <p className="text-lg font-semibold text-emerald-600 dark:text-emerald-400">${fmt(totalCash)}</p>
+            <p className="text-lg font-semibold text-gain dark:text-gain">${fmt(totalCash)}</p>
           </div>
           <div className="rounded-lg border p-3 space-y-1">
             <p className="text-xs text-muted-foreground flex items-center gap-1">
-              <TrendingUp className="h-3.5 w-3.5 text-blue-500" /> Total Investments
+              <TrendingUp className="h-3.5 w-3.5 text-lavender-strong" /> Total Investments
             </p>
-            <p className="text-lg font-semibold text-blue-600 dark:text-blue-400">${fmt(totalInvestments)}</p>
+            <p className="text-lg font-semibold text-lavender-strong dark:text-lavender-strong">${fmt(totalInvestments)}</p>
             {totalContributions > 0 && (
-              <p className={`text-[11px] font-semibold ${totalReturn >= 0 ? "text-emerald-600" : "text-red-500"}`}>
+              <p className={`text-[11px] font-semibold ${totalReturn >= 0 ? "text-gain" : "text-loss"}`}>
                 {totalReturn >= 0 ? "+" : ""}{((totalReturn / totalContributions) * 100).toFixed(1)}% return
               </p>
             )}
           </div>
           <div className="rounded-lg border p-3 space-y-1">
             <p className="text-xs text-muted-foreground flex items-center gap-1">
-              <CreditCard className="h-3.5 w-3.5 text-red-500" /> Total Liabilities
+              <CreditCard className="h-3.5 w-3.5 text-loss" /> Total Liabilities
             </p>
-            <p className="text-lg font-semibold text-red-600 dark:text-red-400">${fmt(totalLiabilities)}</p>
+            <p className="text-lg font-semibold text-loss dark:text-loss">${fmt(totalLiabilities)}</p>
           </div>
         </div>
 
@@ -258,7 +282,7 @@ export default function AccountLedger() {
                         <p>${fmt(account.balance)}</p>
                         {isInvestment && roi !== null && (
                           <p className={`text-[11px] font-medium tabular-nums ${
-                            roi >= 0 ? "text-emerald-600" : "text-red-600"
+                            roi >= 0 ? "text-gain" : "text-loss"
                           }`}>
                             {roi >= 0 ? "+" : ""}{roi.toFixed(1)}% ROI
                           </p>
@@ -302,7 +326,7 @@ export default function AccountLedger() {
             <div className="space-y-2">
               <Label htmlFor="acc-name">Name</Label>
               <Input id="acc-name" placeholder="e.g. CommBank Everyday" value={newName}
-                onChange={(e) => setNewName(e.target.value)} required />
+                onChange={(e) => setNewName(e.target.value)} maxLength={50} required />
             </div>
             <div className="space-y-2">
               <Label>Category</Label>
@@ -319,22 +343,24 @@ export default function AccountLedger() {
             </div>
             <div className="space-y-2">
               <Label htmlFor="acc-balance">Current Balance</Label>
-              <Input id="acc-balance" type="number" step="0.01" min="0" prefix="$"
+              <Input id="acc-balance" type="number" step="0.01" min="0" max="1000000000" prefix="$"
                 placeholder="0.00" value={newBalance} onChange={(e) => setNewBalance(e.target.value)} required />
             </div>
             {newCategory === "Investment" && (
-              <div className="space-y-2 rounded-lg border border-blue-100 bg-blue-50/50 p-3">
-                <Label htmlFor="acc-contrib" className="flex items-center gap-1.5 text-blue-700">
+              <div className="space-y-2 rounded-lg border border-lavender bg-lavender-soft/50 p-3">
+                <Label htmlFor="acc-contrib" className="flex items-center gap-1.5 text-lavender-strong">
                   <PlusCircle className="h-3.5 w-3.5" /> Total Contributions
                 </Label>
-                <Input id="acc-contrib" type="number" step="0.01" min="0" prefix="$"
+                <Input id="acc-contrib" type="number" step="0.01" min="0" max="1000000000" prefix="$"
                   placeholder="0.00" value={newContributions} onChange={(e) => setNewContributions(e.target.value)} />
-                <p className="text-[11px] text-blue-600">How much have you personally deposited into this account in total?</p>
+                <p className="text-[11px] text-lavender-strong">How much have you personally deposited into this account in total?</p>
               </div>
             )}
             <DialogFooter>
-              <DialogClose asChild><Button type="button" variant="outline">Cancel</Button></DialogClose>
-              <Button type="submit" disabled={!newName.trim() || !newCategory || !newBalance}>Add Account</Button>
+              <DialogClose asChild><Button type="button" variant="outline" disabled={isSubmitting}>Cancel</Button></DialogClose>
+              <Button type="submit" disabled={!newName.trim() || !newCategory || !newBalance || isSubmitting}>
+                {isSubmitting ? "Adding..." : "Add Account"}
+              </Button>
             </DialogFooter>
           </form>
         </DialogContent>
@@ -350,7 +376,7 @@ export default function AccountLedger() {
             <div className="space-y-2">
               <Label htmlFor="edit-acc-name">Name</Label>
               <Input id="edit-acc-name" placeholder="e.g. CommBank Everyday" value={editName}
-                onChange={(e) => setEditName(e.target.value)} required />
+                onChange={(e) => setEditName(e.target.value)} maxLength={50} required />
             </div>
             <div className="space-y-2">
               <Label>Category</Label>
@@ -367,22 +393,24 @@ export default function AccountLedger() {
             </div>
             <div className="space-y-2">
               <Label htmlFor="edit-acc-balance">Current Balance</Label>
-              <Input id="edit-acc-balance" type="number" step="0.01" min="0" prefix="$"
+              <Input id="edit-acc-balance" type="number" step="0.01" min="0" max="1000000000" prefix="$"
                 placeholder="0.00" value={editBalance} onChange={(e) => setEditBalance(e.target.value)} required />
             </div>
             {editCategory === "Investment" && (
-              <div className="space-y-2 rounded-lg border border-blue-100 bg-blue-50/50 p-3">
-                <Label htmlFor="edit-contrib" className="flex items-center gap-1.5 text-blue-700">
+              <div className="space-y-2 rounded-lg border border-lavender bg-lavender-soft/50 p-3">
+                <Label htmlFor="edit-contrib" className="flex items-center gap-1.5 text-lavender-strong">
                   <PlusCircle className="h-3.5 w-3.5" /> Total Contributions
                 </Label>
-                <Input id="edit-contrib" type="number" step="0.01" min="0" prefix="$"
+                <Input id="edit-contrib" type="number" step="0.01" min="0" max="1000000000" prefix="$"
                   placeholder="0.00" value={editContributions} onChange={(e) => setEditContributions(e.target.value)} />
-                <p className="text-[11px] text-blue-600">Cumulative amount you&apos;ve personally deposited into this account.</p>
+                <p className="text-[11px] text-lavender-strong">Cumulative amount you&apos;ve personally deposited into this account.</p>
               </div>
             )}
             <DialogFooter>
-              <DialogClose asChild><Button type="button" variant="outline">Cancel</Button></DialogClose>
-              <Button type="submit" disabled={!editName.trim() || !editCategory || !editBalance}>Save Changes</Button>
+              <DialogClose asChild><Button type="button" variant="outline" disabled={isSubmitting}>Cancel</Button></DialogClose>
+              <Button type="submit" disabled={!editName.trim() || !editCategory || !editBalance || isSubmitting}>
+                {isSubmitting ? "Saving..." : "Save Changes"}
+              </Button>
             </DialogFooter>
           </form>
         </DialogContent>
@@ -410,8 +438,10 @@ export default function AccountLedger() {
             </div>
           )}
           <DialogFooter>
-            <DialogClose asChild><Button type="button" variant="outline">Cancel</Button></DialogClose>
-            <Button variant="destructive" onClick={handleDelete}>Delete</Button>
+            <DialogClose asChild><Button type="button" variant="outline" disabled={isSubmitting}>Cancel</Button></DialogClose>
+            <Button variant="destructive" onClick={handleDelete} disabled={isSubmitting}>
+              {isSubmitting ? "Deleting..." : "Delete"}
+            </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

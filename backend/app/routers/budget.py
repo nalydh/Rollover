@@ -22,6 +22,9 @@ class PreferenceUpdate(BaseModel):
     savings_pct: float | None = None
     week_starts_on: str | None = None
     income_type: str | None = None
+    salary_amount: float | None = None
+    salary_frequency: str | None = None
+    tutorial_completed: bool | None = None
 
 
 router = APIRouter(prefix="/budget", tags=["budget"])
@@ -42,13 +45,31 @@ def insert_preference(
         raise HTTPException(status_code=400, detail="The total split must equal 100%")
 
     try:
+        # Upsert: re-running onboarding overwrites the setup fields but
+        # preserves streak/reminder state accumulated on the existing row.
+        existing = session.exec(
+            select(Preference).where(Preference.user_id == user_id).limit(1)
+        ).first()
+        if existing:
+            for field in (
+                "strategy_name", "needs_pct", "wants_pct", "savings_pct",
+                "week_starts_on", "income_type", "salary_amount",
+                "salary_frequency", "tutorial_completed",
+            ):
+                setattr(existing, field, getattr(data, field))
+            session.add(existing)
+            session.commit()
+            session.refresh(existing)
+            return existing
+
         data.user_id = user_id
         session.add(data)
         session.commit()
         session.refresh(data)
         return data
     except Exception as error:
-        raise HTTPException(status_code=400, detail=str(error))
+        print(f"Internal Server Error: {error}")
+        raise HTTPException(status_code=400, detail="An unexpected error occurred. Please try again later.")
 
 
 @router.get("/preferences")
@@ -62,9 +83,30 @@ def get_preference(
         ).first()
         if not result:
             return {"error": "No preferences found"}
-        return result
+            
+        data = result.model_dump()
+        expected_weekly = None
+        
+        if data.get("income_type") and data["income_type"].lower() == "salary" and data.get("salary_amount"):
+            amount = float(data["salary_amount"])
+            freq = str(data.get("salary_frequency") or "monthly").lower()
+            
+            if freq == "yearly":
+                expected_weekly = amount / 52
+            elif freq == "monthly":
+                expected_weekly = (amount * 12) / 52
+            elif freq == "fortnightly":
+                expected_weekly = amount / 2
+            else:  # weekly
+                expected_weekly = amount
+                
+            expected_weekly = round(expected_weekly, 2)
+            
+        data["expected_weekly_income"] = expected_weekly
+        return data
     except Exception as error:
-        raise HTTPException(status_code=400, detail=str(error))
+        print(f"Internal Server Error: {error}")
+        raise HTTPException(status_code=400, detail="An unexpected error occurred. Please try again later.")
 
 
 @router.put("/preferences")
@@ -92,6 +134,12 @@ def update_preference(
             pref.week_starts_on = data.week_starts_on
         if data.income_type is not None:
             pref.income_type = data.income_type
+        if data.salary_amount is not None:
+            pref.salary_amount = data.salary_amount
+        if data.salary_frequency is not None:
+            pref.salary_frequency = data.salary_frequency
+        if data.tutorial_completed is not None:
+            pref.tutorial_completed = data.tutorial_completed
 
         if any(x is not None for x in [data.needs_pct, data.wants_pct, data.savings_pct]):
             total = pref.needs_pct + pref.wants_pct + pref.savings_pct
@@ -105,7 +153,8 @@ def update_preference(
     except HTTPException:
         raise
     except Exception as error:
-        raise HTTPException(status_code=400, detail=str(error))
+        print(f"Internal Server Error: {error}")
+        raise HTTPException(status_code=400, detail="An unexpected error occurred. Please try again later.")
 
 
 # ── Budget Items ──────────────────────────────────────────────────
@@ -123,7 +172,8 @@ def insert_budget_item(
         session.refresh(data)
         return data
     except Exception as error:
-        raise HTTPException(status_code=400, detail=str(error))
+        print(f"Internal Server Error: {error}")
+        raise HTTPException(status_code=400, detail="An unexpected error occurred. Please try again later.")
 
 
 @router.get("/items")
@@ -135,7 +185,8 @@ def get_budget_items(
         statement = select(BudgetItem).where(BudgetItem.user_id == user_id)
         return session.exec(statement).all()
     except Exception as error:
-        raise HTTPException(status_code=400, detail=str(error))
+        print(f"Internal Server Error: {error}")
+        raise HTTPException(status_code=400, detail="An unexpected error occurred. Please try again later.")
 
 
 @router.put("/items/{item_id}")
@@ -183,7 +234,8 @@ def delete_budget_item(
     except HTTPException:
         raise
     except Exception as error:
-        raise HTTPException(status_code=400, detail=str(error))
+        print(f"Internal Server Error: {error}")
+        raise HTTPException(status_code=400, detail="An unexpected error occurred. Please try again later.")
 
 
 # ── Weekly Split + Calculate ──────────────────────────────────────
@@ -256,6 +308,22 @@ def calculate_and_insert_budget(
         if not pref:
             raise HTTPException(status_code=400, detail="No preferences found")
 
+        # ── Streak Logic ── #
+        if pref.last_submission_date:
+            days_since_last = (now - pref.last_submission_date).days
+            if days_since_last < 8:
+                pref.current_streak += 1
+            else:
+                pref.current_streak = 1 # Broken streak resetting to 1
+        else:
+            pref.current_streak = 1
+            
+        pref.last_submission_date = now
+
+        # Add AI tokens if they hit a modulo of 5 (e.g. 5, 10, 15 weeks)
+        if pref.current_streak > 0 and pref.current_streak % 5 == 0:
+            pref.ai_tokens += 3
+
         needs_amount   = (pref.needs_pct   / 100) * income_event.amount
         wants_amount   = (pref.wants_pct   / 100) * income_event.amount
         savings_amount = (pref.savings_pct / 100) * income_event.amount
@@ -267,11 +335,18 @@ def calculate_and_insert_budget(
         income_event.strategy_name     = pref.strategy_name
         income_event.source            = "Income"
 
+        session.add(pref)
         session.add(income_event)
         session.commit()
         session.refresh(income_event)
-        return income_event
+        
+        return {
+            "income_event": income_event,
+            "streak": pref.current_streak,
+            "ai_tokens": pref.ai_tokens
+        }
     except HTTPException:
         raise
     except Exception as error:
-        raise HTTPException(status_code=400, detail=str(error))
+        print(f"Internal Server Error: {error}")
+        raise HTTPException(status_code=400, detail="An unexpected error occurred. Please try again later.")

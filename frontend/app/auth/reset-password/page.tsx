@@ -4,8 +4,10 @@ import { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowRight, Loader2, CheckCircle2, Eye, EyeOff, XCircle } from "lucide-react";
+import { PasswordStrength, passwordValid } from "@/components/PasswordStrength";
+import { Wordmark } from "@/components/ui/wordmark";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE || "http://localhost:8001";
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE;
 
 function ResetPasswordForm() {
   const router = useRouter();
@@ -24,8 +26,8 @@ function ResetPasswordForm() {
   }, [token]);
 
   const mismatch = confirm.length > 0 && password !== confirm;
-  const tooShort = password.length > 0 && password.length < 8;
-  const canSubmit = token && password.length >= 8 && password === confirm;
+  const tooWeak = password.length > 0 && !passwordValid(password);
+  const canSubmit = token && passwordValid(password) && password === confirm;
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -57,58 +59,55 @@ function ResetPasswordForm() {
   }
 
   return (
-    <div className="min-h-screen flex bg-white">
+    <div className="min-h-screen flex bg-surface">
 
       {/* ── Left brand panel ── */}
-      <div className="hidden lg:flex lg:w-1/2 flex-col justify-between bg-zinc-950 p-12 relative overflow-hidden">
+      <div className="ground-night hidden lg:flex lg:w-1/2 flex-col justify-between bg-night p-12 relative overflow-hidden">
         <div aria-hidden className="pointer-events-none absolute inset-0">
-          <div className="absolute top-[25%] left-[20%] h-[500px] w-[500px] rounded-full bg-emerald-900/20 blur-[100px]" />
+          <div className="absolute top-[25%] left-[20%] h-[500px] w-[500px] rounded-full bg-action/20 blur-[100px]" />
         </div>
         <Link href="/" className="relative z-10 inline-flex items-center w-fit">
-          <span className="font-[family-name:var(--font-poppins)] text-xl font-bold tracking-[0.25em]">
-            <span className="text-zinc-300">STU</span>
-            <span className="text-emerald-500">FIN</span>
-          </span>
+          <Wordmark tone="night" className="text-[26px]" />
         </Link>
         <div className="relative z-10 space-y-4">
-          <h1 className="font-[family-name:var(--font-inter)] text-4xl font-bold leading-tight text-white">
+          <h1 className="text-4xl font-bold leading-tight text-on-night">
             Reset your<br />
-            <span className="text-emerald-400">password.</span>
+            <span className="text-lime">password.</span>
           </h1>
-          <p className="text-zinc-400 text-base leading-relaxed max-w-sm">
+          <p className="text-on-night-muted text-base leading-relaxed max-w-sm">
             Choose a strong password with at least 8 characters.
           </p>
         </div>
-        <p className="relative z-10 text-xs text-zinc-700">Manual first. Always.</p>
+        <p className="relative z-10 text-xs text-ink">Manual first. Always.</p>
       </div>
 
       {/* ── Right form panel ── */}
-      <div className="flex flex-1 flex-col justify-center px-6 py-12 lg:px-16 bg-white">
+      <div className="flex flex-1 flex-col justify-center px-6 py-12 lg:px-16 bg-surface">
         <div className="mx-auto w-full max-w-sm">
 
           {success ? (
             <div className="text-center space-y-5">
               <div className="flex justify-center">
-                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100">
-                  <CheckCircle2 className="h-8 w-8 text-emerald-600" />
+                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gain-soft">
+                  <CheckCircle2 className="h-8 w-8 text-gain" />
                 </div>
               </div>
-              <h2 className="text-2xl font-bold text-zinc-900">Password updated!</h2>
-              <p className="text-sm text-zinc-500">Redirecting you to sign in…</p>
+              <h2 className="text-2xl font-bold text-ink">Password updated!</h2>
+              <p className="text-sm text-ink-muted">Redirecting you to sign in…</p>
             </div>
           ) : (
             <>
               <div className="mb-8">
-                <h2 className="font-[family-name:var(--font-inter)] text-2xl font-bold text-zinc-900">
+                <h2 className="text-2xl font-bold text-ink">
                   Set a new password
                 </h2>
-                <p className="mt-1.5 text-sm text-zinc-500">
-                  Must be at least 8 characters.
+                <p className="mt-1.5 text-sm text-ink-muted">
+                  At least 8 characters, with an uppercase letter and a number.
                 </p>
               </div>
 
               {error && (
-                <div className="mb-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600 flex items-start gap-2">
+                <div className="mb-5 rounded-lg border border-loss/40 bg-loss-soft px-4 py-3 text-sm text-loss flex items-start gap-2">
                   <XCircle className="h-4 w-4 mt-0.5 shrink-0" />
                   <span>{error}</span>
                 </div>
@@ -117,7 +116,7 @@ function ResetPasswordForm() {
               <form id="reset-password-form" onSubmit={handleSubmit} className="space-y-4">
                 {/* New password */}
                 <div>
-                  <label htmlFor="reset-password" className="block text-sm font-medium text-zinc-700 mb-1.5">
+                  <label htmlFor="reset-password" className="block text-sm font-medium text-ink mb-1.5">
                     New password
                   </label>
                   <div className="relative">
@@ -130,26 +129,26 @@ function ResetPasswordForm() {
                       placeholder="••••••••"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      className={`w-full rounded-xl border px-4 py-2.5 pr-11 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 transition-all ${
-                        tooShort
-                          ? "border-red-300 focus:ring-red-400/30"
-                          : "border-zinc-200 focus:ring-emerald-500/40 focus:border-emerald-400"
+                      className={`w-full rounded-xl border px-4 py-2.5 pr-11 text-sm text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 transition-all ${
+                        tooWeak
+                          ? "border-loss/40 focus:ring-loss/30"
+                          : "border-line focus:ring-focus/40 focus:border-gain"
                       }`}
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword((v) => !v)}
-                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 transition-colors"
+                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-ink-muted hover:text-ink-muted transition-colors"
                     >
                       {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                     </button>
                   </div>
-                  {tooShort && <p className="mt-1 text-xs text-red-500">Must be at least 8 characters</p>}
+                  <PasswordStrength password={password} />
                 </div>
 
                 {/* Confirm */}
                 <div>
-                  <label htmlFor="reset-confirm" className="block text-sm font-medium text-zinc-700 mb-1.5">
+                  <label htmlFor="reset-confirm" className="block text-sm font-medium text-ink mb-1.5">
                     Confirm password
                   </label>
                   <input
@@ -160,20 +159,20 @@ function ResetPasswordForm() {
                     placeholder="••••••••"
                     value={confirm}
                     onChange={(e) => setConfirm(e.target.value)}
-                    className={`w-full rounded-xl border px-4 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 transition-all ${
+                    className={`w-full rounded-xl border px-4 py-2.5 text-sm text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 transition-all ${
                       mismatch
-                        ? "border-red-300 focus:ring-red-400/30"
-                        : "border-zinc-200 focus:ring-emerald-500/40 focus:border-emerald-400"
+                        ? "border-loss/40 focus:ring-loss/30"
+                        : "border-line focus:ring-focus/40 focus:border-gain"
                     }`}
                   />
-                  {mismatch && <p className="mt-1 text-xs text-red-500">Passwords don&apos;t match</p>}
+                  {mismatch && <p className="mt-1 text-xs text-loss">Passwords don&apos;t match</p>}
                 </div>
 
                 <button
                   id="reset-submit-button"
                   type="submit"
                   disabled={isLoading || !canSubmit}
-                  className="w-full flex items-center justify-center gap-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white py-2.5 text-sm font-semibold transition-all duration-200 shadow-sm disabled:opacity-50 group mt-2"
+                  className="w-full flex items-center justify-center gap-2 rounded-xl bg-night hover:bg-night text-on-night py-2.5 text-sm font-semibold transition-all duration-200 shadow-sm disabled:opacity-50 group mt-2"
                 >
                   {isLoading ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -186,8 +185,8 @@ function ResetPasswordForm() {
                 </button>
               </form>
 
-              <p className="mt-6 text-center text-sm text-zinc-500">
-                <Link href="/auth/forgot-password" className="font-medium text-emerald-600 hover:text-emerald-700 transition-colors">
+              <p className="mt-6 text-center text-sm text-ink-muted">
+                <Link href="/auth/forgot-password" className="font-medium text-gain hover:text-gain transition-colors">
                   Request a new reset link
                 </Link>
               </p>
@@ -201,7 +200,7 @@ function ResetPasswordForm() {
 
 export default function ResetPasswordPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><Loader2 className="h-8 w-8 animate-spin text-zinc-400" /></div>}>
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><Loader2 className="h-8 w-8 animate-spin text-ink-muted" /></div>}>
       <ResetPasswordForm />
     </Suspense>
   );

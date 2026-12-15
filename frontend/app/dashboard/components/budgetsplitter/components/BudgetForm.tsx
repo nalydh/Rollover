@@ -6,6 +6,7 @@ BudgetForm Component:
 
 import React, { FormEvent, ChangeEvent, useState, useEffect } from "react";
 import { useAuthFetch } from "@/hooks/useAuthFetch";
+import { money } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
@@ -21,10 +22,20 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { PiggyBankIcon, TrendingUp, Wallet, Settings2, Lock } from "lucide-react";
+import { PiggyBankIcon, TrendingUp, Wallet, Settings2, Lock, Loader2 } from "lucide-react";
 import { BreakdownSheet } from "./BreakdownSheet";
 import { BudgetSettings } from "./BudgetSettings";
+import { MilestoneModal } from "./MilestoneModal";
 import { startOfWeek, endOfWeek, format } from "date-fns";
+import { toast } from "sonner";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 interface SplitData {
   needs: number;
@@ -52,9 +63,11 @@ function frequencyLabel(frequency: BudgetItem["frequency"]) {
   return "week";
 }
 
-function BudgetForm() {
+function BudgetForm({ onReady }: { onReady?: () => void }) {
   const authFetch = useAuthFetch();
   const [income, setIncome] = useState("");
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [splitData, setSplitData] = useState<SplitData>({
     needs: 0,
@@ -63,6 +76,8 @@ function BudgetForm() {
   });
   const [weekStartsOn, setWeekStartsOn] = useState("Monday");
   const [incomeType, setIncomeType] = useState("Salary");
+  const [salaryAmount, setSalaryAmount] = useState<number | null>(null);
+  const [salaryFrequency, setSalaryFrequency] = useState<string | null>(null);
   const [splitAmounts, setSplitAmounts] = useState<SplitData>({
     needs: 0,
     wants: 0,
@@ -71,6 +86,7 @@ function BudgetForm() {
   const [isLoading, setIsLoading] = useState(true);
   const [budgetItems, setBudgetItems] = useState<BudgetItem[]>([]);
   const [isLockedOut, setIsLockedOut] = useState(false);
+  const [milestoneCelebration, setMilestoneCelebration] = useState<number | null>(null);
 
   // Fetch user's split preferences on mount and budget items
   useEffect(() => {
@@ -80,12 +96,14 @@ function BudgetForm() {
         const splitData = await splitResult.json();
 
         setSplitData({
-          needs: splitData.needs_pct,
-          wants: splitData.wants_pct,
-          savings: splitData.savings_pct,
+          needs: splitData?.needs_pct ?? 0,
+          wants: splitData?.wants_pct ?? 0,
+          savings: splitData?.savings_pct ?? 0,
         });
         if (splitData.week_starts_on) setWeekStartsOn(splitData.week_starts_on);
         if (splitData.income_type) setIncomeType(splitData.income_type);
+        if (splitData.salary_amount) setSalaryAmount(splitData.salary_amount);
+        if (splitData.salary_frequency) setSalaryFrequency(splitData.salary_frequency);
 
         const itemsResult = await authFetch("/budget/items");
         const itemsData = await itemsResult.json();
@@ -94,19 +112,27 @@ function BudgetForm() {
         // Check if a split already exists this week
         const weekResult = await authFetch("/budget/current-week-split");
         const weekData = await weekResult.json();
+        
+        let hasSubmission = false;
         if (weekData && weekData.id) {
           setIsLockedOut(true);
-          setIncome(weekData.amount.toString());
+          hasSubmission = true;
+          setIncome((weekData?.amount ?? 0).toString());
           setSplitAmounts({
             needs: weekData.needs_allocated,
             wants: weekData.wants_allocated,
             savings: weekData.savings_allocated,
           });
         }
+
+        if (!hasSubmission && splitData.expected_weekly_income) {
+          setIncome(Number(splitData.expected_weekly_income).toFixed(2));
+        }
       } catch (error) {
         console.error("Error fetching split: ", error);
       } finally {
         setIsLoading(false);
+        onReady?.();
       }
     }
     fetchSplit();
@@ -149,28 +175,41 @@ function BudgetForm() {
       const splitResult = await authFetch("/budget/preferences");
       const splitData = await splitResult.json();
       setSplitData({
-        needs: splitData.needs_pct,
-        wants: splitData.wants_pct,
-        savings: splitData.savings_pct,
+        needs: splitData?.needs_pct ?? 0,
+        wants: splitData?.wants_pct ?? 0,
+        savings: splitData?.savings_pct ?? 0,
       });
       if (splitData.week_starts_on) setWeekStartsOn(splitData.week_starts_on);
       if (splitData.income_type) setIncomeType(splitData.income_type);
+      if (splitData.salary_amount) setSalaryAmount(splitData.salary_amount);
+      if (splitData.salary_frequency) setSalaryFrequency(splitData.salary_frequency);
+
+      if (!isLockedOut && splitData.expected_weekly_income) {
+        const weeklyFormatted = Number(splitData.expected_weekly_income).toFixed(2);
+        setIncome((prev) => prev !== weeklyFormatted ? weeklyFormatted : prev);
+      }
     } catch (error) {
       console.error("Error refreshing split preferences:", error);
     }
   }
 
-  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setSubmitError(null);
 
-    // Calculate week start (Monday) in UTC
-    const now = new Date();
-    const weekStart = new Date(now);
-    const dayOfWeek = now.getDay();
-    const daysToMonday = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
-    weekStart.setDate(now.getDate() - daysToMonday);
-    weekStart.setHours(0, 0, 0, 0);
+    if (!income || Number(income) <= 0) {
+      setSubmitError("Please enter a valid amount.");
+      return;
+    }
+    // Submitting locks the week in — ask for confirmation first.
+    setConfirmOpen(true);
+  }
+
+  async function submitWeeklyBudget() {
+    // Re-entry guard: the button is disabled while in flight, but state
+    // updates are async — this stops a double-click firing two requests.
+    if (isSubmitting) return;
+    setIsSubmitting(true);
 
     try {
       const response = await authFetch("/budget/calculate", {
@@ -189,22 +228,37 @@ function BudgetForm() {
         const errorData = await response.json().catch(() => null);
         const message = errorData?.detail || `Backend returned ${response.status}`;
         setSubmitError(message);
+        toast.error("Weekly budget not submitted", { description: message });
         return;
       }
 
       const data = await response.json();
-      console.log("Received split:", data);
 
       setSplitAmounts({
-        needs: data.needs_allocated,
-        wants: data.wants_allocated,
-        savings: data.savings_allocated,
+        needs: data.income_event.needs_allocated,
+        wants: data.income_event.wants_allocated,
+        savings: data.income_event.savings_allocated,
       });
+
+      toast.success("Weekly budget submitted", {
+        description: `$${money(Number(income))} split — Needs $${money(data.income_event.needs_allocated)}, Wants $${money(data.income_event.wants_allocated)}, Savings $${money(data.income_event.savings_allocated)}`,
+      });
+
+      // Gamification Check
+      const updatedStreak = data.streak;
+      const milestones = [1, 7, 50, 100, 365, 1000, 2000, 3000, 4000, 5000];
+      if (milestones.includes(updatedStreak)) {
+        setMilestoneCelebration(updatedStreak);
+      }
 
       setIsLockedOut(true);
     } catch (error) {
       console.error("POST ERROR:", error);
       setSubmitError("Something went wrong. Please try again.");
+      toast.error("Something went wrong. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+      setConfirmOpen(false);
     }
   }
 
@@ -223,21 +277,21 @@ function BudgetForm() {
   const walletTypes = [
     {
       name: "Needs" as const,
-      icon: <Wallet className="text-green-400" />,
+      icon: <Wallet className="text-gain" />,
       value: splitAmounts?.needs || 0,
       percent: splitData?.needs || 0,
       items: budgetItems ? budgetItems.filter((item) => item.category === "Needs") : [],
     },
     {
       name: "Wants" as const,
-      icon: <PiggyBankIcon className="text-blue-600" />,
+      icon: <PiggyBankIcon className="text-lavender-strong" />,
       value: splitAmounts?.wants || 0,
       percent: splitData?.wants || 0,
       items: budgetItems ? budgetItems.filter((item) => item.category === "Wants") : [],
     },
     {
       name: "Savings" as const,
-      icon: <TrendingUp className="text-green-600" />,
+      icon: <TrendingUp className="text-gain" />,
       value: splitAmounts?.savings || 0,
       percent: splitData?.savings || 0,
       items: budgetItems ? budgetItems.filter((item) => item.category === "Savings") : [],
@@ -245,14 +299,36 @@ function BudgetForm() {
   ];
 
   return (
+    <>
+    {milestoneCelebration !== null && (
+      <MilestoneModal 
+        streak={milestoneCelebration} 
+        onClose={() => {
+          setMilestoneCelebration(null);
+          // Trigger a window events so the navbar refetches the global streak immediately
+          window.dispatchEvent(new Event("streak-updated"));
+        }} 
+      />
+    )}
     <form onSubmit={handleSubmit}>
-      <Card className="w-full">
+      <Card id="tour-budget-splitter" style={{ scrollMarginTop: '80px' }} className={`w-full transition-all duration-300 ${!isLockedOut ? "border-2 border-gain shadow-lg" : ""}`}>
         <CardHeader>
-          <CardTitle className="text-center text-2xl font-bold">
+          <CardTitle className="text-center text-2xl font-bold flex items-center justify-center gap-2">
             Weekly Budget Splitter
+            {!isLockedOut && (
+              <span className="flex h-3 w-3 relative">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-lime opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-3 w-3 bg-action"></span>
+              </span>
+            )}
           </CardTitle>
-          <CardDescription className="text-center text-gray-600">
-            Week of {format(weekStart, "MMM dd")} - {format(weekEnd, "MMM dd, yyyy")}
+          <CardDescription className="text-center text-ink-muted flex flex-col items-center gap-2">
+            <span>Week of {format(weekStart, "MMM dd")} - {format(weekEnd, "MMM dd, yyyy")}</span>
+            {!isLockedOut && (
+              <span className="text-xs font-semibold text-gain bg-gain-soft px-3 py-1 rounded-full border border-gain/40">
+                Awaiting your submission
+              </span>
+            )}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -261,6 +337,7 @@ function BudgetForm() {
               Weekly Net Income from Salary
             </label>
             <Input
+              id="tour-income-input"
               type="text"
               inputMode="decimal"
               value={income}
@@ -268,7 +345,8 @@ function BudgetForm() {
               prefix="$"
               placeholder="0.00"
               pattern="[0-9]*\.?[0-9]*"
-              className="focus-visible:ring-primary-light"
+              maxLength={10}
+              className="focus-visible:ring-focus"
               disabled={isLockedOut}
             />
           </div>
@@ -276,12 +354,12 @@ function BudgetForm() {
           <div>
             <div className="grid grid-cols-2 gap-4 text-sm mb-2">
               <p className="font-bold">Wallets</p>
-              <p className="text-right whitespace-nowrap text-muted-foreground font-code">
+              <p className="text-right whitespace-nowrap text-muted-foreground font-mono">
                 {splitData?.needs || 0}% / {splitData?.wants || 0}% /{" "}
                 {splitData?.savings || 0}%
               </p>
             </div>
-            <div>
+            <div id="tour-budget-items" style={{ scrollMarginTop: '80px' }}>
               {walletTypes.map((wallet) => {
                 // Calculate unallocated amount
                 const totalItemized = wallet.items.reduce(
@@ -295,9 +373,7 @@ function BudgetForm() {
                     key={wallet.name}
                     type="single"
                     collapsible
-                    defaultValue={
-                      wallet.items.length > 0 ? wallet.name : undefined
-                    }
+                    defaultValue={wallet.items.length > 0 ? wallet.name : undefined}
                   >
                     <AccordionItem value={wallet.name} className="border-none">
                       <div className="flex items-center justify-between gap-2 mb-2">
@@ -310,13 +386,13 @@ function BudgetForm() {
                             </span>
                           </div>
                         </AccordionTrigger>
-                        <div className="font-code text-right min-w-[80px]">
+                        <div className="font-mono text-right min-w-[80px]">
                           ${wallet.value.toFixed(2)}
                         </div>
                       </div>
 
                       <AccordionContent>
-                        <Card className="ml-8 mr-2 bg-gray-50">
+                        <Card className="ml-8 mr-2 bg-canvas">
                           <CardContent className="p-4 space-y-2 text-sm">
                             {wallet.items.length === 0 ? (
                               <p className="text-muted-foreground text-xs italic">No items yet</p>
@@ -334,7 +410,7 @@ function BudgetForm() {
                                       </p>
                                     </div>
                                     <div className="text-right shrink-0">
-                                      <p className="font-code text-foreground">
+                                      <p className="font-mono text-foreground">
                                         ${toWeeklyAmount(item.amount, item.frequency).toFixed(2)}
                                       </p>
                                       <p className="text-[11px] text-muted-foreground">per week</p>
@@ -344,10 +420,10 @@ function BudgetForm() {
                                 <div className="flex justify-between pt-2 border-t font-semibold">
                                   <span>{unallocated < 0 ? "Over Budget" : "Remaining"}</span>
                                   <span
-                                    className={`font-code ${
+                                    className={`font-mono ${
                                       unallocated < 0
-                                        ? "text-red-600"
-                                        : "text-green-600"
+                                        ? "text-loss"
+                                        : "text-gain"
                                     }`}
                                   >
                                     ${unallocated.toFixed(2)}
@@ -366,7 +442,7 @@ function BudgetForm() {
                                 type="button"
                                 variant="outline"
                                 size="sm" 
-                                className="w-full mt-2 border-dashed text-primary hover:border-black hover:bg-white hover:scale-[1.02] active:scale-[0.98]"
+                                className="w-full mt-2 border-dashed text-primary hover:border-black hover:bg-surface hover:scale-[1.02] active:scale-[0.98]"
                               >
                                 <Settings2 className="w-3 h-3 mr-1" />
                                 Manage
@@ -383,29 +459,37 @@ function BudgetForm() {
           </div>
               <hr/>
           {submitError && (
-            <div className="rounded-md bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
+            <div className="rounded-md bg-loss-soft border border-loss/40 px-4 py-3 text-sm text-loss">
               {submitError}
             </div>
           )}
           <div className="flex gap-3">
-            <div className="shrink-0">
+            <div id="tour-budget-settings" className="shrink-0">
             <BudgetSettings 
               currentSplit={splitData}
               currentWeekStartsOn={weekStartsOn}
               currentIncomeType={incomeType}
+              currentSalaryAmount={salaryAmount}
+              currentSalaryFrequency={salaryFrequency}
               onSplitUpdated={refreshSplitPreferences}
             />
             </div>
             <div className="flex-1">
             <Button
+              id="tour-submit-button"
               type="submit"
-              className="w-full bg-primary-dark hover:bg-primary-light"
-              disabled={isLockedOut}
+              className="w-full bg-action text-on-action hover:bg-action-hover"
+              disabled={isLockedOut || isSubmitting}
             >
               {isLockedOut ? (
                 <>
                   <Lock className="w-4 h-4 mr-2" />
                   Already Submitted This Week
+                </>
+              ) : isSubmitting ? (
+                <>
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  Submitting…
                 </>
               ) : (
                 "Submit"
@@ -416,6 +500,46 @@ function BudgetForm() {
         </CardContent>
       </Card>
     </form>
+
+    {/* Weekly submit confirmation */}
+    <Dialog open={confirmOpen} onOpenChange={(open) => !isSubmitting && setConfirmOpen(open)}>
+      <DialogContent className="sm:max-w-[425px]">
+        <DialogHeader>
+          <DialogTitle>Submit weekly budget?</DialogTitle>
+          <DialogDescription>
+            You&apos;re about to split ${money(Number(income || 0))} for the week of{" "}
+            {format(weekStart, "d MMM")} – {format(weekEnd, "d MMM")}. You can only submit once per
+            week.
+          </DialogDescription>
+        </DialogHeader>
+        <DialogFooter className="mt-4 gap-2 sm:gap-0">
+          <Button
+            type="button"
+            variant="outline"
+            disabled={isSubmitting}
+            onClick={() => setConfirmOpen(false)}
+          >
+            No, go back
+          </Button>
+          <Button
+            type="button"
+            className="bg-action text-on-action hover:bg-action-hover"
+            disabled={isSubmitting}
+            onClick={submitWeeklyBudget}
+          >
+            {isSubmitting ? (
+              <>
+                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                Submitting…
+              </>
+            ) : (
+              "Yes, submit"
+            )}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+    </>
   );
 }
 

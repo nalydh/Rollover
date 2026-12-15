@@ -1,13 +1,23 @@
 from fastapi import APIRouter, Depends, HTTPException
 from datetime import datetime, timezone
+from typing import Optional
+from pydantic import BaseModel
 from sqlmodel import Session, select, func
 from app.database import get_session
 from app.models.snapshot import NetWorthSnapshot
+from app.models.preference import Preference
 from app.models.account import Account
 from app.models.asset import Asset
 from app.auth.dependencies import get_current_user_id
 
 router = APIRouter(prefix="/snapshots", tags=["snapshots"])
+
+NOTE_MAX_LENGTH = 280
+
+
+class SnapshotCreate(BaseModel):
+    """Optional body for the monthly check-in — currently just the user's note."""
+    note: Optional[str] = None
 
 
 @router.get("/streak")
@@ -15,45 +25,32 @@ def get_streak(
     user_id: int = Depends(get_current_user_id),
     session: Session = Depends(get_session),
 ):
-    """
-    Returns the number of consecutive months (including the current month
-    if checked in) that the authenticated user has completed a check-in.
-    """
-    snapshots = session.exec(
-        select(NetWorthSnapshot)
-        .where(NetWorthSnapshot.user_id == user_id)
-        .order_by(NetWorthSnapshot.snapshot_date.desc())
-    ).all()
+  pref = session.exec(
+      select(Preference).where(Preference.user_id == user_id).limit(1)
+  ).first()
 
-    if not snapshots:
-        return {"streak": 0}
+  if not pref:
+      return {"streak": 0, "ai_tokens": 0}
 
-    checked_months = set()
-    for s in snapshots:
-        d = s.snapshot_date
-        checked_months.add((d.year, d.month))
-
-    latest = snapshots[0].snapshot_date
-    year, month = latest.year, latest.month
-    streak = 0
-
-    while (year, month) in checked_months:
-        streak += 1
-        if month == 1:
-            month = 12
-            year -= 1
-        else:
-            month -= 1
-
-    return {"streak": streak}
+  return {
+      "streak": pref.current_streak,
+      "ai_tokens": pref.ai_tokens
+  }
 
 
 @router.post("/")
 def create_snapshot(
+    data: Optional[SnapshotCreate] = None,
     user_id: int = Depends(get_current_user_id),
     session: Session = Depends(get_session),
 ):
     try:
+        note = (data.note or "").strip() if data else ""
+        if len(note) > NOTE_MAX_LENGTH:
+            raise HTTPException(
+                status_code=400,
+                detail=f"Note cannot exceed {NOTE_MAX_LENGTH} characters.",
+            )
         now = datetime.now()
         start_of_month = now.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
 
@@ -100,6 +97,7 @@ def create_snapshot(
             total_liabilities=total_liabilities,
             total_assets=total_assets,
             net_worth=net_worth,
+            note=note or None,
         )
 
         session.add(snapshot)

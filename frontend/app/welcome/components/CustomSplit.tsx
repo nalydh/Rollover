@@ -44,7 +44,7 @@ function CustomSplit({ form, handleChange, isDisabled }: CustomSplitProps) {
   }, [isDisabled]);
 
   return (
-    <Card className={`w-full transition-all ${isDisabled ? "bg-gray-50" : ""}`}>
+    <Card className={`w-full transition-all ${isDisabled ? "bg-canvas" : ""}`}>
       <CardHeader>
         <CardTitle className="text-center">Custom Strategy</CardTitle>
         <CardDescription className="text-center">
@@ -67,7 +67,7 @@ function CustomSplit({ form, handleChange, isDisabled }: CustomSplitProps) {
                 disabled={isDisabled}
                 maxLength={5}
                 suffix="%"
-                className="w-56 focus-visible:ring-primary-light"
+                className="w-56 focus-visible:ring-focus"
                 pattern="[0-9]*\.?[0-9]*"
               />
             </div>

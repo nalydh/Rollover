@@ -27,10 +27,11 @@ interface AddAssetDialogProps {
   onSubmit: (data: { name: string; category: string; purchase_price: number; market_value: number | null; date_acquired: string }) => Promise<void>;
   onCreateCategory: (name: string, colorIndex: number) => Promise<void>;
   onDeleteCategory: (id: number) => Promise<void>;
+  isAtLimit?: boolean;
 }
 
 export function AddAssetDialog({
-  open, onOpenChange, categories, selectedTab, onSubmit, onCreateCategory, onDeleteCategory,
+  open, onOpenChange, categories, selectedTab, onSubmit, onCreateCategory, onDeleteCategory, isAtLimit,
 }: AddAssetDialogProps) {
   const [newName, setNewName] = useState("");
   const [newCategory, setNewCategory] = useState("");
@@ -40,6 +41,7 @@ export function AddAssetDialog({
   const [isCreatingCategory, setIsCreatingCategory] = useState(false);
   const [newCategoryInput, setNewCategoryInput] = useState("");
   const [newCategoryColorIndex, setNewCategoryColorIndex] = useState(0);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   function resetForm() {
     setNewName("");
@@ -50,6 +52,7 @@ export function AddAssetDialog({
     setIsCreatingCategory(false);
     setNewCategoryInput("");
     setNewCategoryColorIndex(0);
+    setIsSubmitting(false);
   }
 
   function handleOpenChange(isOpen: boolean) {
@@ -98,7 +101,8 @@ export function AddAssetDialog({
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    if (!newName.trim() || !newCategory || !newPrice || !newDateAcquired) return;
+    if (!newName.trim() || !newCategory || !newPrice || !newDateAcquired || isSubmitting) return;
+    setIsSubmitting(true);
     try {
       await onSubmit({
         name: newName,
@@ -110,13 +114,15 @@ export function AddAssetDialog({
       resetForm();
     } catch (error) {
       console.error("Error adding asset:", error);
+    } finally {
+      setIsSubmitting(false);
     }
   }
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
-        <Button size="sm">
+        <Button size="sm" disabled={isAtLimit}>
           <Plus className="h-4 w-4 mr-1" />
           Add Asset
         </Button>
@@ -133,6 +139,7 @@ export function AddAssetDialog({
               placeholder="e.g. MacBook Pro"
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
+              maxLength={50}
               required
             />
           </div>
@@ -164,6 +171,7 @@ export function AddAssetDialog({
                     placeholder="New category name"
                     value={newCategoryInput}
                     onChange={(e) => setNewCategoryInput(e.target.value)}
+                    maxLength={30}
                     onKeyDown={(e) => {
                       if (e.key === "Enter") {
                         e.preventDefault();
@@ -321,6 +329,7 @@ export function AddAssetDialog({
               type="number"
               step="0.01"
               min="0"
+              max="1000000000"
               prefix="$"
               placeholder="0.00"
               value={newPrice}
@@ -338,6 +347,7 @@ export function AddAssetDialog({
               type="number"
               step="0.01"
               min="0"
+              max="1000000000"
               prefix="$"
               placeholder="0.00"
               value={newMarketValue}
@@ -346,11 +356,13 @@ export function AddAssetDialog({
           </div>
           <DialogFooter>
             <DialogClose asChild>
-              <Button type="button" variant="outline">
+              <Button type="button" variant="outline" disabled={isSubmitting}>
                 Cancel
               </Button>
             </DialogClose>
-            <Button type="submit" disabled={!newName.trim() || !newCategory || !newPrice}>Add Asset</Button>
+            <Button type="submit" disabled={!newName.trim() || !newCategory || !newPrice || isSubmitting}>
+              {isSubmitting ? "Adding..." : "Add Asset"}
+            </Button>
           </DialogFooter>
         </form>
       </DialogContent>

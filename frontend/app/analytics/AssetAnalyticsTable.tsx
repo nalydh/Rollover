@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { money } from "@/lib/utils";
 import { X, TrendingUp, TrendingDown, Package, Calendar, DollarSign } from "lucide-react";
 import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
@@ -34,7 +35,7 @@ const TIP_STYLE = {
   borderRadius: "8px", border: "none",
   boxShadow: "0 4px 12px rgb(0 0 0 / 0.08)", fontSize: "12px",
 };
-const TICK = { fill: "#64748b", fontSize: 11 };
+const TICK = { fill: "#5c5c58", fontSize: 11 };
 const MARGIN = { top: 8, right: 16, left: 0, bottom: 28 };
 
 /* ── Asset Category Modal ── */
@@ -69,53 +70,53 @@ function AssetCategoryModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-night/40 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto"
+        className="bg-surface rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-start justify-between px-6 pt-6 pb-4 border-b border-slate-100">
+        <div className="flex items-start justify-between px-6 pt-6 pb-4 border-b border-line">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center">
-              <Package className="w-5 h-5 text-amber-600" />
+            <div className="w-10 h-10 rounded-xl bg-surface-sunken flex items-center justify-center">
+              <Package className="w-5 h-5 text-warn" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-slate-900">{group.category}</h2>
-              <p className="text-xs text-slate-400">{group.assets.length} asset{group.assets.length !== 1 && "s"}</p>
+              <h2 className="text-lg font-bold text-ink">{group.category}</h2>
+              <p className="text-xs text-ink-muted">{group.assets.length} asset{group.assets.length !== 1 && "s"}</p>
             </div>
           </div>
-          <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-slate-100 transition-colors">
-            <X className="w-4 h-4 text-slate-500" />
+          <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-surface-sunken transition-colors">
+            <X className="w-4 h-4 text-ink-muted" />
           </button>
         </div>
 
         {/* KPI row */}
-        <div className="grid grid-cols-3 gap-4 px-6 py-4 border-b border-slate-100">
+        <div className="grid grid-cols-3 gap-4 px-6 py-4 border-b border-line">
           <div>
-            <p className="text-[11px] text-slate-400 uppercase tracking-wider">Total Cost</p>
-            <p className="text-xl font-bold text-slate-900 mt-0.5">
-              ${group.totalCost.toLocaleString("en-AU", { minimumFractionDigits: 2 })}
+            <p className="text-[11px] text-ink-muted uppercase tracking-wider">Total Cost</p>
+            <p className="text-xl font-bold text-ink mt-0.5">
+              ${money(group.totalCost)}
             </p>
           </div>
           <div>
-            <p className="text-[11px] text-slate-400 uppercase tracking-wider">Current Value</p>
-            <p className="text-xl font-bold text-slate-900 mt-0.5">
-              ${group.totalValue.toLocaleString("en-AU", { minimumFractionDigits: 2 })}
+            <p className="text-[11px] text-ink-muted uppercase tracking-wider">Current Value</p>
+            <p className="text-xl font-bold text-ink mt-0.5">
+              ${money(group.totalValue)}
             </p>
           </div>
           <div>
-            <p className="text-[11px] text-slate-400 uppercase tracking-wider">Total Return</p>
+            <p className="text-[11px] text-ink-muted uppercase tracking-wider">Total Return</p>
             <div className="flex items-center gap-1.5 mt-0.5">
               {isGain
-                ? <TrendingUp className="w-4 h-4 text-emerald-500" />
-                : <TrendingDown className="w-4 h-4 text-red-500" />}
-              <p className={`text-xl font-bold ${isGain ? "text-emerald-600" : "text-red-600"}`}>
-                {isGain ? "+" : ""}${Math.abs(group.totalReturn).toLocaleString("en-AU", { minimumFractionDigits: 2 })}
+                ? <TrendingUp className="w-4 h-4 text-gain" />
+                : <TrendingDown className="w-4 h-4 text-loss" />}
+              <p className={`text-xl font-bold ${isGain ? "text-gain" : "text-loss"}`}>
+                {isGain ? "+" : ""}${money(Math.abs(group.totalReturn))}
               </p>
-              <span className={`text-xs font-medium px-1.5 py-0.5 rounded-full ${isGain ? "bg-emerald-100 text-emerald-700" : "bg-red-100 text-red-700"}`}>
+              <span className={`text-xs font-medium px-1.5 py-0.5 rounded-full ${isGain ? "bg-gain-soft text-gain" : "bg-loss-soft text-loss"}`}>
                 {isGain ? "+" : ""}{group.returnPct.toFixed(1)}%
               </span>
             </div>
@@ -124,33 +125,33 @@ function AssetCategoryModal({
 
         {/* Growth chart */}
         <div className="px-6 pt-4 pb-2">
-          <p className="text-xs font-medium text-slate-400 uppercase tracking-wider mb-3">Value vs Cost Over Time</p>
+          <p className="text-xs font-medium text-ink-muted uppercase tracking-wider mb-3">Value vs Cost Over Time</p>
           <div className="h-[200px]">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={cumulativeData} margin={MARGIN}>
                 <defs>
                   <linearGradient id="gVal" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%"  stopColor="#10b981" stopOpacity={0.25} />
-                    <stop offset="95%" stopColor="#10b981" stopOpacity={0} />
+                    <stop offset="5%"  stopColor="#7a70d6" stopOpacity={0.25} />
+                    <stop offset="95%" stopColor="#7a70d6" stopOpacity={0} />
                   </linearGradient>
                   <linearGradient id="gCost" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%"  stopColor="#94a3b8" stopOpacity={0.2} />
-                    <stop offset="95%" stopColor="#94a3b8" stopOpacity={0} />
+                    <stop offset="5%"  stopColor="#a3a39e" stopOpacity={0.2} />
+                    <stop offset="95%" stopColor="#a3a39e" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e2dd" />
                 <XAxis dataKey="label" axisLine={false} tickLine={false} tick={TICK} dy={14} />
                 <YAxis axisLine={false} tickLine={false} tick={TICK}
                   tickFormatter={(v) => v >= 1000 ? `$${(v / 1000).toFixed(0)}k` : `$${v}`} />
                 <Tooltip
                   formatter={(v: number, name: string) => [
-                    `$${v.toLocaleString("en-AU", { minimumFractionDigits: 2 })}`,
+                    `$${money(v)}`,
                     name === "cumulativeValue" ? "Market Value" : "Total Cost",
                   ]}
                   contentStyle={TIP_STYLE}
                 />
-                <Area type="monotone" dataKey="cumulativeCost"  stroke="#94a3b8" strokeWidth={2} fill="url(#gCost)" />
-                <Area type="monotone" dataKey="cumulativeValue" stroke="#10b981" strokeWidth={2.5} fill="url(#gVal)" />
+                <Area type="monotone" dataKey="cumulativeCost"  stroke="#a3a39e" strokeWidth={2} fill="url(#gCost)" />
+                <Area type="monotone" dataKey="cumulativeValue" stroke="#7a70d6" strokeWidth={2.5} fill="url(#gVal)" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -158,11 +159,11 @@ function AssetCategoryModal({
 
         {/* Individual assets table */}
         <div className="px-6 pb-6">
-          <p className="text-xs font-medium text-slate-400 uppercase tracking-wider mb-2 mt-2">Individual Assets</p>
-          <div className="rounded-xl border border-slate-100 overflow-hidden">
+          <p className="text-xs font-medium text-ink-muted uppercase tracking-wider mb-2 mt-2">Individual Assets</p>
+          <div className="rounded-xl border border-line overflow-hidden">
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-[11px] font-medium text-slate-400 uppercase tracking-wider bg-slate-50">
+                <tr className="text-[11px] font-medium text-ink-muted uppercase tracking-wider bg-canvas">
                   <th className="text-left px-4 py-2.5">Name</th>
                   <th className="text-right px-4 py-2.5">Cost</th>
                   <th className="text-right px-4 py-2.5">Value</th>
@@ -177,18 +178,18 @@ function AssetCategoryModal({
                   const roi = a.purchase_price > 0 ? (ret / a.purchase_price) * 100 : 0;
                   const pos = ret >= 0;
                   return (
-                    <tr key={a.id} className="border-t border-slate-50 hover:bg-slate-50 transition-colors">
-                      <td className="px-4 py-2.5 font-medium text-slate-800">{a.name}</td>
-                      <td className="px-4 py-2.5 text-right text-slate-600 tabular-nums">
-                        ${a.purchase_price.toLocaleString("en-AU", { minimumFractionDigits: 2 })}
+                    <tr key={a.id} className="border-t border-line hover:bg-canvas transition-colors">
+                      <td className="px-4 py-2.5 font-medium text-ink">{a.name}</td>
+                      <td className="px-4 py-2.5 text-right text-ink-muted tabular-nums">
+                        ${money(a.purchase_price)}
                       </td>
-                      <td className="px-4 py-2.5 text-right text-slate-800 font-medium tabular-nums">
-                        ${mv.toLocaleString("en-AU", { minimumFractionDigits: 2 })}
+                      <td className="px-4 py-2.5 text-right text-ink font-medium tabular-nums">
+                        ${money(mv)}
                       </td>
-                      <td className={`px-4 py-2.5 text-right tabular-nums font-medium ${pos ? "text-emerald-600" : "text-red-600"}`}>
-                        {pos ? "+" : ""}${Math.abs(ret).toLocaleString("en-AU", { minimumFractionDigits: 2 })}
+                      <td className={`px-4 py-2.5 text-right tabular-nums font-medium ${pos ? "text-gain" : "text-loss"}`}>
+                        {pos ? "+" : ""}${money(Math.abs(ret))}
                       </td>
-                      <td className={`px-4 py-2.5 text-right tabular-nums text-xs ${pos ? "text-emerald-600" : "text-red-600"}`}>
+                      <td className={`px-4 py-2.5 text-right tabular-nums text-xs ${pos ? "text-gain" : "text-loss"}`}>
                         {pos ? "+" : ""}{roi.toFixed(1)}%
                       </td>
                     </tr>
@@ -235,12 +236,12 @@ export function AssetAnalyticsTable() {
 
   if (loading) return null;
   if (groups.length === 0) return (
-    <div className="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden">
-      <div className="px-5 py-4 border-b border-slate-100">
-        <p className="text-xs font-medium text-slate-400 uppercase tracking-wider">Asset Portfolio</p>
-        <p className="text-sm font-semibold text-slate-900 mt-0.5">Holdings by category</p>
+    <div className="rounded-xl border border-line bg-surface shadow-sm overflow-hidden">
+      <div className="px-5 py-4 border-b border-line">
+        <p className="text-xs font-medium text-ink-muted uppercase tracking-wider">Asset Portfolio</p>
+        <p className="text-sm font-semibold text-ink mt-0.5">Holdings by category</p>
       </div>
-      <div className="flex items-center justify-center py-12 text-slate-400 text-sm">
+      <div className="flex items-center justify-center py-12 text-ink-muted text-sm">
         <Package className="w-4 h-4 mr-2" /> No assets logged yet.
       </div>
     </div>
@@ -253,17 +254,17 @@ export function AssetAnalyticsTable() {
 
   return (
     <>
-      <div className="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+      <div className="rounded-xl border border-line bg-surface shadow-sm overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-100">
+        <div className="flex items-center justify-between px-5 py-3.5 border-b border-line">
           <div>
-            <p className="text-xs font-medium text-slate-400 uppercase tracking-wider">Asset Portfolio</p>
-            <p className="text-sm font-semibold text-slate-900 mt-0.5">Holdings by category — click to explore</p>
+            <p className="text-xs font-medium text-ink-muted uppercase tracking-wider">Asset Portfolio</p>
+            <p className="text-sm font-semibold text-ink mt-0.5">Holdings by category — click to explore</p>
           </div>
           <div className="text-right">
-            <p className="text-xs text-slate-400">Total Return</p>
-            <p className={`text-sm font-bold ${grandReturn >= 0 ? "text-emerald-600" : "text-red-600"}`}>
-              {grandReturn >= 0 ? "+" : ""}${Math.abs(grandReturn).toLocaleString("en-AU", { minimumFractionDigits: 2 })} ({grandROI.toFixed(1)}%)
+            <p className="text-xs text-ink-muted">Total Return</p>
+            <p className={`text-sm font-bold ${grandReturn >= 0 ? "text-gain" : "text-loss"}`}>
+              {grandReturn >= 0 ? "+" : ""}${money(Math.abs(grandReturn))} ({grandROI.toFixed(1)}%)
             </p>
           </div>
         </div>
@@ -271,7 +272,7 @@ export function AssetAnalyticsTable() {
         {/* Table */}
         <table className="w-full text-sm">
           <thead>
-            <tr className="text-[11px] font-medium text-slate-400 uppercase tracking-wider border-b border-slate-100">
+            <tr className="text-[11px] font-medium text-ink-muted uppercase tracking-wider border-b border-line">
               <th className="text-left px-5 py-2.5">Category</th>
               <th className="text-right px-4 py-2.5">Items</th>
               <th className="text-right px-4 py-2.5">Total Cost</th>
@@ -286,28 +287,28 @@ export function AssetAnalyticsTable() {
                 <tr
                   key={g.category}
                   onClick={() => setSelectedGroup(g)}
-                  className={`border-b border-slate-50 cursor-pointer hover:bg-amber-50/60 transition-colors group ${i % 2 === 0 ? "bg-white" : "bg-slate-50/40"}`}
+                  className={`border-b border-line cursor-pointer hover:bg-surface-sunken/60 transition-colors group ${i % 2 === 0 ? "bg-surface" : "bg-canvas/40"}`}
                 >
                   <td className="px-5 py-3">
                     <div className="flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-amber-400" />
-                      <span className="font-medium text-slate-800">{g.category}</span>
-                      <span className="opacity-0 group-hover:opacity-100 text-[10px] text-amber-600 transition-opacity">→ Details</span>
+                      <span className="w-2 h-2 rounded-full bg-warn" />
+                      <span className="font-medium text-ink">{g.category}</span>
+                      <span className="opacity-0 group-hover:opacity-100 text-[10px] text-warn transition-opacity">→ Details</span>
                     </div>
                   </td>
-                  <td className="px-4 py-3 text-right text-slate-500">{g.assets.length}</td>
-                  <td className="px-4 py-3 text-right text-slate-600 tabular-nums">
-                    ${g.totalCost.toLocaleString("en-AU", { minimumFractionDigits: 2 })}
+                  <td className="px-4 py-3 text-right text-ink-muted">{g.assets.length}</td>
+                  <td className="px-4 py-3 text-right text-ink-muted tabular-nums">
+                    ${money(g.totalCost)}
                   </td>
-                  <td className="px-4 py-3 text-right text-slate-800 font-medium tabular-nums">
-                    ${g.totalValue.toLocaleString("en-AU", { minimumFractionDigits: 2 })}
+                  <td className="px-4 py-3 text-right text-ink font-medium tabular-nums">
+                    ${money(g.totalValue)}
                   </td>
                   <td className="px-5 py-3 text-right tabular-nums">
                     <div className="flex items-center justify-end gap-1.5">
-                      <span className={`font-medium ${pos ? "text-emerald-600" : "text-red-600"}`}>
-                        {pos ? "+" : ""}${Math.abs(g.totalReturn).toLocaleString("en-AU", { minimumFractionDigits: 2 })}
+                      <span className={`font-medium ${pos ? "text-gain" : "text-loss"}`}>
+                        {pos ? "+" : ""}${money(Math.abs(g.totalReturn))}
                       </span>
-                      <span className={`text-[11px] px-1.5 py-0.5 rounded-full font-medium ${pos ? "bg-emerald-100 text-emerald-700" : "bg-red-100 text-red-700"}`}>
+                      <span className={`text-[11px] px-1.5 py-0.5 rounded-full font-medium ${pos ? "bg-gain-soft text-gain" : "bg-loss-soft text-loss"}`}>
                         {pos ? "+" : ""}{g.returnPct.toFixed(1)}%
                       </span>
                     </div>
@@ -318,18 +319,18 @@ export function AssetAnalyticsTable() {
           </tbody>
           {/* Totals row */}
           <tfoot>
-            <tr className="border-t-2 border-slate-200 bg-slate-50">
-              <td className="px-5 py-2.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">Total</td>
-              <td className="px-4 py-2.5 text-right text-sm text-slate-500">{assets.length}</td>
-              <td className="px-4 py-2.5 text-right text-sm font-semibold text-slate-700 tabular-nums">
-                ${grandTotalCost.toLocaleString("en-AU", { minimumFractionDigits: 2 })}
+            <tr className="border-t-2 border-line bg-canvas">
+              <td className="px-5 py-2.5 text-xs font-semibold text-ink-muted uppercase tracking-wider">Total</td>
+              <td className="px-4 py-2.5 text-right text-sm text-ink-muted">{assets.length}</td>
+              <td className="px-4 py-2.5 text-right text-sm font-semibold text-ink tabular-nums">
+                ${money(grandTotalCost)}
               </td>
-              <td className="px-4 py-2.5 text-right text-sm font-semibold text-slate-900 tabular-nums">
-                ${grandTotalValue.toLocaleString("en-AU", { minimumFractionDigits: 2 })}
+              <td className="px-4 py-2.5 text-right text-sm font-semibold text-ink tabular-nums">
+                ${money(grandTotalValue)}
               </td>
               <td className="px-5 py-2.5 text-right">
-                <span className={`text-sm font-bold ${grandReturn >= 0 ? "text-emerald-600" : "text-red-600"}`}>
-                  {grandReturn >= 0 ? "+" : ""}${Math.abs(grandReturn).toLocaleString("en-AU", { minimumFractionDigits: 2 })}
+                <span className={`text-sm font-bold ${grandReturn >= 0 ? "text-gain" : "text-loss"}`}>
+                  {grandReturn >= 0 ? "+" : ""}${money(Math.abs(grandReturn))}
                 </span>
               </td>
             </tr>

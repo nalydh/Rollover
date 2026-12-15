@@ -3,8 +3,11 @@
 import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
 import { useSession, signOut } from "next-auth/react";
-import { Menu, X, UserCircle2, LogOut, Flame, LogIn } from "lucide-react";
+import { Menu, X, UserCircle2, LogOut, LogIn } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { API_BASE } from "@/lib/api";
+import { Wordmark } from "@/components/ui/wordmark";
+import { StreakBadge } from "@/components/ui/streak-badge";
 
 const navLinks = [
   { label: "Dashboard", href: "/dashboard" },
@@ -14,6 +17,7 @@ const navLinks = [
 
 export default function Navbar() {
   const { data: session, status } = useSession();
+  const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [streak, setStreak] = useState<number | null>(null);
@@ -24,15 +28,23 @@ export default function Navbar() {
   // Fetch streak when authenticated (requires Bearer token)
   useEffect(() => {
     if (!isAuthenticated || !session) return;
-    // @ts-expect-error — accessToken added in auth.ts callbacks
     const token: string | undefined = session.accessToken;
     if (!token) return;
-    fetch(`${API_BASE}/snapshots/streak`, {
-      headers: { Authorization: `Bearer ${token}` },
-    })
-      .then((r) => r.json())
-      .then((data) => setStreak(data.streak ?? 0))
-      .catch(() => setStreak(0));
+
+    function fetchStreak() {
+      fetch(`${API_BASE}/snapshots/streak`, {
+        headers: { Authorization: `Bearer ${token}` },
+      })
+        .then((r) => r.json())
+        .then((data) => setStreak(data.streak ?? 0))
+        .catch(() => setStreak(0));
+    }
+
+    fetchStreak();
+
+    // Listen for manual refetch triggers
+    window.addEventListener("streak-updated", fetchStreak);
+    return () => window.removeEventListener("streak-updated", fetchStreak);
   }, [isAuthenticated, session]);
 
   // Close profile dropdown on outside click
@@ -47,23 +59,21 @@ export default function Navbar() {
   }, []);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-zinc-950 border-b border-zinc-800/70">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-canvas/90 backdrop-blur supports-[backdrop-filter]:bg-canvas/80">
+      <div className="mx-auto flex h-[65px] max-w-[1200px] items-center justify-between px-6">
         {/* Logo */}
-        <Link href="/" className="flex items-center">
-          <span className="font-[family-name:var(--font-poppins)] text-lg font-bold tracking-[0.25em]">
-            <span className="text-zinc-300">STU</span>
-            <span className="text-emerald-500">FIN</span>
-          </span>
+        <Link href="/" aria-label="Rollover home" className="flex items-center">
+          <Wordmark className="text-[26px]" />
         </Link>
 
         {/* Desktop nav links */}
-        <div className="hidden items-center gap-1 md:flex">
+        <div className="hidden items-center gap-1 font-display font-medium md:flex">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="rounded-lg px-4 py-2 text-sm font-medium text-zinc-300 transition-colors duration-300 hover:text-white hover:bg-zinc-800/60"
+              className={`rounded-full px-3.5 py-2.5 text-ink transition-colors hover:bg-surface-sunken ${pathname.startsWith(link.href) ? "bg-surface" : ""}`}
+              aria-current={pathname.startsWith(link.href) ? "page" : undefined}
             >
               {link.label}
             </Link>
@@ -76,62 +86,51 @@ export default function Navbar() {
           {status !== "loading" && !isAuthenticated && (
             <Link
               href="/auth/signin"
-              className="hidden md:flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-medium bg-emerald-600 text-white hover:bg-emerald-500 transition-colors duration-200"
+              className="hidden md:flex items-center rounded-full bg-action px-[22px] py-3 font-display font-medium text-on-action transition-colors hover:bg-action-hover"
             >
-              Log In
+              Log in
             </Link>
           )}
 
-          {/* ── Authenticated: Profile dropdown ── */}
+          {/* ── Authenticated: Streak & Profile ── */}
           {isAuthenticated && (
-            <div className="relative" ref={profileRef}>
+            <div className="flex items-center gap-3 relative" ref={profileRef}>
+              
+              {/* Gamified Streak Badge */}
+              <div className="hidden md:flex">
+                {streak === null ? (
+                  <span className="inline-flex h-9 items-center rounded-full bg-surface-sunken px-3 text-body-sm text-ink-muted">
+                    Loading streak…
+                  </span>
+                ) : (
+                  <StreakBadge weeks={streak} compact className="bg-surface" />
+                )}
+              </div>
+
               <button
                 id="navbar-profile-button"
                 onClick={() => setProfileOpen((o) => !o)}
                 aria-label="Open profile menu"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-zinc-800 text-zinc-400 ring-1 ring-zinc-700 transition-colors hover:bg-zinc-700 hover:text-white"
+                aria-expanded={profileOpen}
+                className="flex size-11 items-center justify-center rounded-full bg-surface text-ink transition-colors hover:bg-surface-sunken"
               >
                 <UserCircle2 className="h-5 w-5" />
               </button>
 
               {/* Dropdown */}
               {profileOpen && (
-                <div className="absolute right-0 mt-2 w-64 rounded-xl border border-zinc-800 bg-zinc-900 shadow-2xl shadow-black/50 py-1 animate-in fade-in slide-in-from-top-2 duration-150">
+                <div className="absolute top-full right-0 mt-2 w-64 rounded-[20px] bg-surface py-1 shadow-pop animate-in fade-in slide-in-from-top-2 duration-150 z-50">
                   {/* User info */}
-                  <div className="px-4 py-3 border-b border-zinc-800">
-                    <p className="text-xs text-zinc-500 font-medium uppercase tracking-wider mb-1">
+                  <div className="px-4 py-3 border-b border-line">
+                    <p className="text-caption text-ink-muted uppercase tracking-wider mb-1">
                       Signed in as
                     </p>
                     <p
                       id="navbar-user-email"
-                      className="text-sm font-semibold text-zinc-100 truncate"
+                      className="text-sm font-semibold text-ink truncate"
                     >
                       {session?.user?.email ?? "—"}
                     </p>
-                  </div>
-
-                  {/* Streak */}
-                  <div className="px-4 py-3 border-b border-zinc-800 flex items-center gap-3">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-orange-500/10">
-                      <Flame className="h-4 w-4 text-orange-400" />
-                    </div>
-                    <div>
-                      <p className="text-xs text-zinc-500">Check-in streak</p>
-                      <p id="navbar-streak" className="text-sm font-bold text-zinc-100">
-                        {streak === null ? (
-                          <span className="text-zinc-500 font-normal">Loading…</span>
-                        ) : streak === 0 ? (
-                          <span className="text-zinc-400 font-normal">No check-ins yet</span>
-                        ) : (
-                          <>
-                            {streak}{" "}
-                            <span className="font-normal text-zinc-400">
-                              {streak === 1 ? "month" : "months"} in a row
-                            </span>
-                          </>
-                        )}
-                      </p>
-                    </div>
                   </div>
 
                   {/* Sign out */}
@@ -139,7 +138,7 @@ export default function Navbar() {
                     <button
                       id="navbar-signout-button"
                       onClick={() => signOut({ callbackUrl: "/" })}
-                      className="w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-zinc-400 hover:text-red-400 hover:bg-red-500/10 transition-colors duration-150"
+                      className="w-full flex items-center gap-2.5 rounded-full px-3 py-2 text-sm font-medium text-ink hover:text-loss hover:bg-loss-soft transition-colors duration-150"
                     >
                       <LogOut className="h-4 w-4" />
                       Sign Out
@@ -153,8 +152,10 @@ export default function Navbar() {
           {/* Mobile toggle */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="rounded-lg p-2 text-zinc-300 transition-colors duration-300 hover:bg-zinc-800 hover:text-white md:hidden"
-            aria-label="Toggle menu"
+            className="flex size-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-surface-sunken md:hidden"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -163,13 +164,13 @@ export default function Navbar() {
 
       {/* Mobile dropdown */}
       {mobileOpen && (
-        <div className="border-t border-zinc-800 bg-zinc-950 px-6 pb-4 md:hidden">
+        <div id="mobile-menu" className="border-t border-line bg-canvas px-6 pb-4 md:hidden">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               onClick={() => setMobileOpen(false)}
-              className="block rounded-lg px-4 py-3 text-sm font-medium text-zinc-300 transition-colors hover:text-white hover:bg-zinc-800/60"
+              className="block rounded-full px-4 py-3 font-display font-medium text-ink transition-colors hover:bg-surface-sunken"
             >
               {link.label}
             </Link>
@@ -180,7 +181,7 @@ export default function Navbar() {
             <Link
               href="/auth/signin"
               onClick={() => setMobileOpen(false)}
-              className="mt-2 flex items-center gap-2 rounded-lg px-4 py-3 text-sm font-medium text-emerald-400 hover:text-emerald-300 hover:bg-zinc-800/60 transition-colors"
+              className="mt-2 flex items-center gap-2 rounded-full px-4 py-3 font-display font-medium text-ink hover:bg-surface-sunken transition-colors"
             >
               <LogIn className="h-4 w-4" />
               Sign In
@@ -190,7 +191,7 @@ export default function Navbar() {
           {isAuthenticated && (
             <button
               onClick={() => signOut({ callbackUrl: "/" })}
-              className="mt-2 w-full flex items-center gap-2 rounded-lg px-4 py-3 text-sm font-medium text-zinc-400 hover:text-red-400 hover:bg-red-500/10 transition-colors"
+              className="mt-2 w-full flex items-center gap-2 rounded-full px-4 py-3 font-display font-medium text-ink hover:text-loss hover:bg-loss-soft transition-colors"
             >
               <LogOut className="h-4 w-4" />
               Sign Out
