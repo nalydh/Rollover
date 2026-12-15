@@ -46,7 +46,6 @@ function StrengthHint({ password }: { password: string }) {
 export default function RegisterPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [agreed, setAgreed] = useState(false);
   const [optIn, setOptIn] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -66,19 +65,18 @@ export default function RegisterPage() {
   // Errors only show once the user has tried to submit.
   const emailError = submitted && !/^\S+@\S+\.\S+$/.test(email.trim()) ? "Enter the email you'd like to use." : null;
   const passwordError = submitted && !passwordValid(password) ? "Your password needs a few more characters." : null;
-  const termsError = submitted && !agreed;
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setSubmitted(true);
     setError(null);
-    if (!/^\S+@\S+\.\S+$/.test(email.trim()) || !passwordValid(password) || !agreed) return;
+    if (!/^\S+@\S+\.\S+$/.test(email.trim()) || !passwordValid(password)) return;
     setLoading(true);
     try {
       const res = await fetch(`${API_BASE}/auth/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email.trim(), password, marketing_emails_enabled: optIn }),
+        body: JSON.stringify({ email: email.trim(), password, marketing_emails_enabled: optIn, terms_accepted: true }),
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
@@ -100,13 +98,10 @@ export default function RegisterPage() {
   }
 
   async function handleGoogle() {
-    if (!agreed) {
-      setSubmitted(true);
-      setError("Tick that you agree to the Terms and Privacy policy first.");
-      return;
-    }
     setGoogleLoading(true);
+    // The page says continuing means agreeing to the Terms; the server records it.
     document.cookie = `marketing_consent=${optIn}; path=/; max-age=3600; samesite=lax`;
+    document.cookie = "terms_accepted=true; path=/; max-age=3600; samesite=lax";
     await signIn("google", { callbackUrl: "/welcome" });
   }
 
@@ -176,29 +171,26 @@ export default function RegisterPage() {
               error={passwordError}
               hint={<StrengthHint password={password} />}
             />
-            <div className="flex flex-col gap-2.5">
-              <CheckRow checked={agreed} onChange={setAgreed} error={termsError}>
-                I agree to the{" "}
-                <Link href="/terms" target="_blank" className="underline underline-offset-4">
-                  Terms
-                </Link>{" "}
-                and{" "}
-                <Link href="/privacy" target="_blank" className="underline underline-offset-4">
-                  Privacy policy
-                </Link>
-                .
-              </CheckRow>
-              {termsError && <p className="pl-8 text-body-sm text-loss">Tick this to create your account.</p>}
-              <CheckRow checked={optIn} onChange={setOptIn}>
-                Send me the odd tip and birthday note by email. Optional, and you can stop any time.
-              </CheckRow>
-            </div>
+            <CheckRow checked={optIn} onChange={setOptIn}>
+              Send me the odd tip and birthday note by email. Optional, and you can stop any time.
+            </CheckRow>
             <SubmitButton loading={loading}>
               Create account
               <ArrowRight className="size-5" aria-hidden="true" />
             </SubmitButton>
           </form>
-          <p className="mt-4 text-center text-body-sm text-ink-muted">
+          <p className="mt-4 text-center text-[13px] leading-5 text-ink-muted">
+            By continuing, you agree to our{" "}
+            <Link href="/terms" target="_blank" className="underline underline-offset-4 hover:text-ink">
+              Terms
+            </Link>{" "}
+            and{" "}
+            <Link href="/privacy" target="_blank" className="underline underline-offset-4 hover:text-ink">
+              Privacy policy
+            </Link>
+            .
+          </p>
+          <p className="mt-3 text-center text-body-sm text-ink-muted">
             Already have an account?{" "}
             <Link href="/auth/signin" className="font-medium text-ink underline underline-offset-4">
               Log in

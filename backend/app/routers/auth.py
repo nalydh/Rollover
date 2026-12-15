@@ -44,6 +44,9 @@ class RegisterRequest(BaseModel):
     name: Optional[str] = None
     # Separate, unticked opt-in for tips and birthday notes (Spam Act 2003).
     marketing_emails_enabled: bool = False
+    # Sent by the sign up page, which states that continuing means agreeing
+    # to the Terms and Privacy policy. Stored on the user as terms_accepted_at.
+    terms_accepted: bool = False
 
     @field_validator("email")
     @classmethod
@@ -68,6 +71,8 @@ class GoogleLoginRequest(BaseModel):
     # never from client-supplied email/name/google_id fields.
     id_token: str
     marketing_emails_enabled: bool = False
+    # True when Google was chosen on the sign up page (see RegisterRequest).
+    terms_accepted: bool = False
 
 
 class ForgotPasswordRequest(BaseModel):
@@ -194,6 +199,7 @@ def register(request: Request, req: RegisterRequest, session: Session = Depends(
         email_verified=False,
         marketing_emails_enabled=req.marketing_emails_enabled,
         celebration_emails_enabled=req.marketing_emails_enabled,
+        terms_accepted_at=datetime.utcnow() if req.terms_accepted else None,
     )
     session.add(user)
     session.commit()
@@ -272,6 +278,7 @@ def google_signin(req: GoogleLoginRequest, session: Session = Depends(get_sessio
                 google_id=google_id,
                 email_verified=email_is_verified,
                 marketing_emails_enabled=req.marketing_emails_enabled,
+                terms_accepted_at=datetime.utcnow() if req.terms_accepted else None,
             )
             session.add(user)
 

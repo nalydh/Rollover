@@ -74,10 +74,12 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       if (!account.id_token) return false;
 
       let marketingConsent = false;
+      let termsAccepted = false;
       try {
         const { cookies } = await import("next/headers");
         const cookieStore = await cookies();
         marketingConsent = cookieStore.get("marketing_consent")?.value === "true";
+        termsAccepted = cookieStore.get("terms_accepted")?.value === "true";
       } catch {}
 
       try {
@@ -87,6 +89,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           body: JSON.stringify({
             id_token: account.id_token,
             marketing_emails_enabled: marketingConsent,
+            terms_accepted: termsAccepted,
           }),
         });
         if (!res.ok) {

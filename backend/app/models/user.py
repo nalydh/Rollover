@@ -19,3 +19,7 @@ class User(SQLModel, table=True):
     avatar: Optional[str] = Field(default=None, max_length=500)
     # Separate, unticked opt-in for birthday and anniversary emails (Spam Act 2003).
     celebration_emails_enabled: bool = Field(default=False)
+    # When the person agreed to the Terms and Privacy policy at sign up
+    # ("By continuing, you agree to..." under the sign up buttons). Null for
+    # accounts made before this was recorded.
+    terms_accepted_at: Optional[datetime] = None

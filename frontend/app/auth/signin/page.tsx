@@ -85,6 +85,7 @@ export default function SignInPage() {
     setGoogleLoading(true);
     rememberDevice(keep);
     document.cookie = "marketing_consent=false; path=/; max-age=3600; samesite=lax";
+    document.cookie = "terms_accepted=false; path=/; max-age=0; samesite=lax";
     await signIn("google", { callbackUrl: "/welcome" });
   }
 
