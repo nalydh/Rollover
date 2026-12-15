@@ -104,17 +104,19 @@ function SelectField({
   onChange,
   children,
   className,
+  hideLabel = false,
 }: {
   label: string;
   value: string;
   onChange: (v: string) => void;
   children: React.ReactNode;
   className?: string;
+  hideLabel?: boolean;
 }) {
   const id = React.useId();
   return (
     <div className={cn("flex min-w-0 flex-col gap-2", className)}>
-      <label htmlFor={id} className="pl-1 text-label text-ink-muted">
+      <label htmlFor={id} className={hideLabel ? "sr-only" : "pl-1 text-label text-ink-muted"}>
         {label}
       </label>
       <select
@@ -320,9 +322,10 @@ export default function WelcomePage() {
               <>
                 <h2 className="font-display text-heading text-ink">About you</h2>
                 <Field label="First name" value={firstName} onChange={(e) => setFirstName(e.target.value)} autoComplete="given-name" />
-                <div className="flex flex-col gap-2">
+                <fieldset className="flex flex-col gap-2">
+                  <legend className="mb-2 pl-1 text-label text-ink-muted">Date of birth</legend>
                   <div className="grid grid-cols-[1fr_2fr_1.4fr] gap-3">
-                    <SelectField label="Birthday: day" value={bDay} onChange={setBDay}>
+                    <SelectField label="Day" hideLabel value={bDay} onChange={setBDay}>
                       <option value="">Day</option>
                       {Array.from({ length: 31 }, (_, i) => (
                         <option key={i + 1} value={i + 1}>
@@ -330,7 +333,7 @@ export default function WelcomePage() {
                         </option>
                       ))}
                     </SelectField>
-                    <SelectField label="Month" value={bMonth} onChange={setBMonth}>
+                    <SelectField label="Month" hideLabel value={bMonth} onChange={setBMonth}>
                       <option value="">Month</option>
                       {MONTHS.map((m, i) => (
                         <option key={m} value={i + 1}>
@@ -338,7 +341,7 @@ export default function WelcomePage() {
                         </option>
                       ))}
                     </SelectField>
-                    <SelectField label="Year" value={bYear} onChange={setBYear}>
+                    <SelectField label="Year" hideLabel value={bYear} onChange={setBYear}>
                       <option value="">Year</option>
                       {Array.from({ length: 80 }, (_, i) => thisYear - 13 - i).map((y) => (
                         <option key={y} value={y}>
@@ -347,27 +350,12 @@ export default function WelcomePage() {
                       ))}
                     </SelectField>
                   </div>
-                  <p className="pl-1 text-caption font-normal text-ink-muted">
-                    Your birthday gives your exact age for forecasts. It's never shared, and you can remove it any time.
-                  </p>
                   {bDay && bMonth && bYear && birthday === null && (
                     <p role="alert" className="pl-1 text-caption font-normal text-loss">
                       That date doesn't exist. Check the day and month.
                     </p>
                   )}
-                </div>
-                <label className="flex cursor-pointer items-start gap-3 rounded-[20px] bg-surface-sunken p-4">
-                  <input
-                    type="checkbox"
-                    checked={celebrate}
-                    onChange={(e) => setCelebrate(e.target.checked)}
-                    className="mt-0.5 size-5 accent-[#1c1c1c]"
-                  />
-                  <span className="text-body-sm text-ink">
-                    Email me on my birthday and my Rollover anniversary.
-                    <span className="block text-ink-muted">Optional. You can unsubscribe from any email.</span>
-                  </span>
-                </label>
+                </fieldset>
               </>
             )}
 
