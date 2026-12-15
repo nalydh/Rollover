@@ -8,7 +8,9 @@ class Preference(SQLModel, table=True):
   needs_pct: float
   wants_pct: float
   savings_pct: float
+  # The user's weekly check-in day. (Named before the weekly check-in existed.)
   week_starts_on: str = Field(default="Monday")
+  check_in_time: str = Field(default="18:00")
   income_type: str = Field(default="Salary")
   salary_amount: float | None = None
   salary_frequency: str | None = None

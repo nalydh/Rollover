@@ -69,6 +69,9 @@ Note: the backend still has `ai_tokens`; it is shown to users as coins/tickets.
 - Keep `IncomeEvent` and `NetWorthSnapshot` while moving to weekly `AccountBalance`
   history; derive monthly snapshots from weekly balances.
 - Format money with the `money()` helper; never hand-build currency strings.
+- The weekly check-in lives in `backend/app/routers/checkins.py`; its pure logic (week
+  window, streak, inferred spend, insight of the week) is in `backend/app/checkin_logic.py`
+  with tests in `backend/tests/`. Spend is never entered, only inferred from balances.
 - Backlog: [docs/jira/rollover-backlog.csv](docs/jira/rollover-backlog.csv).
 
 ## Known leftovers from the StuFin era

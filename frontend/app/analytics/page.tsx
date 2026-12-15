@@ -31,7 +31,7 @@ const TIP_STYLE     = { borderRadius: "8px", border: "none", boxShadow: "0 4px 1
 
 const AI_PROMPTS = [
   { icon: <TrendingUp className="w-3.5 h-3.5" />, text: "How is my net worth trending?" },
-  { icon: <PiggyBank className="w-3.5 h-3.5" />,  text: "Am I saving enough each month?" },
+  { icon: <PiggyBank className="w-3.5 h-3.5" />,  text: "Am I keeping enough of my pay?" },
   { icon: <ShoppingCart className="w-3.5 h-3.5" />, text: "Is my savings rate improving?" },
 ];
 
@@ -288,7 +288,7 @@ export default function AnalyticsPage() {
                   title="About Net Worth"
                   lines={[
                     { color: "#7a70d6", label: "Value", desc: "Total assets minus total liabilities" },
-                    { color: "#a3a39e", label: "History", desc: "One snapshot locked in per month at check-in" },
+                    { color: "#a3a39e", label: "History", desc: "One point per month, taken from your weekly check-ins" },
                     { color: "#a3a39e", label: "Now", desc: "Live reading from your current account & asset balances" },
                   ]}
                 />

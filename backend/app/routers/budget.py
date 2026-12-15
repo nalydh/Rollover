@@ -21,6 +21,7 @@ class PreferenceUpdate(BaseModel):
     wants_pct: float | None = None
     savings_pct: float | None = None
     week_starts_on: str | None = None
+    check_in_time: str | None = None
     income_type: str | None = None
     salary_amount: float | None = None
     salary_frequency: str | None = None
@@ -53,7 +54,7 @@ def insert_preference(
         if existing:
             for field in (
                 "strategy_name", "needs_pct", "wants_pct", "savings_pct",
-                "week_starts_on", "income_type", "salary_amount",
+                "week_starts_on", "check_in_time", "income_type", "salary_amount",
                 "salary_frequency", "tutorial_completed",
             ):
                 setattr(existing, field, getattr(data, field))
@@ -132,6 +133,8 @@ def update_preference(
             pref.savings_pct = data.savings_pct
         if data.week_starts_on is not None:
             pref.week_starts_on = data.week_starts_on
+        if data.check_in_time is not None:
+            pref.check_in_time = data.check_in_time
         if data.income_type is not None:
             pref.income_type = data.income_type
         if data.salary_amount is not None:

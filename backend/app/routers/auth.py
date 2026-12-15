@@ -42,7 +42,11 @@ class RegisterRequest(BaseModel):
     email: EmailStr
     password: str
     name: Optional[str] = None
+    # Separate, unticked opt-in for tips and birthday notes (Spam Act 2003).
     marketing_emails_enabled: bool = False
+    # Sent by the sign up page, which states that continuing means agreeing
+    # to the Terms and Privacy policy. Stored on the user as terms_accepted_at.
+    terms_accepted: bool = False
 
     @field_validator("email")
     @classmethod
@@ -67,6 +71,9 @@ class GoogleLoginRequest(BaseModel):
     # never from client-supplied email/name/google_id fields.
     id_token: str
     marketing_emails_enabled: bool = False
+    # True when Google was chosen on the sign up or log in page, which both say
+    # continuing means agreeing to the Terms. Only saved on a new account.
+    terms_accepted: bool = False
 
 
 class ForgotPasswordRequest(BaseModel):
@@ -166,6 +173,14 @@ def _validate_password(password: str) -> str | None:
 
 # ── Endpoints ────────────────────────────────────────────────────
 
+@router.get("/next-member-number")
+def next_member_number(session: Session = Depends(get_session)):
+    """Member numbers follow sign-up order. The sign-up page shows the next
+    one ("Join now and you're member No. 1,284")."""
+    count = session.exec(select(func.count()).select_from(User)).one()
+    return {"next": int(count) + 1}
+
+
 @router.post("/register")
 @limiter.limit("5/minute")
 def register(request: Request, req: RegisterRequest, session: Session = Depends(get_session)):
@@ -184,6 +199,8 @@ def register(request: Request, req: RegisterRequest, session: Session = Depends(
         hashed_password=hash_password(req.password),
         email_verified=False,
         marketing_emails_enabled=req.marketing_emails_enabled,
+        celebration_emails_enabled=req.marketing_emails_enabled,
+        terms_accepted_at=datetime.utcnow() if req.terms_accepted else None,
     )
     session.add(user)
     session.commit()
@@ -262,6 +279,7 @@ def google_signin(req: GoogleLoginRequest, session: Session = Depends(get_sessio
                 google_id=google_id,
                 email_verified=email_is_verified,
                 marketing_emails_enabled=req.marketing_emails_enabled,
+                terms_accepted_at=datetime.utcnow() if req.terms_accepted else None,
             )
             session.add(user)
 

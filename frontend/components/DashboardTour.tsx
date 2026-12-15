@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { Star } from "lucide-react";
 import { Joyride, EVENTS, STATUS } from "react-joyride";
 import { useAuthFetch } from "@/hooks/useAuthFetch";
 
@@ -63,51 +62,37 @@ export default function DashboardTour({ run, onFinish }: DashboardTourProps) {
     {
       target: "body",
       placement: "center",
-      title: <span className="flex items-center gap-2">Welcome to Rollover! <Star className="w-5 h-5 text-gain fill-gain" /></span>,
+      title: "Welcome to Rollover",
       content:
-        "Consistent tracking is the key to financial success. Ideally every payday (or whenever you decide to process your finances), you'll start here by entering your net income.",
+        "Once a week you type in your balances. Rollover works out the rest, then you get on with your week.",
     },
     {
-      target: "#tour-budget-splitter",
-      title: "Your Financial Compass",
+      target: "#tour-this-week",
+      title: "Your weekly check-in",
       content:
-        "This tool automatically splits your income into three designated wallets. Giving every dollar a purpose helps you manage your cash flow effortlessly.",
-      placement: "right",
+        "This card shows when your check-in is due. Balances come pre-filled from last week, so most check-ins take a minute or two. Weeks with no pay still count.",
+      placement: "left",
     },
     {
-      target: "#tour-budget-items",
-      title: "Automate Your Fixed Costs",
+      target: "#tour-net-worth",
+      title: "Net worth and cash you can use",
       content:
-        "Expand each wallet to add your regular fixed expenses — e.g. Needs include rent/fuel, Wants include subscriptions, Savings include automated investing or emergency fund. These are automatically deducted from your weekly budget.",
-      placement: "right",
-    },
-    {
-      target: "#tour-budget-settings",
-      title: "Adapt on the Fly",
-      content:
-        "Need to restructure? Tap settings to adjust your core budget splits or income details as your financial situation evolves over time.",
+        "Net worth is everything you own minus what you owe. Cash you can use is shown in weeks of your usual spend, so you know how long you're covered.",
       placement: "bottom",
     },
     {
-      target: "#tour-submit-button",
-      title: "Lock it In",
+      target: "#tour-account-ledger",
+      title: "Your accounts",
       content:
-        "Submit your net income every week to log your cash allocation. This ensures you stay perfectly disciplined from paycheck to paycheck.",
+        "Add or rename accounts here: everyday, savings, investments and debts like HECS. Your check-in asks for each one's balance.",
       placement: "top",
     },
     {
-      target: "#tour-account-ledger",
-      title: "Track Your Liquidity",
-      content:
-        "Record your individual financial accounts (spending, savings, investments) alongside short-term liabilities (like credit cards or HECS) to cleanly monitor your active cash pool.",
-      placement: "left",
-    },
-    {
       target: "#tour-asset-ledger",
-      title: "Build Your Net Worth",
+      title: "Your collection",
       content:
-        "Inventory your liquid assets and larger investments here. Monitoring total market value gives you a remarkably clear picture of your true financial health.",
-      placement: "left",
+        "Track cards, sealed product or anything else you own: what you paid, what it's worth, and your profit or loss. Revalued monthly, not weekly.",
+      placement: "top",
     },
   ]);
 
