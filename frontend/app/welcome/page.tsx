@@ -320,7 +320,7 @@ export default function WelcomePage() {
                   <Field label="First name" value={firstName} onChange={(e) => setFirstName(e.target.value)} autoComplete="given-name" />
                   <fieldset className="flex flex-col gap-2">
                     <legend className="mb-2 pl-1 text-label text-ink-muted">Date of birth</legend>
-                    <div className="grid grid-cols-[5.5rem_minmax(0,1fr)_6.5rem] gap-3">
+                    <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-3 sm:grid-cols-[5.5rem_minmax(0,1fr)_6.5rem]">
                       <SelectField label="Day" hideLabel value={bDay} onChange={setBDay}>
                         <option value="">Day</option>
                         {Array.from({ length: 31 }, (_, i) => (
@@ -337,7 +337,7 @@ export default function WelcomePage() {
                           </option>
                         ))}
                       </SelectField>
-                      <SelectField label="Year" hideLabel value={bYear} onChange={setBYear}>
+                      <SelectField label="Year" hideLabel className="col-span-2 sm:col-span-1" value={bYear} onChange={setBYear}>
                         <option value="">Year</option>
                         {Array.from({ length: 80 }, (_, i) => thisYear - 13 - i).map((y) => (
                           <option key={y} value={y}>
