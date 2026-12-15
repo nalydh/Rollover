@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
+import { NativeSelect } from "@/components/ui/native-select";
 import { useAuthFetch } from "@/hooks/useAuthFetch";
 import { CONDITION_LABEL, ITEM_TYPES, type Condition } from "@/lib/collection";
 import { cn } from "@/lib/utils";
@@ -17,9 +18,9 @@ function Select({ label, value, onChange, children }: { label: string; value: st
   return (
     <label className="flex min-w-0 flex-col gap-2">
       <span className="pl-1 text-label text-ink-muted">{label}</span>
-      <select value={value} onChange={(e) => onChange(e.target.value)} className="h-control rounded-full border border-control-edge bg-surface px-5 text-body text-ink">
+      <NativeSelect value={value} onChange={(e) => onChange(e.target.value)}>
         {children}
-      </select>
+      </NativeSelect>
     </label>
   );
 }

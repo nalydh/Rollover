@@ -6,6 +6,7 @@ import { useSession } from "next-auth/react";
 import { ArrowLeft, ArrowRight, Check, Loader2, Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
+import { NativeSelect } from "@/components/ui/native-select";
 import { Wordmark } from "@/components/ui/wordmark";
 import { AvatarCard } from "@/components/avatar/AvatarCard";
 import {
@@ -25,11 +26,11 @@ import { cn } from "@/lib/utils";
 
 /*
 Setup wizard. Runs once after sign-up and ends at the first check-in.
-Seven short steps, each with a sensible default, aiming for setup to first
+Six short steps, each with a sensible default, aiming for setup to first
 check-in in under 5 minutes. The sidebar is a welcome, not a pitch.
 */
 
-const STEPS = ["About you", "Avatar", "Pay", "Accounts", "Split", "Check-in day", "Ready"] as const;
+const STEPS = ["Make it yours", "Pay", "Accounts", "Split", "Check-in day", "Ready"] as const;
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
@@ -119,14 +120,9 @@ function SelectField({
       <label htmlFor={id} className={hideLabel ? "sr-only" : "pl-1 text-label text-ink-muted"}>
         {label}
       </label>
-      <select
-        id={id}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        className="h-control w-full rounded-full border border-control-edge bg-surface px-5 text-body text-ink"
-      >
+      <NativeSelect id={id} value={value} onChange={(e) => onChange(e.target.value)}>
         {children}
-      </select>
+      </NativeSelect>
     </div>
   );
 }
@@ -191,7 +187,6 @@ export default function WelcomePage() {
 
   const canContinue = [
     firstName.trim().length > 0 && birthday !== null,
-    true,
     true,
     accountsValid,
     true,
@@ -319,50 +314,44 @@ export default function WelcomePage() {
             </p>
 
             {step === 0 && (
-              <>
-                <h2 className="font-display text-heading text-ink">About you</h2>
-                <Field label="First name" value={firstName} onChange={(e) => setFirstName(e.target.value)} autoComplete="given-name" />
-                <fieldset className="flex flex-col gap-2">
-                  <legend className="mb-2 pl-1 text-label text-ink-muted">Date of birth</legend>
-                  <div className="grid grid-cols-[1fr_2fr_1.4fr] gap-3">
-                    <SelectField label="Day" hideLabel value={bDay} onChange={setBDay}>
-                      <option value="">Day</option>
-                      {Array.from({ length: 31 }, (_, i) => (
-                        <option key={i + 1} value={i + 1}>
-                          {i + 1}
-                        </option>
-                      ))}
-                    </SelectField>
-                    <SelectField label="Month" hideLabel value={bMonth} onChange={setBMonth}>
-                      <option value="">Month</option>
-                      {MONTHS.map((m, i) => (
-                        <option key={m} value={i + 1}>
-                          {m}
-                        </option>
-                      ))}
-                    </SelectField>
-                    <SelectField label="Year" hideLabel value={bYear} onChange={setBYear}>
-                      <option value="">Year</option>
-                      {Array.from({ length: 80 }, (_, i) => thisYear - 13 - i).map((y) => (
-                        <option key={y} value={y}>
-                          {y}
-                        </option>
-                      ))}
-                    </SelectField>
-                  </div>
-                  {bDay && bMonth && bYear && birthday === null && (
-                    <p role="alert" className="pl-1 text-caption font-normal text-loss">
-                      That date doesn't exist. Check the day and month.
-                    </p>
-                  )}
-                </fieldset>
-              </>
-            )}
-
-            {step === 1 && (
               <div className="grid gap-8 lg:grid-cols-[1fr_260px]">
                 <div className="flex flex-col gap-5">
-                  <h2 className="font-display text-heading text-ink">Make your avatar</h2>
+                  <h2 className="font-display text-heading text-ink">Make it yours</h2>
+                  <Field label="First name" value={firstName} onChange={(e) => setFirstName(e.target.value)} autoComplete="given-name" />
+                  <fieldset className="flex flex-col gap-2">
+                    <legend className="mb-2 pl-1 text-label text-ink-muted">Date of birth</legend>
+                    <div className="grid grid-cols-[1fr_2fr_1.4fr] gap-3">
+                      <SelectField label="Day" hideLabel value={bDay} onChange={setBDay}>
+                        <option value="">Day</option>
+                        {Array.from({ length: 31 }, (_, i) => (
+                          <option key={i + 1} value={i + 1}>
+                            {i + 1}
+                          </option>
+                        ))}
+                      </SelectField>
+                      <SelectField label="Month" hideLabel value={bMonth} onChange={setBMonth}>
+                        <option value="">Month</option>
+                        {MONTHS.map((m, i) => (
+                          <option key={m} value={i + 1}>
+                            {m}
+                          </option>
+                        ))}
+                      </SelectField>
+                      <SelectField label="Year" hideLabel value={bYear} onChange={setBYear}>
+                        <option value="">Year</option>
+                        {Array.from({ length: 80 }, (_, i) => thisYear - 13 - i).map((y) => (
+                          <option key={y} value={y}>
+                            {y}
+                          </option>
+                        ))}
+                      </SelectField>
+                    </div>
+                    {bDay && bMonth && bYear && birthday === null && (
+                      <p role="alert" className="pl-1 text-caption font-normal text-loss">
+                        That date doesn't exist. Check the day and month.
+                      </p>
+                    )}
+                  </fieldset>
                   <Group label="Style">
                     {(["male", "female"] as AvatarBody[]).map((b) => (
                       <Choice key={b} selected={avatar.body === b} onClick={() => setAvatarPart("body", b)} className="h-10">
@@ -420,11 +409,13 @@ export default function WelcomePage() {
                     ))}
                   </Group>
                 </div>
-                <AvatarCard config={avatar} name={name} />
+                <div className="lg:sticky lg:top-6 lg:self-start">
+                  <AvatarCard config={avatar} name={name} />
+                </div>
               </div>
             )}
 
-            {step === 2 && (
+            {step === 1 && (
               <>
                 <h2 className="font-display text-heading text-ink">How are you paid?</h2>
                 <div className="grid gap-3 sm:grid-cols-2">
@@ -457,7 +448,7 @@ export default function WelcomePage() {
               </>
             )}
 
-            {step === 3 && (
+            {step === 2 && (
               <>
                 <div>
                   <h2 className="font-display text-heading text-ink">Your accounts</h2>
@@ -527,7 +518,7 @@ export default function WelcomePage() {
               </>
             )}
 
-            {step === 4 && (
+            {step === 3 && (
               <>
                 <div>
                   <h2 className="font-display text-heading text-ink">How should your pay be split?</h2>
@@ -563,7 +554,7 @@ export default function WelcomePage() {
               </>
             )}
 
-            {step === 5 && (
+            {step === 4 && (
               <>
                 <div>
                   <h2 className="font-display text-heading text-ink">When will you check in?</h2>
@@ -586,7 +577,7 @@ export default function WelcomePage() {
               </>
             )}
 
-            {step === 6 && (
+            {step === 5 && (
               <>
                 <h2 className="font-display text-heading text-ink">You're ready{name ? `, ${name}` : ""}.</h2>
                 <p className="text-body text-ink-muted">

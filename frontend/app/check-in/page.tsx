@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Loader2, Plus, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { NativeSelect } from "@/components/ui/native-select";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { StreakBadge } from "@/components/ui/streak-badge";
@@ -268,16 +269,11 @@ export default function CheckInPage() {
               <label htmlFor="new-category" className="pl-1 text-label text-ink-muted">
                 Type
               </label>
-              <select
-                id="new-category"
-                value={newCategory}
-                onChange={(e) => setNewCategory(e.target.value as Category)}
-                className="h-control rounded-full border border-control-edge bg-surface px-5 text-body text-ink"
-              >
+              <NativeSelect id="new-category" value={newCategory} onChange={(e) => setNewCategory(e.target.value as Category)}>
                 <option value="Cash">Cash</option>
                 <option value="Investment">Investment</option>
                 <option value="Liability">Debt</option>
-              </select>
+              </NativeSelect>
             </div>
             <div className="flex gap-2">
               <Button variant="outline" onClick={() => setAdding(false)}>
