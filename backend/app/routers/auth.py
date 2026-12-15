@@ -71,7 +71,8 @@ class GoogleLoginRequest(BaseModel):
     # never from client-supplied email/name/google_id fields.
     id_token: str
     marketing_emails_enabled: bool = False
-    # True when Google was chosen on the sign up page (see RegisterRequest).
+    # True when Google was chosen on the sign up or log in page, which both say
+    # continuing means agreeing to the Terms. Only saved on a new account.
     terms_accepted: bool = False
 
 

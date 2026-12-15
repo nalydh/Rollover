@@ -85,7 +85,8 @@ export default function SignInPage() {
     setGoogleLoading(true);
     rememberDevice(keep);
     document.cookie = "marketing_consent=false; path=/; max-age=3600; samesite=lax";
-    document.cookie = "terms_accepted=false; path=/; max-age=0; samesite=lax";
+    // The page says continuing means agreeing to the Terms; a new Google account records it.
+    document.cookie = "terms_accepted=true; path=/; max-age=3600; samesite=lax";
     await signIn("google", { callbackUrl: "/welcome" });
   }
 
@@ -152,7 +153,18 @@ export default function SignInPage() {
           <ArrowRight className="size-5" aria-hidden="true" />
         </SubmitButton>
       </form>
-      <p className="mt-4 text-center text-body-sm text-ink-muted">
+      <p className="mt-4 text-center text-[13px] leading-5 text-ink-muted">
+        By continuing, you agree to our{" "}
+        <Link href="/terms" target="_blank" className="underline underline-offset-4 hover:text-ink">
+          Terms
+        </Link>{" "}
+        and{" "}
+        <Link href="/privacy" target="_blank" className="underline underline-offset-4 hover:text-ink">
+          Privacy policy
+        </Link>
+        .
+      </p>
+      <p className="mt-3 text-center text-body-sm text-ink-muted">
         New to Rollover?{" "}
         <Link href="/auth/register" className="font-medium text-ink underline underline-offset-4">
           Create an account
