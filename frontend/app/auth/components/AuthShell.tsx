@@ -103,11 +103,11 @@ export function AuthToggle({ active }: { active: "signup" | "login" }) {
   );
 }
 
-export function AuthHeading({ title, sub }: { title: string; sub: string }) {
+export function AuthHeading({ title, sub }: { title: string; sub?: string }) {
   return (
     <div className="mb-4 tall:mb-5">
       <h2 className="font-display text-[30px] font-bold leading-[34px] tall:text-[34px] tall:leading-[38px] tracking-[-0.03em] text-ink">{title}</h2>
-      <p className="mt-1.5 text-body-sm text-ink-muted">{sub}</p>
+      {sub && <p className="mt-1.5 text-body-sm text-ink-muted">{sub}</p>}
     </div>
   );
 }

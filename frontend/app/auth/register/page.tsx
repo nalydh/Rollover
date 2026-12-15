@@ -154,7 +154,7 @@ export default function RegisterPage() {
       ) : (
         <>
           <AuthToggle active="signup" />
-          <AuthHeading title="Create your account" sub="Free. Takes about a minute, then a short setup." />
+          <AuthHeading title="Create your account" />
           {error && <Notice tone="error">{error}</Notice>}
           <GoogleButton label="Sign up with Google" loading={googleLoading} onClick={handleGoogle} />
           <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">

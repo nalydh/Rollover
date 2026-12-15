@@ -106,7 +106,7 @@ export default function SignInPage() {
       art={<LogInScene />}
     >
       <AuthToggle active="login" />
-      <AuthHeading title="Welcome back" sub="Log in to check in for the week." />
+      <AuthHeading title="Welcome back" />
 
       {info && <Notice tone="info">{info}</Notice>}
       {error && <Notice tone="error">{error}</Notice>}
