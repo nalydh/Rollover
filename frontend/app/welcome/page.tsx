@@ -283,7 +283,7 @@ export default function WelcomePage() {
               </h1>
               <p className="mt-3 text-body text-on-night-muted">A few quick questions, then your first check-in.</p>
             </div>
-            <ol className="flex flex-col gap-3" aria-label="Setup steps">
+            <ol className="hidden flex-col gap-3 md:flex" aria-label="Setup steps">
               {STEPS.map((label, i) => (
                 <li
                   key={label}
@@ -320,7 +320,7 @@ export default function WelcomePage() {
                   <Field label="First name" value={firstName} onChange={(e) => setFirstName(e.target.value)} autoComplete="given-name" />
                   <fieldset className="flex flex-col gap-2">
                     <legend className="mb-2 pl-1 text-label text-ink-muted">Date of birth</legend>
-                    <div className="grid grid-cols-[1fr_2fr_1.4fr] gap-3">
+                    <div className="grid grid-cols-[5.5rem_minmax(0,1fr)_6.5rem] gap-3">
                       <SelectField label="Day" hideLabel value={bDay} onChange={setBDay}>
                         <option value="">Day</option>
                         {Array.from({ length: 31 }, (_, i) => (

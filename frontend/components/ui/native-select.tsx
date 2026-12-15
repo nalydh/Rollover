@@ -14,7 +14,7 @@ export const NativeSelect = React.forwardRef<HTMLSelectElement, React.SelectHTML
         <select
           ref={ref}
           className={cn(
-            "h-control w-full appearance-none truncate rounded-full border border-control-edge bg-surface pl-5 pr-11 text-body text-ink",
+            "h-control w-full appearance-none truncate rounded-full border border-control-edge bg-surface pl-4 pr-10 text-body text-ink",
             className
           )}
           {...props}
@@ -22,7 +22,7 @@ export const NativeSelect = React.forwardRef<HTMLSelectElement, React.SelectHTML
           {children}
         </select>
         <ChevronDown
-          className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-ink-muted"
+          className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-muted"
           aria-hidden="true"
         />
       </div>
