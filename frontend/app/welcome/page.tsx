@@ -312,7 +312,7 @@ export default function WelcomePage() {
 
   return (
     <div className="min-h-dvh bg-canvas p-3 sm:p-4 md:flex md:items-center md:p-6">
-      <div className="mx-auto flex w-full max-w-6xl flex-col overflow-hidden rounded-shell bg-surface md:h-[min(880px,calc(100dvh-3rem))] md:flex-row">
+      <div className="mx-auto flex w-full max-w-6xl flex-col overflow-clip rounded-shell bg-surface md:h-[min(880px,calc(100dvh-3rem))] md:flex-row">
         {/* Sidebar: a welcome, not a pitch */}
         <aside className="flex shrink-0 flex-col justify-between gap-6 bg-night p-6 text-on-night md:w-[280px] md:gap-8 md:p-8">
           <div className="flex flex-col gap-8">
