@@ -446,7 +446,7 @@ export default function WelcomePage() {
                     />
                   </div>
                 </div>
-                <div className="lg:sticky lg:top-0 lg:self-start">
+                <div className="hidden lg:sticky lg:top-0 lg:block lg:self-start">
                   <AvatarCard config={avatar} name={name} />
                 </div>
               </div>
