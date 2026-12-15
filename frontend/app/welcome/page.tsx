@@ -10,6 +10,7 @@ import { NativeSelect } from "@/components/ui/native-select";
 import { Wordmark } from "@/components/ui/wordmark";
 import { AvatarCard } from "@/components/avatar/AvatarCard";
 import {
+  Avatar,
   DEFAULT_AVATAR,
   HAIR_BY_BODY,
   HAIR_COLOURS,
@@ -393,6 +394,10 @@ export default function WelcomePage() {
                   </fieldset>
                   <div className="flex flex-col gap-3" role="group" aria-label="Your look">
                     <span className="pl-1 text-label text-ink-muted">Your look</span>
+                    {/* On narrow screens the card sits below, so keep a live preview in view while flipping. */}
+                    <div className="sticky top-0 z-10 -mx-1 flex justify-center bg-surface py-2 lg:hidden">
+                      <Avatar config={avatar} className="size-32 rounded-[28px]" title={`${name || "Your"} avatar preview`} />
+                    </div>
                     <Stepper
                       label="Style"
                       options={(["male", "female"] as AvatarBody[]).map((b) => ({ id: b, label: b === "male" ? "Male" : "Female" }))}
