@@ -33,7 +33,7 @@ HAIR_BY_BODY = {"male": {"buzz", "side_part", "afro"}, "female": {"long", "short
 
 class Avatar(BaseModel):
     body: str = "male"
-    skin: str = "s3"
+    skin: str = "s4"
     hair: str = "side_part"
     hair_colour: str = "brown"
     blush: bool = True

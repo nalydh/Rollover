@@ -3,8 +3,8 @@ import * as React from "react";
 /*
 Avatar (Rollover, direction A: geometric).
 Flat shapes, no outlines, soft blush. The choice set is limited on purpose
-so every avatar looks consistent across devices: male or female, 7 skin
-tones, 3 hair styles each, 5 hair colours, blush on or off, and none,
+so every avatar looks consistent across devices: male or female, 5 skin
+tones (older saves may hold s3 or s5, which still render), 3 hair styles each, 5 hair colours, blush on or off, and none,
 beanie or glasses. No facial hair.
 */
 
@@ -25,7 +25,7 @@ export interface AvatarConfig {
 
 export const DEFAULT_AVATAR: AvatarConfig = {
   body: "male",
-  skin: "s3",
+  skin: "s4",
   hair: "side_part",
   hair_colour: "brown",
   blush: true,
@@ -41,6 +41,9 @@ export const SKIN_TONES: Record<AvatarSkin, string> = {
   s6: "#7e4b34",
   s7: "#583423",
 };
+
+/** The tones offered in the picker. s3 and s5 stay in SKIN_TONES so older saves still render. */
+export const SKIN_CHOICES: AvatarSkin[] = ["s1", "s2", "s4", "s6", "s7"];
 
 export const HAIR_COLOURS: Record<AvatarHairColour, string> = {
   black: "#2b2220",
@@ -86,11 +89,12 @@ function HairBack({ hair, colour }: { hair: AvatarHair; colour: string }) {
 function HairFront({ hair, colour }: { hair: AvatarHair; colour: string }) {
   switch (hair) {
     case "buzz":
-      return <path d="M36 56 Q35 31 60 31 Q85 31 84 56 Q83 45 60 43 Q37 45 36 56 Z" fill={colour} />;
+      // Arcs follow the head's own curve (r24 at 60,58) so the hair sits on it.
+      return <path d="M35.5 58 A24.5 24.5 0 0 1 84.5 58 Q83 46 60 43 Q37 46 35.5 58 Z" fill={colour} />;
     case "side_part":
       return (
         <path
-          d="M35 58 Q31 27 60 27 Q89 27 85 58 Q84 46 78 42 Q66 46 52 40 Q44 37 40 42 Q36 48 35 58 Z"
+          d="M35 59 A25 25 0 0 1 85 59 Q83 48 76 44 Q64 47 52 41 Q44 38 41 45 Q37 51 35 59 Z"
           fill={colour}
         />
       );
@@ -138,7 +142,7 @@ export function Avatar({ config, background = "#b8b0f4", shirt = "#d4f36b", titl
       <HairFront hair={config.hair} colour={hair} />
       {/* sheen on the hair */}
       {config.accessory !== "beanie" && (
-        <path d="M47 37 Q53 33 61 34" fill="none" stroke="#ffffff" strokeOpacity="0.35" strokeWidth="2.4" strokeLinecap="round" />
+        <path d="M47 38.5 Q53 35 61 35.5" fill="none" stroke="#ffffff" strokeOpacity="0.35" strokeWidth="2.4" strokeLinecap="round" />
       )}
       {/* face */}
       <ellipse cx="50.5" cy="62" rx="2.6" ry="3.6" fill={INK} />

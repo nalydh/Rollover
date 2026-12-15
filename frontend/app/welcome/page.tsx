@@ -13,12 +13,12 @@ import {
   DEFAULT_AVATAR,
   HAIR_BY_BODY,
   HAIR_COLOURS,
+  SKIN_CHOICES,
   SKIN_TONES,
   type AvatarAccessory,
   type AvatarBody,
   type AvatarConfig,
   type AvatarHairColour,
-  type AvatarSkin,
 } from "@/components/avatar/Avatar";
 import { useAuthFetch } from "@/hooks/useAuthFetch";
 import { formatTime, type Category, type Tag } from "@/lib/checkin";
@@ -271,10 +271,10 @@ export default function WelcomePage() {
   const name = firstName.trim();
 
   return (
-    <div className="min-h-screen bg-canvas p-4 md:p-8">
-      <div className="mx-auto flex min-h-[640px] w-full max-w-5xl flex-col overflow-hidden rounded-shell bg-surface md:flex-row">
+    <div className="min-h-dvh bg-canvas p-3 sm:p-4 md:flex md:items-center md:p-6">
+      <div className="mx-auto flex w-full max-w-6xl flex-col overflow-hidden rounded-shell bg-surface md:h-[min(880px,calc(100dvh-3rem))] md:flex-row">
         {/* Sidebar: a welcome, not a pitch */}
-        <aside className="flex flex-col justify-between gap-8 bg-night p-8 text-on-night md:w-[300px]">
+        <aside className="flex shrink-0 flex-col justify-between gap-6 bg-night p-6 text-on-night md:w-[280px] md:gap-8 md:p-8">
           <div className="flex flex-col gap-8">
             <Wordmark tone="night" />
             <div>
@@ -307,8 +307,8 @@ export default function WelcomePage() {
         </aside>
 
         {/* Step content */}
-        <main className="flex flex-1 flex-col justify-between gap-8 p-6 md:p-10">
-          <div className="flex flex-col gap-6">
+        <main className="flex min-h-0 flex-1 flex-col">
+          <div className="flex flex-1 flex-col gap-6 p-5 sm:p-6 md:overflow-y-auto md:p-10">
             <p className="font-display text-caption uppercase tracking-[0.12em] text-ink-muted">
               Step {step + 1} of {STEPS.length}
             </p>
@@ -360,7 +360,7 @@ export default function WelcomePage() {
                     ))}
                   </Group>
                   <Group label="Skin tone">
-                    {(Object.keys(SKIN_TONES) as AvatarSkin[]).map((s, i) => (
+                    {SKIN_CHOICES.map((s, i) => (
                       <button
                         key={s}
                         type="button"
@@ -398,18 +398,22 @@ export default function WelcomePage() {
                       />
                     ))}
                   </Group>
-                  <Group label="Extras">
-                    <Choice selected={avatar.blush} onClick={() => setAvatarPart("blush", !avatar.blush)} className="h-10">
-                      Blush
-                    </Choice>
+                  <Group label="Accessory">
                     {(["none", "beanie", "glasses"] as AvatarAccessory[]).map((acc) => (
                       <Choice key={acc} selected={avatar.accessory === acc} onClick={() => setAvatarPart("accessory", acc)} className="h-10">
-                        {acc === "none" ? "No accessory" : acc === "beanie" ? "Beanie" : "Glasses"}
+                        {acc === "none" ? "None" : acc === "beanie" ? "Beanie" : "Glasses"}
+                      </Choice>
+                    ))}
+                  </Group>
+                  <Group label="Blush">
+                    {[true, false].map((on) => (
+                      <Choice key={String(on)} selected={avatar.blush === on} onClick={() => setAvatarPart("blush", on)} className="h-10">
+                        {on ? "On" : "Off"}
                       </Choice>
                     ))}
                   </Group>
                 </div>
-                <div className="lg:sticky lg:top-6 lg:self-start">
+                <div className="lg:sticky lg:top-0 lg:self-start">
                   <AvatarCard config={avatar} name={name} />
                 </div>
               </div>
@@ -606,7 +610,7 @@ export default function WelcomePage() {
             )}
           </div>
 
-          <div className="flex items-center justify-between gap-4 border-t border-line pt-6">
+          <div className="flex shrink-0 items-center justify-between gap-4 border-t border-line px-5 py-4 sm:px-6 md:px-10 md:py-5">
             <Button variant="ghost" onClick={() => setStep((s) => s - 1)} disabled={step === 0 || submitting}>
               <ArrowLeft aria-hidden="true" />
               Back
